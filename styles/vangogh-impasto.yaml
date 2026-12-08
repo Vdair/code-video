@@ -1,0 +1,46 @@
+identity:
+  name: "Van Gogh Impasto"
+  category: "art-motion"
+  mood: "painterly, expressive, luminous, poetic"
+  pace: "flowing"
+  best_for: "Artistic storytelling, poetic explainers, philosophical essays, living-painting shorts"
+
+visual_language:
+  color_palette:
+    primary: ["#0B1A3B", "#1D4ED8"]
+    accent: ["#FBBF24", "#FEF3C7"]
+    background: "#09152B"
+    text: "#FEF3C7"
+    muted: "#93C5FD"
+  composition: "full-bleed procedural Canvas 2D oil-paint strokes driven by curl/swirl flow fields"
+  texture: "thick curved impasto brushstrokes, concentric celestial halos, swaying cypress strokes"
+
+typography:
+  headings:
+    font: "Noto Serif SC"
+    weight: 700
+    tracking: "0.04em"
+  body:
+    font: "Noto Serif SC"
+    weight: 500
+    line_height: 1.65
+
+motion:
+  transitions: ["swirl-dissolve", "camera-drift"]
+  animation_style: "continuous mathematical flow-field advection + subtle camera breath"
+  pacing_rules:
+    min_scene_hold_sec: 3.0
+    max_scene_hold_sec: 8.0
+
+audio:
+  bgm_style: "warm minimal strings or acoustic pad"
+  sfx_cues: ["gentle_wind"]
+
+overlays:
+  caption_style: "minimalist museum-style serif pill at bottom, no PPT cards"
+
+quality_rules:
+  - "All strokes must be deterministic via seeded PRNG and driven by timeline time"
+  - "Avoid flat solid fills; layer directional curved impasto strokes"
+
+chart_palette: ["#FBBF24", "#3B82F6", "#FEF3C7", "#60A5FA"]

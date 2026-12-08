@@ -1,0 +1,22 @@
+name: product-promo
+description: >
+  Pure-code product promo and UI showcase pipeline powered by Shotcraft shot recipes
+  (.agents/skills/shotcraft-shots/) and unified Remotion/HyperFrames composition.
+  Supports Ink Press editorial style or dark tech product launch aesthetics without
+  calling any video-generation AI models.
+
+stages:
+  - name: idea
+    description: Understand product positioning, key features, and choose visual style (e.g. ink-press or dark-tech)
+  - name: script
+    description: Write punchy narration/captions and map features to Shotcraft shot-recipe cards
+  - name: scene_plan
+    description: Build beat-synced storyboard alternating UI/3D/data shots with breathing title cards
+  - name: assets
+    description: Capture product UI or build synthetic code/3D/SVG visuals + generate TTS/SFX
+  - name: edit
+    description: Assemble shot components and beat-aligned SFX/narration timeline
+  - name: compose
+    description: Render 1920x1080 H.264 MP4 via unified Remotion or HyperFrames engine
+  - name: publish
+    description: Validate output via ffprobe/frame QA and archive to projects/<slug>/

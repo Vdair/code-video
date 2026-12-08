@@ -1,0 +1,21 @@
+name: art-motion
+description: >
+  Pure-code artistic animation and narration-grammar pipeline powered by .agents/skills/art-motion/
+  (36+ painterly/illustrated styles and 9 narration grammars) and executed through OpenMontage's
+  unified HyperFrames/Remotion + Audio/FFmpeg runtime.
+
+stages:
+  - name: idea
+    description: Lock one visual style (e.g. vangogh-impasto, vox-editorial, or any recipe in art-motion) and concrete visual metaphor
+  - name: script
+    description: Write concise narration + ensure first 3s opens with a concrete visual scene rather than a bare title card
+  - name: scene_plan
+    description: Plan 2-6s shots with camera motion, concrete objects/strokes, and <=30% text-led frames
+  - name: assets
+    description: Generate audio-first TTS (edge-tts / piper-tts) + BGM/SFX and any optional character/reference stills
+  - name: edit
+    description: Author procedural Canvas/SVG/GSAP or Remotion scenes using a single locked palette
+  - name: compose
+    description: Render 1920x1080 H.264 MP4 via unified HyperFrames or Remotion runtime
+  - name: publish
+    description: Inspect keyframes via snapshot + ffprobe QA and archive to projects/<slug>/

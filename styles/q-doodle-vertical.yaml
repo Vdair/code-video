@@ -1,0 +1,43 @@
+identity:
+  name: "Q-Doodle Vertical (9:16)"
+  category: "hand-drawn"
+  mood: "witty, metaphorical, vivid, creator-friendly"
+  pace: "rhythmic"
+  best_for: "9:16 vertical tech/finance explainers, visual-metaphor storytelling (Douyin/Shorts/Reels)"
+
+visual_language:
+  color_palette:
+    primary: ["#18181B", "#2563EB"]
+    accent: ["#FACC15", "#EF4444"]
+    background: "#F8F6EF"
+    text: "#18181B"
+    muted: "#6B7280"
+  composition: "9:16 vertical visual metaphor per 4-6s beat, generous negative space, bottom 18% reserved clean for subtitles"
+  texture: "warm off-white paper (#F8F6EF), thick imperfect black crayon outlines, sunflower yellow / cobalt blue / tomato red accents"
+
+typography:
+  headings:
+    font: "Inter"
+    weight: 800
+    tracking: "-0.02em"
+  body:
+    font: "Inter"
+    weight: 600
+    line_height: 1.5
+
+motion:
+  transitions: ["cut", "paper-pan", "zoom-punch"]
+  animation_style: "gentle 2D stop-motion wobble & Ken Burns pan/zoom on illustrated visual-metaphor frames (pure code, no I2V video model)"
+  pacing_rules:
+    min_scene_hold_sec: 4.0
+    max_scene_hold_sec: 6.0
+
+audio:
+  preset: "editorial-vox"
+
+overlays:
+  caption_style: "vox-cutout"
+
+quality_rules:
+  - "Translate abstract script sentences into concrete 4-6s visual metaphors instead of bullet text"
+  - "Reserve bottom 18% of 9:16 frame clean for subtitles"

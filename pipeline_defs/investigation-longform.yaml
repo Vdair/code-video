@@ -1,0 +1,22 @@
+name: investigation-longform
+description: >
+  Long-form (10+ min) commercial and consumer investigation documentary pipeline inspired by
+  simon-skills (.agents/skills/simon-skills/investigation-video/), combining verified fact ledgers,
+  news/announcement screenshot highlights, cost-breakdown motion graphics, and multi-platform
+  publish kits through OpenMontage's unified engine.
+
+stages:
+  - name: research
+    description: Gather primary sources and lock a verified fact ledger with source & date citations
+  - name: script
+    description: Write narrative investigation arc with clear chapter hooks and ledger breakdowns
+  - name: scene_plan
+    description: Plan alternating primary-evidence crops (with bottom-left source tags) and Remotion/HyperFrames MG breakdowns
+  - name: assets
+    description: Generate narration via tools/audio_preset.py, capture verified screenshots/crops, and prepare 4:3 + 3:4 covers
+  - name: edit
+    description: Assemble evidence highlights (green brush highlight, red cross-out, ledger splits) and burn subtitles
+  - name: compose
+    description: Render 1920x1080 H.264 MP4 via unified Remotion or HyperFrames runtime
+  - name: publish
+    description: Verify via ffprobe + generate 8-platform publish copy

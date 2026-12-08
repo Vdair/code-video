@@ -1,0 +1,46 @@
+identity:
+  name: "Vox Editorial"
+  category: "art-motion"
+  mood: "investigative, sharp, tactile, journalistic"
+  pace: "rhythmic"
+  best_for: "News explainers, tech/finance deep-dives, documentary-style breakdowns"
+
+visual_language:
+  color_palette:
+    primary: ["#18181B", "#27272A"]
+    accent: ["#FACC15", "#EF4444"]
+    background: "#F4F1EA"
+    text: "#18181B"
+    muted: "#71717A"
+  composition: "paper cutouts, torn-paper edges, masking tape, halftone dot patterns, red-thread connections, yellow marker highlights, bold flat color shifts per beat"
+  texture: "editorial newsprint paper (#F4F1EA) + craft paper (#E6D7B9) + bold coral/teal/mustard flat paper beats with SVG feTurbulence torn edges and halftone dots"
+
+typography:
+  headings:
+    font: "Inter"
+    weight: 800
+    tracking: "-0.02em"
+  body:
+    font: "Inter"
+    weight: 500
+    line_height: 1.55
+
+motion:
+  transitions: ["cut", "paper-slide", "zoom-highlight"]
+  animation_style: "snappy marker highlight sweeps, red-line SVG path draws, cutout pop-ins"
+  pacing_rules:
+    min_scene_hold_sec: 1.8
+    max_scene_hold_sec: 5.5
+
+audio:
+  bgm_style: "investigative percussive marimba or pizzicato pulse"
+  sfx_cues: ["marker_sweep", "paper_snap", "camera_shutter"]
+
+overlays:
+  caption_style: "clean editorial lower-third or crisp high-contrast pill"
+
+quality_rules:
+  - "Open within first 3 seconds with a concrete object or archival visual, never a bare title card"
+  - "Highlight only one key phrase or number per beat with yellow marker or red ink"
+
+chart_palette: ["#EF4444", "#FACC15", "#18181B", "#71717A"]

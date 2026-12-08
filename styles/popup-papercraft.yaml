@@ -1,0 +1,43 @@
+identity:
+  name: "Pop-Up Papercraft (3D/2D)"
+  category: "papercraft"
+  mood: "tactile, handcrafted, miniature, warm, macro-photographic"
+  pace: "calm"
+  best_for: "3D pop-up dioramas, miniature worlds, storybook games, interactive product showcases"
+
+visual_language:
+  color_palette:
+    primary: ["#E8DEC8", "#2B4C7E"]
+    accent: ["#D94E34", "#F4A261", "#3D7A5A"]
+    background: "#F5EFE6"
+    text: "#2C2621"
+    muted: "#7A7065"
+  composition: "tilt-shift macro camera looking down onto a dense miniature diorama of hinged cardstock pieces"
+  texture: "matte cardstock (roughness 0.88-0.96), thin dark cut edge with pale lit-side highlight, soft tinted shadows"
+
+typography:
+  headings:
+    font: "EB Garamond"
+    weight: 700
+    tracking: "0.02em"
+  body:
+    font: "Inter"
+    weight: 500
+    line_height: 1.55
+
+motion:
+  transitions: ["hinge-fold-up", "macro-orbit"]
+  animation_style: "hinged paper pieces folding up 90 degrees from the ground with latched spring settle + gentle wind sway"
+  pacing_rules:
+    min_scene_hold_sec: 2.5
+    max_scene_hold_sec: 8.0
+
+audio:
+  preset: "art-warm"
+
+overlays:
+  caption_style: "museum-serif"
+
+quality_rules:
+  - "Use matte cardstock roughness (0.9+) and soft shadows tinted by ambient/sky color"
+  - "Anchor every pop-up piece on a ground hinge rather than floating ungrounded in air"

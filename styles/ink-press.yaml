@@ -1,0 +1,55 @@
+identity:
+  name: "Ink Press"
+  category: "product-promo"
+  mood: "editorial, tactile, warm, authoritative"
+  pace: "rhythmic"
+  best_for: "SaaS product launches, developer tool promos, editorial UI showcases, research platforms"
+
+visual_language:
+  color_palette:
+    primary: ["#13110F", "#2C2824"]
+    accent: ["#955905", "#AE6700"]
+    background: "#F2EEE6"
+    text: "#13110F"
+    muted: "#65635F"
+  composition: "editorial paper canvas with 2.5D tilted UI captures, serif breathing title cards, and crisp drop shadows"
+  texture: "warm newsprint matte paper (#F2EEE6), subtle ink strokes, zero neon glow"
+
+typography:
+  headings:
+    font: "Newsreader"
+    weight: 600
+    tracking: "-0.02em"
+  body:
+    font: "Inter"
+    weight: 400
+    line_height: 1.6
+  code:
+    font: "JetBrains Mono"
+    weight: 500
+
+motion:
+  transitions: ["flash-cut", "fade", "zoom-punch"]
+  animation_style: "tactile ink-press spring, alternating high-density UI motion with 1.8s serif breathing cards"
+  pacing_rules:
+    min_scene_hold_sec: 1.5
+    max_scene_hold_sec: 7.5
+    flash_cut_overlap_frames: 10
+
+audio:
+  bgm_style: "optional minimal acoustic/percussive pulse or SFX-only"
+  sfx_cues: ["typewriter_click", "paper_whoosh", "riser", "impact_stamp"]
+
+overlays:
+  caption_style: "bottom mono bar with generous letter-spacing on UI segments; hidden on title cards"
+
+quality_rules:
+  - "Use CSS zoom instead of transform scale for 3D-tilted UI captures to preserve crisp text"
+  - "Alternate dense product UI shots with 1.5-2.0s breathing title cards"
+  - "Hold final wordmark lockup for at least 1.0s"
+
+chart_palette: ["#955905", "#13110F", "#AE6700", "#65635F"]
+
+color_rules:
+  min_contrast_ratio: 7.0
+  accent_highlight_token: "*word* renders in italic amber (#955905)"

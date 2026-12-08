@@ -1,0 +1,43 @@
+identity:
+  name: "Excalidraw Whiteboard"
+  category: "whiteboard"
+  mood: "hand-drawn, engaging, explanatory, step-by-step"
+  pace: "deliberate"
+  best_for: "2-minute AI/tech/psychology explainers where a pencil draws boxes, arrows, circles, and charts live with narration"
+
+visual_language:
+  color_palette:
+    primary: ["#1E293B", "#2563EB"]
+    accent: ["#E11D48", "#F59E0B", "#10B981"]
+    background: "#FDFBF7"
+    text: "#1E293B"
+    muted: "#64748B"
+  composition: "warm cream whiteboard (#FDFBF7) with live stroke-by-stroke SVG hand-drawn geometry and a moving pencil cursor"
+  texture: "fine dot-grid paper, wobbly hand-drawn ink strokes, marker highlight circles"
+
+typography:
+  headings:
+    font: "Inter"
+    weight: 800
+    tracking: "-0.02em"
+  body:
+    font: "Inter"
+    weight: 600
+    line_height: 1.55
+
+motion:
+  transitions: ["pan-canvas", "wipe-reveal"]
+  animation_style: "stroke-dashoffset progressive drawing synced to narration + animated pencil tracking the active stroke tip"
+  pacing_rules:
+    min_scene_hold_sec: 2.0
+    max_scene_hold_sec: 6.0
+
+audio:
+  preset: "editorial-vox"
+
+overlays:
+  caption_style: "vox-cutout"
+
+quality_rules:
+  - "Every drawn box, arrow, or highlight circle must animate stroke-by-stroke rather than fading in all at once"
+  - "Pencil tip must track the active path endpoint smoothly"
