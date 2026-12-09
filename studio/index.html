@@ -1439,6 +1439,19 @@
         document.getElementById("result-summary").textContent =
           `风格：${data.brief.style_name} ｜ 字幕：${data.brief.caption_style} (${data.brief.caption_motion}) ｜ 配音：${data.brief.voice}`;
         document.getElementById("result-cmd").textContent = data.agent_command;
+        const dsBtn = document.getElementById("produce-ds-btn");
+        const mode = activeStyle.execution_mode || "pure_code_canvas";
+        if (mode === "pure_code_canvas") {
+          dsBtn.disabled = false;
+          dsBtn.textContent = "🚀 用 DeepSeek V4 直接生成";
+          dsBtn.title = "纯代码 Canvas/HyperFrames 风格，可直接一键生成";
+        } else {
+          dsBtn.disabled = false;
+          dsBtn.textContent = mode === "image_plus_code"
+            ? "⚠️ 需生图配合（仍可试跑纯代码）"
+            : "⚠️ 推荐 Agent+Remotion（仍可试跑）";
+          dsBtn.title = "该风格建议复制指令发给 Agent 执行以获得最佳效果";
+        }
         goWizardStep(4);
       });
 

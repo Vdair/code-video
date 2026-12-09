@@ -616,6 +616,14 @@ def _scan_lemo_opuscar_styles() -> list[dict[str, Any]]:
     return items
 
 
+def _infer_execution_mode(sid: str, source_skill: str) -> str:
+    if sid.startswith(("opuscar-", "art-")) or sid in {"vangogh-impasto", "popup-papercraft"}:
+        return "pure_code_canvas"
+    if sid.startswith(("lemo-", "hd-")) or sid in {"stop-motion-clay", "q-doodle-vertical", "anime-ghibli"}:
+        return "image_plus_code"
+    return "remotion_shotcraft"
+
+
 def scan_all_styles() -> list[dict[str, Any]]:
     """Aggregate all top-level styles and sub-styles from all imported skills."""
     all_items: list[dict[str, Any]] = []
@@ -626,4 +634,6 @@ def scan_all_styles() -> list[dict[str, Any]]:
     all_items.extend(_scan_hand_drawn_styles())
     all_items.extend(_scan_visual_style_gallery())
     all_items.extend(_scan_extra_skill_styles())
+    for item in all_items:
+        item.setdefault("execution_mode", _infer_execution_mode(item["id"], item.get("source_skill", "")))
     return all_items
