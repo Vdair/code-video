@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="prismBeam1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="prismBeam2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1" fill="#94A3B8" opacity="0.5"/>
+      <circle cx="14" cy="12" r="0.7" fill="#CBD5E1" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="320" height="180" fill="url(#skyGrad)"/>
+  <rect width="320" height="180" fill="url(#stars)"/>
+
+  <!-- Sun / light source -->
+  <circle cx="40" cy="50" r="22" fill="#F59E0B" opacity="0.25" filter="url(#softGlow)"/>
+  <circle cx="40" cy="50" r="14" fill="url(#sunGlow)" filter="url(#glow)"/>
+  <circle cx="40" cy="50" r="10" fill="#FBBF24"/>
+
+  <!-- Light beam from sun to prism -->
+  <polygon points="58,44 120,78 120,92 58,56" fill="#FDE68A" opacity="0.35" filter="url(#softGlow)"/>
+  <line x1="55" y1="50" x2="120" y2="85" stroke="#FEF3C7" stroke-width="2" opacity="0.6"/>
+
+  <!-- Prism -->
+  <polygon points="120,60 135,100 120,130 105,100" fill="#7C3AED" stroke="#A78BFA" stroke-width="2" filter="url(#glow)"/>
+  <polygon points="120,60 135,100 120,130 105,100" fill="none" stroke="#EDE9FE" stroke-width="1" opacity="0.5"/>
+
+  <!-- Spectrum beams from prism -->
+  <polygon points="135,88 230,20 245,30 140,98" fill="#EF4444" opacity="0.5" filter="url(#softGlow)"/>
+  <polygon points="135,95 240,55 250,65 140,103" fill="#F59E0B" opacity="0.5" filter="url(#softGlow)"/>
+  <polygon points="135,102 245,85 250,95 140,108" fill="#22D3EE" opacity="0.5" filter="url(#softGlow)"/>
+  <polygon points="135,108 240,115 245,125 140,113" fill="#3B82F6" opacity="0.5" filter="url(#softGlow)"/>
+  <polygon points="135,114 230,140 235,148 140,118" fill="#7C3AED" opacity="0.5" filter="url(#softGlow)"/>
+
+  <!-- Glowing connection dots on spectrum -->
+  <circle cx="190" cy="50" r="4" fill="#EF4444" filter="url(#glow)"/>
+  <circle cx="200" cy="65" r="4" fill="#F59E0B" filter="url(#glow)"/>
+  <circle cx="205" cy="85" r="4" fill="#22D3EE" filter="url(#glow)"/>
+  <circle cx="198" cy="105" r="4" fill="#3B82F6" filter="url(#glow)"/>
+  <circle cx="190" cy="125" r="4" fill="#7C3AED" filter="url(#glow)"/>
+
+  <!-- Rounded rectangle diagram labels -->
+  <rect x="230" y="15" width="75" height="22" rx="11" fill="#0F172A" stroke="#EF4444" stroke-width="1.5" opacity="0.9"/>
+  <text x="267" y="30" font-family="sans-serif" font-size="9" fill="#FCA5A5" text-anchor="middle" font-weight="bold">RED</text>
+
+  <rect x="240" y="45" width="70" height="22" rx="11" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" opacity="0.9"/>
+  <text x="275" y="60" font-family="sans-serif" font-size="9" fill="#FCD34D" text-anchor="middle" font-weight="bold">AMBER</text>
+
+  <rect x="242" y="75" width="68" height="22" rx="11" fill="#0F172A" stroke="#22D3EE" stroke-width="1.5" opacity="0.9"/>
+  <text x="276" y="90" font-family="sans-serif" font-size="9" fill="#67E8F9" text-anchor="middle" font-weight="bold">CYAN</text>
+
+  <rect x="240" y="105" width="70" height="22" rx="11" fill="#0F172A" stroke="#3B82F6" stroke-width="1.5" opacity="0.9"/>
+  <text x="275" y="120" font-family="sans-serif" font-size="9" fill="#93C5FD" text-anchor="middle" font-weight="bold">BLUE</text>
+
+  <rect x="230" y="135" width="75" height="22" rx="11" fill="#0F172A" stroke="#7C3AED" stroke-width="1.5" opacity="0.9"/>
+  <text x="267" y="150" font-family="sans-serif" font-size="9" fill="#C4B5FD" text-anchor="middle" font-weight="bold">VIOLET</text>
+
+  <!-- Connecting curved lines from dots to labels -->
+  <path d="M194,52 Q215,30 230,28" fill="none" stroke="#EF4444" stroke-width="1" opacity="0.5"/>
+  <path d="M204,67 Q225,52 240,56" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.5"/>
+  <path d="M209,87 Q230,82 242,86" fill="none" stroke="#22D3EE" stroke-width="1" opacity="0.5"/>
+  <path d="M202,107 Q225,112 240,116" fill="none" stroke="#3B82F6" stroke-width="1" opacity="0.5"/>
+  <path d="M194,127 Q215,142 230,146" fill="none" stroke="#7C3AED" stroke-width="1" opacity="0.5"/>
+
+  <!-- Bottom-left small diagram: atmosphere layers -->
+  <rect x="10" y="120" width="70" height="50" rx="6" fill="#0F172A" stroke="#7C3AED" stroke-width="1.5" opacity="0.85"/>
+  <rect x="16" y="126" width="58" height="8" rx="3" fill="#7C3AED" opacity="0.7"/>
+  <rect x="16" y="138" width="58" height="8" rx="3" fill="#A78BFA" opacity="0.5"/>
+  <rect x="16" y="150" width="58" height="8" rx="3" fill="#C4B5FD" opacity="0.3"/>
+  <text x="45" y="133" font-family="sans-serif" font-size="6" fill="#EDE9FE" text-anchor="middle">OZONE</text>
+  <text x="45" y="145" font-family="sans-serif" font-size="6" fill="#EDE9FE" text-anchor="middle">STRATO</text>
+  <text x="45" y="157" font-family="sans-serif" font-size="6" fill="#EDE9FE" text-anchor="middle">TROPO</text>
+
+  <!-- Bottom-right dark gradient overlay for recognition -->
+  <rect x="250" y="140" width="70" height="40" rx="4" fill="#0F172A" opacity="0.6"/>
+  <text x="285" y="156" font-family="sans-serif" font-size="7" fill="#A78BFA" text-anchor="middle" font-weight="bold">LIGHT</text>
+  <text x="285" y="166" font-family="sans-serif" font-size="7" fill="#A78BFA" text-anchor="middle" font-weight="bold">SPECTRUM</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf3e3"/>
+      <stop offset="1" stop-color="#f7e8d0"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b7c99"/>
+      <stop offset="1" stop-color="#3d5a73"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b4b8"/>
+      <stop offset="1" stop-color="#d49a9f"/>
+    </linearGradient>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3d5a73" stroke-width="0.5" opacity="0.35"/>
+    </pattern>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 纸边 -->
+  <rect x="0" y="0" width="320" height="180" fill="#fdf8ee" rx="2"/>
+  <rect x="6" y="6" width="308" height="168" fill="url(#bg)" rx="1" stroke="#e8d5b8" stroke-width="0.8"/>
+
+  <!-- 右上角手账装饰线 -->
+  <path d="M270 18 Q278 14 286 18" stroke="#c4a88a" stroke-width="0.7" fill="none" opacity="0.6"/>
+  <path d="M270 22 Q278 18 286 22" stroke="#c4a88a" stroke-width="0.7" fill="none" opacity="0.6"/>
+  <circle cx="295" cy="20" r="1.5" fill="#d4b896" opacity="0.5"/>
+
+  <!-- 人物：颈 -->
+  <path d="M150 128 Q152 140 148 152 L172 152 Q168 140 170 128" fill="#f0c8b8" stroke="#4a3a2e" stroke-width="1.2" filter="url(#rough)"/>
+
+  <!-- 衬衫 -->
+  <path d="M120 152 Q122 165 135 168 L185 168 Q198 165 200 152 Q195 140 185 138 L135 138 Q125 140 120 152Z" fill="url(#shirtGrad)" stroke="#4a3a2e" stroke-width="1.3" filter="url(#rough)"/>
+  <!-- 衬衫排线 -->
+  <path d="M135 145 L185 145" stroke="#b07880" stroke-width="0.5" opacity="0.5"/>
+  <path d="M138 150 L182 150" stroke="#b07880" stroke-width="0.5" opacity="0.4"/>
+  <path d="M140 155 L180 155" stroke="#b07880" stroke-width="0.5" opacity="0.3"/>
+  <!-- 领口 -->
+  <path d="M150 138 L160 150 L170 138" fill="none" stroke="#4a3a2e" stroke-width="1" filter="url(#rough)"/>
+
+  <!-- 脸 -->
+  <path d="M138 78 Q140 65 160 63 Q180 65 182 78 Q184 95 180 110 Q170 128 160 128 Q150 128 140 110 Q136 95 138 78Z" fill="#f5d0bc" stroke="#4a3a2e" stroke-width="1.4" filter="url(#rough)"/>
+
+  <!-- 头发（中分长直发） -->
+  <path d="M136 78 Q135 58 145 48 Q155 40 160 38 Q165 40 175 48 Q185 58 184 78 Q183 60 175 52 Q168 46 160 45 Q152 46 145 52 Q137 60 136 78Z" fill="url(#hairGrad)" stroke="#4a3a2e" stroke-width="1.2" filter="url(#rough)"/>
+  <!-- 左侧长发 -->
+  <path d="M136 78 Q130 100 128 125 Q126 140 130 148 L138 145 Q135 130 137 110 Q138 95 140 82Z" fill="url(#hairGrad)" stroke="#4a3a2e" stroke-width="1.2" filter="url(#rough)"/>
+  <!-- 右侧长发 -->
+  <path d="M184 78 Q190 100 192 125 Q194 140 190 148 L182 145 Q185 130 183 110 Q182 95 180 82Z" fill="url(#hairGrad)" stroke="#4a3a2e" stroke-width="1.2" filter="url(#rough)"/>
+  <!-- 头发排线 -->
+  <path d="M145 55 Q150 58 155 55" stroke="#3d5a73" stroke-width="0.5" fill="none" opacity="0.4"/>
+  <path d="M165 55 Q170 58 175 55" stroke="#3d5a73" stroke-width="0.5" fill="none" opacity="0.4"/>
+  <path d="M132 95 Q135 100 132 105" stroke="#3d5a73" stroke-width="0.5" fill="none" opacity="0.4"/>
+  <path d="M188 95 Q185 100 188 105" stroke="#3d5a73" stroke-width="0.5" fill="none" opacity="0.4"/>
+
+  <!-- 眼睛 -->
+  <ellipse cx="150" cy="88" rx="6" ry="5" fill="white" stroke="#4a3a2e" stroke-width="1"/>
+  <ellipse cx="170" cy="88" rx="6" ry="5" fill="white" stroke="#4a3a2e" stroke-width="1"/>
+  <circle cx="151" cy="89" r="2.8" fill="#4a3a2e"/>
+  <circle cx="171" cy="89" r="2.8" fill="#4a3a2e"/>
+  <circle cx="152" cy="88" r="1" fill="white"/>
+  <circle cx="172" cy="88" r="1" fill="white"/>
+
+  <!-- 眉毛 -->
+  <path d="M143 80 Q150 77 156 79" stroke="#4a3a2e" stroke-width="1" fill="none" filter="url(#rough)"/>
+  <path d="M164 79 Q170 77 177 80" stroke="#4a3a2e" stroke-width="1" fill="none" filter="url(#rough)"/>
+
+  <!-- 鼻子 -->
+  <path d="M160 92 Q159 97 161 99" stroke="#c49880" stroke-width="0.8" fill="none" filter="url(#rough)"/>
+
+  <!-- 嘴 -->
+  <path d="M154 108 Q160 112 166 108" stroke="#c47878" stroke-width="1" fill="none" filter="url(#rough)"/>
+
+  <!-- 腮红排线 -->
+  <g opacity="0.3">
+    <line x1="140" y1="96" x2="142" y2="98" stroke="#e8a090" stroke-width="0.5"/>
+    <line x1="139" y1="99" x2="141" y2="101" stroke="#e8a090" stroke-width="0.5"/>
+    <line x1="141" y1="102" x2="143" y2="104" stroke="#e8a090" stroke-width="0.5"/>
+    <line x1="180" y1="96" x2="178" y2="98" stroke="#e8a090" stroke-width="0.5"/>
+    <line x1="181" y1="99" x2="179" y2="101" stroke="#e8a090" stroke-width="0.5"/>
+    <line x1="179" y1="102" x2="177" y2="104" stroke="#e8a090" stroke-width="0.5"/>
+  </g>
+
+  <!-- 耳环 -->
+  <circle cx="137" cy="100" r="2" fill="#d4a017" stroke="#4a3a2e" stroke-width="0.6"/>
+  <circle cx="183" cy="100" r="2" fill="#d4a017" stroke="#4a3a2e" stroke-width="0.6"/>
+
+  <!-- 头饰小花 -->
+  <circle cx="160" cy="46" r="3" fill="#e8c4a0" stroke="#4a3a2e" stroke-width="0.6"/>
+  <circle cx="160" cy="46" r="1" fill="#d4a017"/>
+
+  <!-- 左下角手账元素：小墨水瓶 -->
+  <rect x="20" y="140" width="14" height="18" rx="2" fill="#e0d5c0" stroke="#4a3a2e" stroke-width="1"/>
+  <rect x="24" y="135" width="6" height="7" rx="1" fill="#e0d5c0" stroke="#4a3a2e" stroke-width="0.8"/>
+  <rect x="22" y="148" width="10" height="6" rx="1" fill="#3d5a73" opacity="0.7"/>
+  <!-- 墨水瓶旁边的羽毛笔 -->
+  <path d="M38 135 Q48 125 52 118 Q54 115 56 116 Q58 118 55 121 Q50 128 42 136Z" fill="#e8dcc8" stroke="#4a3a2e" stroke-width="0.8"/>
+  <line x1="44" y1="132" x2="56" y2="118" stroke="#c4a88a" stroke-width="0.5"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="250" y="130" width="70" height="50" rx="3" fill="url(#bg)" opacity="0"/>
+  <path d="M320 180 L320 150 Q300 175 280 180Z" fill="#4a3a2e" opacity="0.15"/>
+
+  <!-- 手账风格边框虚线 -->
+  <rect x="10" y="10" width="300" height="160" rx="2" fill="none" stroke="#d4b896" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.5"/>
+</svg>

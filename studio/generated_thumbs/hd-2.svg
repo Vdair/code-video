@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="crayonTex">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="bw"/>
+      <feBlend in="SourceGraphic" in2="bw" mode="multiply" result="tex"/>
+      <feComponentTransfer in="tex">
+        <feFuncA type="linear" slope="0.85"/>
+      </feComponentTransfer>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8e6ff"/>
+      <stop offset="100%" stop-color="#eef7ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 白纸背景 -->
+  <rect width="320" height="180" fill="#fdfdf8"/>
+
+  <!-- 天空涂色（越界） -->
+  <rect x="-10" y="-8" width="340" height="100" fill="url(#sky)" filter="url(#crayonTex)" opacity="0.7"/>
+
+  <!-- 太阳：歪歪扭扭，光线参差不齐 -->
+  <g filter="url(#rough)">
+    <circle cx="260" cy="38" r="22" fill="#ffe23e" stroke="#e6a800" stroke-width="3" stroke-dasharray="2 3" filter="url(#crayonTex)"/>
+    <!-- 光线乱画 -->
+    <line x1="260" y1="8" x2="258" y2="2" stroke="#ffb300" stroke-width="2.5"/>
+    <line x1="282" y1="20" x2="290" y2="12" stroke="#ffb300" stroke-width="2"/>
+    <line x1="288" y1="40" x2="296" y2="38" stroke="#ffb300" stroke-width="2.5"/>
+    <line x1="278" y1="58" x2="286" y2="64" stroke="#ffb300" stroke-width="2"/>
+    <line x1="240" y1="56" x2="234" y2="64" stroke="#ffb300" stroke-width="2.5"/>
+    <line x1="232" y1="38" x2="224" y2="36" stroke="#ffb300" stroke-width="2"/>
+    <line x1="238" y1="18" x2="230" y2="10" stroke="#ffb300" stroke-width="2"/>
+    <!-- 太阳脸 -->
+    <circle cx="253" cy="34" r="2.5" fill="#333"/>
+    <circle cx="267" cy="34" r="2.5" fill="#333"/>
+    <path d="M254 42 Q260 48 266 42" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 云朵：不规则团块 -->
+  <g filter="url(#rough)">
+    <path d="M40 40 Q45 28 60 30 Q65 20 78 26 Q88 18 98 28 Q110 24 112 38 Q120 40 114 50 Q108 56 95 54 Q84 60 68 56 Q52 58 44 52 Q36 48 40 40Z" fill="#ffffff" stroke="#bbd8f0" stroke-width="2" filter="url(#crayonTex)"/>
+    <path d="M170 52 Q174 42 186 44 Q192 36 202 40 Q212 34 220 42 Q228 38 230 48 Q236 50 232 58 Q226 64 214 62 Q204 66 190 62 Q176 64 172 58 Q166 54 170 52Z" fill="#ffffff" stroke="#bbd8f0" stroke-width="2" filter="url(#crayonTex)"/>
+  </g>
+
+  <!-- 房子：歪斜、越界涂色 -->
+  <g filter="url(#rough)">
+    <!-- 墙体 -->
+    <rect x="48" y="78" width="70" height="58" fill="#ffb07c" stroke="#c46a3a" stroke-width="3" filter="url(#crayonTex)"/>
+    <!-- 屋顶（三角形歪扭） -->
+    <path d="M38 80 L82 42 L128 78" fill="#e85d3a" stroke="#a63a20" stroke-width="3" filter="url(#crayonTex)"/>
+    <!-- 门 -->
+    <rect x="72" y="104" width="20" height="32" fill="#8b5e3c" stroke="#5c3a1e" stroke-width="2.5" filter="url(#crayonTex)"/>
+    <!-- 门把手 -->
+    <circle cx="86" cy="121" r="2" fill="#ffd700" stroke="#b8960f" stroke-width="1"/>
+    <!-- 窗户（歪斜） -->
+    <rect x="54" y="88" width="14" height="14" fill="#aee2ff" stroke="#5a9ec0" stroke-width="2.5" filter="url(#crayonTex)"/>
+    <line x1="61" y1="88" x2="61" y2="102" stroke="#5a9ec0" stroke-width="1.5"/>
+    <line x1="54" y1="95" x2="68" y2="95" stroke="#5a9ec0" stroke-width="1.5"/>
+    <!-- 烟囱 -->
+    <rect x="94" y="50" width="12" height="22" fill="#c46a3a" stroke="#8b4a20" stroke-width="2" filter="url(#crayonTex)"/>
+    <!-- 烟 -->
+    <path d="M100 48 Q96 40 102 36 Q98 28 104 24" stroke="#aaa" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#crayonTex)"/>
+  </g>
+
+  <!-- 花朵：笨拙的花瓣 -->
+  <g filter="url(#rough)">
+    <!-- 花1 -->
+    <circle cx="155" cy="118" r="5" fill="#ff6b9d" stroke="#c2185b" stroke-width="2" filter="url(#crayonTex)"/>
+    <ellipse cx="148" cy="112" rx="4" ry="6" fill="#ff8ab5" stroke="#c2185b" stroke-width="1.5" transform="rotate(-30 148 112)" filter="url(#crayonTex)"/>
+    <ellipse cx="162" cy="112" rx="4" ry="6" fill="#ff8ab5" stroke="#c2185b" stroke-width="1.5" transform="rotate(30 162 112)" filter="url(#crayonTex)"/>
+    <ellipse cx="148" cy="124" rx="4" ry="6" fill="#ff8ab5" stroke="#c2185b" stroke-width="1.5" transform="rotate(30 148 124)" filter="url(#crayonTex)"/>
+    <ellipse cx="162" cy="124" rx="4" ry="6" fill="#ff8ab5" stroke="#c2185b" stroke-width="1.5" transform="rotate(-30 162 124)" filter="url(#crayonTex)"/>
+    <!-- 茎 -->
+    <path d="M155 123 Q153 136 158 145" stroke="#4a8c3f" stroke-width="2" fill="none" filter="url(#crayonTex)"/>
+    <!-- 叶子 -->
+    <ellipse cx="160" cy="138" rx="5" ry="3" fill="#5aa04a" stroke="#3a7030" stroke-width="1.5" transform="rotate(-20 160 138)" filter="url(#crayonTex)"/>
+
+    <!-- 花2 -->
+    <circle cx="190" cy="130" r="6" fill="#ffd23e" stroke="#c49a10" stroke-width="2" filter="url(#crayonTex)"/>
+    <ellipse cx="182" cy="123" rx="4" ry="7" fill="#ffe066" stroke="#c49a10" stroke-width="1.5" transform="rotate(-40 182 123)" filter="url(#crayonTex)"/>
+    <ellipse cx="198" cy="123" rx="4" ry="7" fill="#ffe066" stroke="#c49a10" stroke-width="1.5" transform="rotate(40 198 123)" filter="url(#crayonTex)"/>
+    <ellipse cx="182" cy="137" rx="4" ry="7" fill="#ffe066" stroke="#c49a10" stroke-width="1.5" transform="rotate(40 182 137)" filter="url(#crayonTex)"/>
+    <ellipse cx="198" cy="137" rx="4" ry="7" fill="#ffe066" stroke="#c49a10" stroke-width="1.5" transform="rotate(-40 198 137)" filter="url(#crayonTex)"/>
+    <path d="M190 136 Q188 148 192 156" stroke="#4a8c3f" stroke-width="2" fill="none" filter="url(#crayonTex)"/>
+  </g>
+
+  <!-- 地面：绿色蜡笔乱涂 -->
+  <path d="M-5 145 Q40 138 80 146 Q120 152 160 144 Q200 140 240 148 Q280 142 325 146" stroke="#5ea04a" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#crayonTex)"/>
+  <path d="M-5 152 Q50 146 90 154 Q130 158 170 150 Q210 148 250 154 Q290 148 325 152" stroke="#6db85a" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#crayonTex)"/>
+
+  <!-- 手写标题：多色、歪斜 -->
+  <g filter="url(#rough)">
+    <text x="20" y="38" font-family="Comic Sans MS, cursive, sans-serif" font-size="22" fill="#e8432a" transform="rotate(-6 20 38)" font-weight="bold">MY</text>
+    <text x="58" y="45" font-family="Comic Sans MS, cursive, sans-serif" font-size="24" fill="#2a7de8" transform="rotate(4 58 45)" font-weight="bold">HOUSE</text>
+    <text x="140" y="32" font-family="Comic Sans MS, cursive, sans-serif" font-size="18" fill="#3a9e3a" transform="rotate(-3 140 32)" font-weight="bold">and</text>
+    <text x="175" y="40" font-family="Comic Sans MS, cursive, sans-serif" font-size="20" fill="#e843a2" transform="rotate(5 175 40)" font-weight="bold">SUN</text>
+  </g>
+
+  <!-- 右下角签名 -->
+  <text x="250" y="170" font-family="Comic Sans MS, cursive, sans-serif" font-size="11" fill="#888" transform="rotate(-4 250 170)">by me age 5</text>
+
+  <!-- 底部暗色渐变遮罩（极克制） -->
+  <rect x="0" y="165" width="320" height="15" fill="url(#sky)" opacity="0.15"/>
+</svg>

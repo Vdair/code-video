@@ -1,0 +1,20 @@
+name: stop-motion
+description: >
+  One-line stop-motion short film pipeline powered by .agents/skills/lemo-animi/ (8 handmade material
+  packages: clay, papercraft, tin, felt, cardboard, wood, crochet, fabric). Image model draws puppets,
+  backgrounds, and action sheets; unified code engine slices cells and animates frame-by-frame on twos
+  with contact shadows and audio_preset.py narration. Zero video-generation AI models.
+
+stages:
+  - name: idea
+    description: Pick one of the 8 material styles and lock a 40-60s story arc (setup, tries, turn)
+  - name: script
+    description: Write concise narration + shot list + exact asset list (character sheet, action sheets, backgrounds)
+  - name: assets
+    description: Generate transparent-background character/action sheets and empty stage backgrounds + audio_preset.py narration
+  - name: edit
+    description: Slice action sheets into stepped stop-motion cells (on twos) and choreograph camera moves + contact shadows in HyperFrames/Remotion
+  - name: compose
+    description: Render 1920x1080 H.264 MP4 via unified runtime
+  - name: publish
+    description: Verify keyframes via snapshot + ffprobe QA and archive to projects/<slug>/

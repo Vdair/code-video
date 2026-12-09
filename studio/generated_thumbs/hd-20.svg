@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfaf0"/>
+      <stop offset="1" stop-color="#f5eeda"/>
+    </linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2a2a2a" stroke-width="0.7" opacity="0.7"/>
+    </pattern>
+    <pattern id="hatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3a3a3a" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 暖白底 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 背景方向排线纹理 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#hatch2)" opacity="0.12"/>
+
+  <!-- 地面排线阴影 -->
+  <ellipse cx="160" cy="155" rx="120" ry="14" fill="url(#hatch)" opacity="0.2"/>
+
+  <!-- 左侧人物：俯身递物 -->
+  <g filter="url(#rough)">
+    <!-- 身体 -->
+    <path d="M55 150 Q60 105 78 85 Q88 75 95 72 L100 78 Q85 92 80 105 Q75 120 72 150Z" fill="#2a2a2a" stroke="#2a2a2a" stroke-width="1.2"/>
+    <!-- 头 -->
+    <circle cx="92" cy="62" r="16" fill="#fdfaf0" stroke="#2a2a2a" stroke-width="2.5"/>
+    <!-- 头发/帽 -->
+    <path d="M76 58 Q80 45 92 43 Q104 45 108 58 Q104 50 92 49 Q80 50 76 58Z" fill="#2a2a2a"/>
+    <!-- 眼睛 -->
+    <circle cx="97" cy="63" r="1.8" fill="#2a2a2a"/>
+    <!-- 腮红 -->
+    <circle cx="101" cy="69" r="4" fill="#e8a87c" opacity="0.5"/>
+    <!-- 手臂伸出 -->
+    <path d="M95 80 Q115 85 130 92 Q140 96 148 98" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+    <!-- 手 -->
+    <circle cx="150" cy="98" r="4" fill="#2a2a2a"/>
+    <!-- 手中的芥末黄小物 -->
+    <rect x="146" y="94" width="12" height="8" rx="2" fill="#d4a017" stroke="#2a2a2a" stroke-width="1.2"/>
+    <!-- 腿部 -->
+    <path d="M62 150 Q58 165 50 172 M72 150 Q70 168 66 172" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 右侧人物：蹲坐接受 -->
+  <g filter="url(#rough)">
+    <!-- 身体 -->
+    <path d="M240 150 Q235 120 220 100 Q210 90 200 88 L200 96 Q215 102 222 112 Q230 125 232 150Z" fill="#2a2a2a" stroke="#2a2a2a" stroke-width="1.2"/>
+    <!-- 头 -->
+    <circle cx="205" cy="78" r="15" fill="#fdfaf0" stroke="#2a2a2a" stroke-width="2.5"/>
+    <!-- 头发 -->
+    <path d="M190 75 Q192 62 205 60 Q218 62 220 75 Q215 65 205 64 Q195 65 190 75Z" fill="#2a2a2a"/>
+    <!-- 眼睛 -->
+    <circle cx="200" cy="79" r="1.8" fill="#2a2a2a"/>
+    <!-- 腮红 -->
+    <circle cx="196" cy="85" r="4" fill="#e8a87c" opacity="0.5"/>
+    <!-- 手臂接物 -->
+    <path d="M210 90 Q195 95 180 98 Q170 100 162 100" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="160" cy="100" r="3.5" fill="#2a2a2a"/>
+    <!-- 腿部蹲姿 -->
+    <path d="M232 150 Q228 162 218 168 M238 148 Q240 162 244 168" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 中间的小动物：猫 -->
+  <g filter="url(#rough)">
+    <path d="M155 140 Q150 125 158 118 Q166 112 174 118 Q182 125 178 140Z" fill="#2a2a2a"/>
+    <circle cx="166" cy="112" r="8" fill="#fdfaf0" stroke="#2a2a2a" stroke-width="2"/>
+    <!-- 耳朵 -->
+    <path d="M159 107 L156 97 L163 103 M173 107 L176 97 L169 103" fill="#2a2a2a"/>
+    <!-- 眼睛 -->
+    <circle cx="163" cy="112" r="1.5" fill="#2a2a2a"/>
+    <circle cx="169" cy="112" r="1.5" fill="#2a2a2a"/>
+    <!-- 尾巴 -->
+    <path d="M178 130 Q188 125 186 115 Q184 108 180 110" fill="none" stroke="#2a2a2a" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 芥末黄项圈 -->
+    <path d="M158 120 Q166 124 174 120" fill="none" stroke="#d4a017" stroke-width="2.5"/>
+  </g>
+
+  <!-- 方向排线装饰：左上 -->
+  <g opacity="0.35">
+    <line x1="20" y1="30" x2="60" y2="25" stroke="#2a2a2a" stroke-width="0.8"/>
+    <line x1="22" y1="36" x2="62" y2="31" stroke="#2a2a2a" stroke-width="0.8"/>
+    <line x1="24" y1="42" x2="64" y2="37" stroke="#2a2a2a" stroke-width="0.8"/>
+  </g>
+  <!-- 方向排线装饰：右上 -->
+  <g opacity="0.35">
+    <line x1="270" y1="35" x2="300" y2="28" stroke="#2a2a2a" stroke-width="0.8"/>
+    <line x1="272" y1="41" x2="302" y2="34" stroke="#2a2a2a" stroke-width="0.8"/>
+    <line x1="274" y1="47" x2="304" y2="40" stroke="#2a2a2a" stroke-width="0.8"/>
+  </g>
+
+  <!-- 芥末黄焦点：飘落的小叶/光点 -->
+  <circle cx="130" cy="55" r="3" fill="#d4a017" opacity="0.8"/>
+  <circle cx="145" cy="45" r="2" fill="#d4a017" opacity="0.6"/>
+  <circle cx="118" cy="65" r="2.5" fill="#d4a017" opacity="0.7"/>
+  <path d="M135 52 Q140 48 145 50" fill="none" stroke="#d4a017" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- 底部暗色渐变遮罩（极克制） -->
+  <rect x="0" y="165" width="320" height="15" fill="url(#bg)" opacity="0"/>
+  <rect x="0" y="170" width="320" height="10" fill="#2a2a2a" opacity="0.06"/>
+</svg>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="cyanDots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <rect width="9" height="9" fill="#a8d4e0"/>
+      <circle cx="4.5" cy="4.5" r="2.7" fill="#00a0c8"/>
+    </pattern>
+    <pattern id="purpleDots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+      <rect width="9" height="9" fill="#303060"/>
+      <circle cx="4.5" cy="4.5" r="3.2" fill="#a040a0"/>
+    </pattern>
+    <pattern id="redDots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+      <rect width="7" height="7" fill="#e8c8a0"/>
+      <circle cx="3.5" cy="3.5" r="1.5" fill="#c03030"/>
+    </pattern>
+    <pattern id="krackleDots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="none"/>
+      <circle cx="1" cy="1" r="1.2" fill="#202020"/>
+      <circle cx="4" cy="3" r="0.8" fill="#202020"/>
+      <circle cx="2" cy="5" r="1" fill="#202020"/>
+    </pattern>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ccb0"/>
+      <stop offset="1" stop-color="#c0b090"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="roughEdge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 纸色背景 -->
+  <rect width="320" height="180" fill="#f4ecd6"/>
+
+  <!-- 色版层（套色偏移 +4,+3） -->
+  <g transform="translate(4,3)">
+    <!-- 墙面 -->
+    <rect x="0" y="0" width="320" height="95" fill="url(#cyanDots)"/>
+    <!-- 地板 -->
+    <rect x="0" y="95" width="320" height="85" fill="url(#purpleDots)"/>
+    <!-- 人物肤色 -->
+    <ellipse cx="160" cy="70" rx="32" ry="28" fill="url(#redDots)"/>
+    <ellipse cx="140" cy="110" rx="14" ry="18" fill="url(#redDots)"/>
+    <ellipse cx="180" cy="110" rx="14" ry="18" fill="url(#redDots)"/>
+  </g>
+
+  <!-- 墨线层（multiply合成） -->
+  <g style="mix-blend-mode:multiply">
+    <!-- 墙面阴影排线 -->
+    <g opacity="0.5">
+      <line x1="20" y1="30" x2="60" y2="30" stroke="#303030" stroke-width="2"/>
+      <line x1="25" y1="36" x2="65" y2="36" stroke="#303030" stroke-width="2"/>
+      <line x1="20" y1="42" x2="60" y2="42" stroke="#303030" stroke-width="2"/>
+      <line x1="250" y1="25" x2="300" y2="25" stroke="#303030" stroke-width="2"/>
+      <line x1="255" y1="31" x2="305" y2="31" stroke="#303030" stroke-width="2"/>
+      <line x1="250" y1="37" x2="300" y2="37" stroke="#303030" stroke-width="2"/>
+      <line x1="255" y1="43" x2="305" y2="43" stroke="#303030" stroke-width="2"/>
+    </g>
+
+    <!-- 人物主体 -->
+    <g filter="url(#roughEdge)">
+      <!-- 头部轮廓 -->
+      <ellipse cx="160" cy="68" rx="34" ry="30" fill="#fff" stroke="#1a1a1a" stroke-width="5"/>
+      <!-- 耳朵 -->
+      <ellipse cx="128" cy="70" rx="8" ry="12" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <ellipse cx="192" cy="70" rx="8" ry="12" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <!-- 眼睛：猫眼特写风格 -->
+      <g>
+        <ellipse cx="148" cy="62" rx="10" ry="14" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+        <ellipse cx="172" cy="62" rx="10" ry="14" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+        <ellipse cx="148" cy="63" rx="5" ry="9" fill="#1a1a1a"/>
+        <ellipse cx="172" cy="63" rx="5" ry="9" fill="#1a1a1a"/>
+        <circle cx="146" cy="57" r="2" fill="#fff"/>
+        <circle cx="170" cy="57" r="2" fill="#fff"/>
+      </g>
+      <!-- 眉毛 -->
+      <path d="M136 48 L158 52" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+      <path d="M184 48 L162 52" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+      <!-- 嘴 -->
+      <path d="M150 80 Q160 88 170 80" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+      <!-- 身体 -->
+      <rect x="132" y="96" width="56" height="50" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="5"/>
+      <!-- 手臂 -->
+      <path d="M132 105 L110 115 L108 130" stroke="#1a1a1a" stroke-width="5" fill="none"/>
+      <path d="M188 105 L210 115 L212 130" stroke="#1a1a1a" stroke-width="5" fill="none"/>
+      <!-- 拳头 -->
+      <circle cx="108" cy="132" r="8" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <circle cx="212" cy="132" r="8" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <!-- 腿部 -->
+      <rect x="138" y="146" width="16" height="26" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <rect x="166" y="146" width="16" height="26" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <!-- 靴子 -->
+      <path d="M136 172 L140 176 L154 176 L158 172" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+      <path d="M164 172 L168 176 L182 176 L186 172" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
+    </g>
+
+    <!-- Krackle 能量点 -->
+    <g fill="#1a1a1a">
+      <circle cx="230" cy="40" r="4"/>
+      <circle cx="245" cy="28" r="3"/>
+      <circle cx="255" cy="45" r="5"/>
+      <circle cx="270" cy="32" r="2.5"/>
+      <circle cx="280" cy="50" r="3.5"/>
+      <circle cx="290" cy="25" r="2"/>
+      <circle cx="60" cy="140" r="3.5"/>
+      <circle cx="75" cy="155" r="2.5"/>
+      <circle cx="90" cy="135" r="4"/>
+      <circle cx="45" cy="160" r="2"/>
+      <circle cx="105" cy="150" r="3"/>
+    </g>
+
+    <!-- 拟声大字 -->
+    <text x="105" y="38" font-family="Impact, sans-serif" font-size="36" font-weight="bold" fill="#c02020" stroke="#1a1a1a" stroke-width="2" transform="rotate(-8,105,38)">KRAK!</text>
+    <text x="195" y="160" font-family="Impact, sans-serif" font-size="24" font-weight="bold" fill="#e0a020" stroke="#1a1a1a" stroke-width="1.5" transform="rotate(5,195,160)">BOOM</text>
+
+    <!-- 分格猫眼特写框 -->
+    <g>
+      <rect x="235" y="60" width="70" height="55" fill="none" stroke="#1a1a1a" stroke-width="3.5"/>
+      <ellipse cx="270" cy="85" rx="18" ry="22" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+      <ellipse cx="270" cy="86" rx="8" ry="14" fill="#1a1a1a"/>
+      <circle cx="266" cy="78" r="3" fill="#fff"/>
+      <line x1="235" y1="100" x2="305" y2="100" stroke="#1a1a1a" stroke-width="2" opacity="0.6"/>
+    </g>
+
+    <!-- 阴影羽化排线 -->
+    <g opacity="0.45">
+      <line x1="140" y1="100" x2="140" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="145" y1="100" x2="145" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="150" y1="100" x2="150" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="155" y1="100" x2="155" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="160" y1="100" x2="160" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="165" y1="100" x2="165" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="170" y1="100" x2="170" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="175" y1="100" x2="175" y2="130" stroke="#202020" stroke-width="2"/>
+      <line x1="180" y1="100" x2="180" y2="130" stroke="#202020" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- 暗角遮罩 -->
+  <rect width="320" height="180" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="lampGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffb45e" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#e8842c" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#8a3a12" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2a0e05" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="lampCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d8"/>
+      <stop offset="40%" stop-color="#ffc860"/>
+      <stop offset="100%" stop-color="#ff9a20" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frameWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a2810"/>
+      <stop offset="50%" stop-color="#2e1508"/>
+      <stop offset="100%" stop-color="#1c0a03"/>
+    </linearGradient>
+    <pattern id="clothTex" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="transparent"/>
+      <line x1="0" y1="1.5" x2="3" y2="1.5" stroke="#000" stroke-opacity="0.08" stroke-width="0.5"/>
+    </pattern>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur"/>
+      <feOffset in="blur" dx="2" dy="3" result="offset"/>
+      <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0"/>
+    </filter>
+    <filter id="innerGlow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <!-- 木框 -->
+  <rect x="10" y="6" width="300" height="168" rx="3" fill="url(#frameWood)" stroke="#1a0802" stroke-width="2"/>
+  <rect x="18" y="14" width="284" height="152" fill="#0d0402" opacity="0.3"/>
+
+  <!-- 影窗布 -->
+  <rect x="20" y="16" width="280" height="148" fill="url(#lampGlow)"/>
+  <rect x="20" y="16" width="280" height="148" fill="url(#clothTex)" opacity="0.5"/>
+
+  <!-- 油灯芯热点 -->
+  <ellipse cx="160" cy="82" rx="70" ry="50" fill="url(#lampCore)" opacity="0.75"/>
+
+  <!-- 幕后道具：窗棂 -->
+  <g opacity="0.55">
+    <rect x="60" y="30" width="200" height="120" fill="none" stroke="#3a1505" stroke-width="2.5"/>
+    <line x1="60" y1="70" x2="260" y2="70" stroke="#3a1505" stroke-width="2"/>
+    <line x1="60" y1="110" x2="260" y2="110" stroke="#3a1505" stroke-width="2"/>
+    <line x1="160" y1="30" x2="160" y2="150" stroke="#3a1505" stroke-width="2"/>
+    <line x1="110" y1="30" x2="110" y2="150" stroke="#3a1505" stroke-width="1.5"/>
+    <line x1="210" y1="30" x2="210" y2="150" stroke="#3a1505" stroke-width="1.5"/>
+    <circle cx="160" cy="70" r="8" fill="none" stroke="#3a1505" stroke-width="1.5"/>
+  </g>
+
+  <!-- 桌子剪影 -->
+  <g opacity="0.7">
+    <rect x="195" y="118" width="70" height="6" rx="1" fill="#2a0e04"/>
+    <rect x="205" y="124" width="5" height="30" fill="#2a0e04"/>
+    <rect x="250" y="124" width="5" height="30" fill="#2a0e04"/>
+    <!-- 瓶花 -->
+    <path d="M228 100 Q225 110 222 118 L234 118 Q231 110 228 100Z" fill="#2a0e04"/>
+    <circle cx="226" cy="96" r="4" fill="#2a0e04"/>
+    <circle cx="232" cy="94" r="3.5" fill="#2a0e04"/>
+    <circle cx="229" cy="90" r="3" fill="#2a0e04"/>
+  </g>
+
+  <!-- 蝴蝶皮影（带软影和铆钉） -->
+  <g filter="url(#softShadow)" opacity="0.85">
+    <path d="M92 52 Q100 38 112 42 Q108 50 102 54 Q98 58 92 52Z" fill="#b85a1a" stroke="#7a2e08" stroke-width="1.5"/>
+    <path d="M92 52 Q84 38 72 42 Q76 50 82 54 Q86 58 92 52Z" fill="#b85a1a" stroke="#7a2e08" stroke-width="1.5"/>
+    <path d="M92 52 Q95 62 92 70 Q89 62 92 52Z" fill="#b85a1a" stroke="#7a2e08" stroke-width="1.2"/>
+    <path d="M92 52 Q80 55 76 62 Q82 60 92 52Z" fill="#c86a20" stroke="#7a2e08" stroke-width="1"/>
+    <path d="M92 52 Q104 55 108 62 Q102 60 92 52Z" fill="#c86a20" stroke="#7a2e08" stroke-width="1"/>
+    <circle cx="92" cy="52" r="2.5" fill="#5a1a05"/>
+  </g>
+  <!-- 蝴蝶操纵杆 -->
+  <line x1="92" y1="52" x2="70" y2="150" stroke="#1a0802" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- 猫皮影 -->
+  <g filter="url(#softShadow)" opacity="0.9">
+    <path d="M42 130 Q40 116 48 108 Q58 102 66 108 Q72 114 70 126 Q68 136 56 138 Q44 138 42 130Z" fill="#c87020" stroke="#7a2e08" stroke-width="2"/>
+    <!-- 耳朵 -->
+    <path d="M46 106 L44 94 L54 102Z" fill="#c87020" stroke="#7a2e08" stroke-width="1.5"/>
+    <path d="M64 102 L66 92 L72 104Z" fill="#c87020" stroke="#7a2e08" stroke-width="1.5"/>
+    <!-- 眼睛镂空 -->
+    <circle cx="52" cy="118" r="2.5" fill="#1a0802"/>
+    <circle cx="62" cy="118" r="2.5" fill="#1a0802"/>
+    <!-- 尾巴 -->
+    <path d="M70 130 Q78 126 82 118 Q84 112 80 108" fill="none" stroke="#c87020" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 铆钉关节 -->
+    <circle cx="56" cy="124" r="2" fill="#5a1a05"/>
+    <circle cx="50" cy="112" r="1.8" fill="#5a1a05"/>
+  </g>
+
+  <!-- 少女皮影（主角，半透明牛皮色） -->
+  <g filter="url(#softShadow)" opacity="0.95">
+    <!-- 身体/衣袍 -->
+    <path d="M148 44 Q156 38 164 44 Q172 52 170 98 Q168 132 160 138 Q152 132 150 98 Q148 52 148 44Z" fill="#d88228" stroke="#8a3a10" stroke-width="2.2"/>
+    <!-- 衣纹刻线 -->
+    <path d="M156 50 Q154 70 156 90 Q157 110 155 130" fill="none" stroke="#8a3a10" stroke-width="1" opacity="0.6"/>
+    <path d="M162 48 Q164 68 163 88" fill="none" stroke="#8a3a10" stroke-width="0.8" opacity="0.5"/>
+    <!-- 水袖飘带 -->
+    <path d="M148 52 Q132 48 120 58 Q112 66 118 76 Q126 72 134 66 Q142 58 148 52Z" fill="#e89030" stroke="#8a3a10" stroke-width="1.8"/>
+    <path d="M170 54 Q186 50 198 60 Q206 68 200 78 Q192 74 184 68 Q176 60 170 54Z" fill="#e89030" stroke="#8a3a10" stroke-width="1.8"/>
+    <!-- 裙摆 -->
+    <path d="M150 130 Q148 142 156 148 Q160 152 164 148 Q172 142 170 130" fill="#d88228" stroke="#8a3a10" stroke-width="2"/>
+    <!-- 头部 -->
+    <circle cx="159" cy="34" r="11" fill="#e89838" stroke="#8a3a10" stroke-width="2"/>
+    <!-- 发髻 -->
+    <path d="M148 28 Q144 18 152 16 Q158 14 162 20 Q166 16 170 20 Q174 24 170 30 Q166 27 162 26 Q158 24 154 26 Q150 28 148 28Z" fill="#5a1a05" stroke="#3a0e02" stroke-width="1.5"/>
+    <!-- 发簪 -->
+    <circle cx="152" cy="18" r="2" fill="#c85020"/>
+    <!-- 面部镂空 -->
+    <circle cx="155" cy="33" r="1.8" fill="#2a0a02"/>
+    <circle cx="163" cy="33" r="1.8" fill="#2a0a02"/>
+    <path d="M157 38 Q159 40 161 38" fill="none" stroke="#2a0a02" stroke-width="0.8"/>
+    <!-- 手臂（关节） -->
+    <path d="M146 56 Q136 62 130 70" fill="none" stroke="#d88228" stroke-width="4" stroke-linecap="round"/>
+    <path d="M172 56 Q182 62 188 70" fill="none" stroke="#d88228" stroke-width="4" stroke-linecap="round"/>
+    <!-- 手 -->
+    <circle cx="130" cy="70" r="2.5" fill="#d88228" stroke="#8a3a10" stroke-width="1.2"/>
+    <circle cx="188" cy="70" r="2.5" fill="#d88228" stroke="#8a3a10" stroke-width="1.2"/>
+    <!-- 铆钉关节 -->
+    <circle cx="159" cy="52" r="2.2" fill="#5a1a05"/>
+    <circle cx="146" cy="58" r="1.8" fill="#5a1a05"/>
+    <circle cx="172" cy="58" r="1.8" fill="#5a1a05"/>
+    <circle cx="159" cy="130" r="2" fill="#5a1a05"/>
+    <!-- 衣领装饰 -->
+    <path d="M155 44 Q159 48 163 44" fill="none" stroke="#8a3a10" stroke-width="1.5"/>
+  </g>
+
+  <!-- 少女操纵杆 -->
+  <line x1="159" y1="60" x2="140" y2="155" stroke="#1a0802" stroke-width="1.8" opacity="0.75"/>
+  <line x1="130" y1="70" x2="118" y2="150" stroke="#1a0802" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- 皮影镂空纹理细节：衣袍上的花纹 -->
+  <g opacity="0.4">
+    <circle cx="156" cy="78" r="3" fill="none" stroke="#8a3a10" stroke-width="0.8"/>
+    <circle cx="156" cy="95" r="2.5" fill="none" stroke="#8a3a10" stroke-width="0.7"/>
+    <circle cx="156" cy="112" r="2" fill="none" stroke="#8a3a10" stroke-width="0.6"/>
+    <path d="M150 140 Q156 144 162 140" fill="none" stroke="#8a3a10" stroke-width="0.7"/>
+  </g>
+
+  <!-- 右上角暗角遮罩 -->
+  <rect x="20" y="16" width="280" height="148" fill="url(#lampGlow)" opacity="0.15"/>
+
+  <!-- 木框边缘高光 -->
+  <rect x="18" y="14" width="284" height="152" fill="none" stroke="#5a3018" stroke-width="1" opacity="0.6"/>
+</svg>

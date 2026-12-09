@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="70%" stop-color="#0D0D0D"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#2A2A2A" stroke-width="0.5"/>
+    </pattern>
+    <filter id="glitch">
+      <feOffset in="SourceGraphic" dx="2" dy="0" result="r"/>
+      <feOffset in="SourceGraphic" dx="-2" dy="0" result="g"/>
+      <feColorMatrix in="r" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feBlend in="r" in2="g" mode="screen"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#grid)" opacity="0.3"/>
+
+  <!-- 工业标尺线 -->
+  <line x1="0" y1="20" x2="320" y2="20" stroke="#FF4D00" stroke-width="1"/>
+  <line x1="0" y1="160" x2="320" y2="160" stroke="#FF4D00" stroke-width="1"/>
+  <line x1="0" y1="24" x2="320" y2="24" stroke="#555" stroke-width="0.3"/>
+  <line x1="0" y1="156" x2="320" y2="156" stroke="#555" stroke-width="0.3"/>
+
+  <!-- 刻度标记 -->
+  <g stroke="#FF4D00" stroke-width="1.5">
+    <line x1="40" y1="18" x2="40" y2="22"/>
+    <line x1="80" y1="18" x2="80" y2="22"/>
+    <line x1="120" y1="18" x2="120" y2="22"/>
+    <line x1="200" y1="18" x2="200" y2="22"/>
+    <line x1="240" y1="18" x2="240" y2="22"/>
+    <line x1="280" y1="18" x2="280" y2="22"/>
+    <line x1="40" y1="158" x2="40" y2="162"/>
+    <line x1="80" y1="158" x2="80" y2="162"/>
+    <line x1="160" y1="158" x2="160" y2="162"/>
+    <line x1="240" y1="158" x2="240" y2="162"/>
+    <line x1="280" y1="158" x2="280" y2="162"/>
+  </g>
+
+  <!-- 巨型字母 A 超出画布 -->
+  <text x="-15" y="155" font-family="Arial Black, Impact, sans-serif" font-size="160" font-weight="900" fill="#E8E8E8" letter-spacing="-8">A</text>
+
+  <!-- 红色斜切块 -->
+  <polygon points="120,0 175,0 140,180 85,180" fill="#FF4D00" opacity="0.85"/>
+
+  <!-- 字母 X 叠加碰撞 -->
+  <text x="95" y="140" font-family="Arial Black, Impact, sans-serif" font-size="120" font-weight="900" fill="#1A1A1A" letter-spacing="-5">X</text>
+
+  <!-- 小号工业文字 -->
+  <text x="180" y="35" font-family="Courier New, monospace" font-size="10" fill="#FF4D00" letter-spacing="3">INDUSTRIAL</text>
+  <text x="180" y="48" font-family="Courier New, monospace" font-size="7" fill="#888" letter-spacing="2">TYPE SYSTEM 07</text>
+
+  <!-- 底部粗体文字 -->
+  <text x="10" y="175" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#E8E8E8" letter-spacing="4">BRODY</text>
+  <text x="115" y="175" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#FF4D00" letter-spacing="4">//</text>
+  <text x="155" y="175" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#E8E8E8" letter-spacing="4">TYPE</text>
+
+  <!-- 斜向标尺线 -->
+  <line x1="0" y1="90" x2="320" y2="60" stroke="#444" stroke-width="0.5" stroke-dasharray="4,4"/>
+  <line x1="0" y1="100" x2="320" y2="70" stroke="#444" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- 小十字标记 -->
+  <g stroke="#FF4D00" stroke-width="1">
+    <line x1="260" y1="70" x2="270" y2="70"/>
+    <line x1="265" y1="65" x2="265" y2="75"/>
+    <line x1="260" y1="110" x2="270" y2="110"/>
+    <line x1="265" y1="105" x2="265" y2="115"/>
+  </g>
+
+  <!-- 右下角暗色遮罩 -->
+  <rect x="220" y="140" width="100" height="40" fill="#0A0A0A" opacity="0.6"/>
+
+  <!-- 遮罩上的小字 -->
+  <text x="228" y="158" font-family="Courier New, monospace" font-size="6" fill="#FF4D00" letter-spacing="1">N-01</text>
+  <text x="228" y="170" font-family="Courier New, monospace" font-size="6" fill="#888" letter-spacing="1">GRID 320</text>
+</svg>

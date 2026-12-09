@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b9c7e6"/>
+      <stop offset="35%" stop-color="#8fa6d6"/>
+      <stop offset="70%" stop-color="#6c84bf"/>
+      <stop offset="100%" stop-color="#5a72a8"/>
+    </linearGradient>
+    <linearGradient id="skyReflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6d3" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f5e6d3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6741"/>
+      <stop offset="100%" stop-color="#2d4a1e"/>
+    </linearGradient>
+    <linearGradient id="wisteria" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a5df"/>
+      <stop offset="50%" stop-color="#9b7ec4"/>
+      <stop offset="100%" stop-color="#6b4e8a"/>
+    </linearGradient>
+    <filter id="brushStroke">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="waterRipple">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="5" result="ripple"/>
+      <feDisplacementMap in="SourceGraphic" in2="ripple" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="lilyPad" x="0" y="0" width="60" height="30" patternUnits="userSpaceOnUse">
+      <ellipse cx="30" cy="15" rx="22" ry="8" fill="#3a5a2a" opacity="0.7"/>
+      <ellipse cx="30" cy="15" rx="18" ry="6" fill="#4a7a3a" opacity="0.5"/>
+      <path d="M30,15 L30,9" stroke="#2a4a1a" stroke-width="1.5" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- 水面基底 -->
+  <rect width="320" height="180" fill="url(#water)"/>
+
+  <!-- 天光倒影 -->
+  <ellipse cx="80" cy="40" rx="50" ry="25" fill="url(#skyReflect)" filter="url(#waterRipple)"/>
+  <ellipse cx="200" cy="55" rx="40" ry="20" fill="url(#skyReflect)" filter="url(#waterRipple)"/>
+  <ellipse cx="260" cy="30" rx="35" ry="18" fill="url(#skyReflect)" filter="url(#waterRipple)"/>
+  <ellipse cx="140" cy="70" rx="30" ry="15" fill="url(#skyReflect)" filter="url(#waterRipple)"/>
+
+  <!-- 柳影垂条 -->
+  <g filter="url(#brushStroke)" opacity="0.35">
+    <path d="M30,0 Q35,50 25,100 Q32,120 28,150" stroke="#2a3a1a" stroke-width="8" fill="none"/>
+    <path d="M55,0 Q60,45 48,95 Q55,115 50,145" stroke="#2a3a1a" stroke-width="7" fill="none"/>
+    <path d="M80,0 Q85,55 72,105 Q80,125 75,155" stroke="#2a3a1a" stroke-width="9" fill="none"/>
+    <path d="M240,0 Q245,50 232,100 Q240,120 235,150" stroke="#2a3a1a" stroke-width="8" fill="none"/>
+    <path d="M270,0 Q275,45 262,95 Q270,115 265,145" stroke="#2a3a1a" stroke-width="7" fill="none"/>
+  </g>
+
+  <!-- 睡莲丛 -->
+  <g filter="url(#waterRipple)">
+    <!-- 丛1 -->
+    <ellipse cx="50" cy="100" rx="38" ry="12" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="55" cy="98" rx="30" ry="9" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="45" cy="102" rx="25" ry="8" fill="#5a8a4a" opacity="0.5"/>
+    <ellipse cx="52" cy="97" rx="12" ry="5" fill="#e8b4c8" opacity="0.7"/>
+    <ellipse cx="48" cy="100" rx="10" ry="4" fill="#f0c8d8" opacity="0.6"/>
+
+    <!-- 丛2 -->
+    <ellipse cx="120" cy="130" rx="45" ry="14" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="125" cy="128" rx="35" ry="10" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="115" cy="132" rx="28" ry="9" fill="#5a8a4a" opacity="0.5"/>
+    <ellipse cx="122" cy="127" rx="14" ry="6" fill="#e8b4c8" opacity="0.7"/>
+
+    <!-- 丛3 -->
+    <ellipse cx="200" cy="110" rx="50" ry="15" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="205" cy="108" rx="40" ry="11" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="195" cy="112" rx="32" ry="10" fill="#5a8a4a" opacity="0.5"/>
+    <ellipse cx="202" cy="107" rx="15" ry="6" fill="#f0c8d8" opacity="0.7"/>
+    <ellipse cx="198" cy="110" rx="12" ry="5" fill="#e8b4c8" opacity="0.6"/>
+
+    <!-- 丛4 -->
+    <ellipse cx="280" cy="140" rx="42" ry="13" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="285" cy="138" rx="33" ry="10" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="275" cy="142" rx="26" ry="8" fill="#5a8a4a" opacity="0.5"/>
+
+    <!-- 丛5 -->
+    <ellipse cx="160" cy="155" rx="55" ry="16" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="165" cy="153" rx="44" ry="12" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="155" cy="157" rx="35" ry="11" fill="#5a8a4a" opacity="0.5"/>
+    <ellipse cx="162" cy="152" rx="16" ry="7" fill="#e8b4c8" opacity="0.7"/>
+
+    <!-- 丛6 -->
+    <ellipse cx="30" cy="160" rx="40" ry="12" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="35" cy="158" rx="31" ry="9" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="32" cy="157" rx="13" ry="5" fill="#f0c8d8" opacity="0.7"/>
+
+    <!-- 丛7 -->
+    <ellipse cx="250" cy="95" rx="48" ry="14" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="255" cy="93" rx="38" ry="10" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="252" cy="92" rx="14" ry="6" fill="#e8b4c8" opacity="0.7"/>
+
+    <!-- 丛8 -->
+    <ellipse cx="90" cy="75" rx="35" ry="11" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="95" cy="73" rx="27" ry="8" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="92" cy="72" rx="11" ry="4" fill="#f0c8d8" opacity="0.7"/>
+
+    <!-- 丛9 -->
+    <ellipse cx="300" cy="120" rx="38" ry="12" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="305" cy="118" rx="29" ry="9" fill="#4a7a3a" opacity="0.6"/>
+
+    <!-- 丛10 -->
+    <ellipse cx="180" cy="85" rx="42" ry="13" fill="#3a5a2a" opacity="0.8"/>
+    <ellipse cx="185" cy="83" rx="33" ry="10" fill="#4a7a3a" opacity="0.6"/>
+    <ellipse cx="182" cy="82" rx="13" ry="5" fill="#e8b4c8" opacity="0.7"/>
+  </g>
+
+  <!-- 涟漪 -->
+  <g opacity="0.3" filter="url(#waterRipple)">
+    <ellipse cx="120" cy="130" rx="60" ry="18" fill="none" stroke="#8fa6d6" stroke-width="1"/>
+    <ellipse cx="200" cy="110" rx="65" ry="20" fill="none" stroke="#8fa6d6" stroke-width="1"/>
+    <ellipse cx="160" cy="155" rx="70" ry="21" fill="none" stroke="#8fa6d6" stroke-width="1"/>
+  </g>
+
+  <!-- 日本桥拱桥 -->
+  <g filter="url(#brushStroke)">
+    <path d="M100,180 Q160,40 220,180" fill="none" stroke="url(#bridgeGrad)" stroke-width="12" opacity="0.9"/>
+    <path d="M100,180 Q160,40 220,180" fill="none" stroke="#5a8a4a" stroke-width="6" opacity="0.5"/>
+    <!-- 桥栏杆 -->
+    <path d="M105,170 Q160,50 215,170" fill="none" stroke="#3a5a2a" stroke-width="3" opacity="0.7"/>
+    <!-- 桥柱 -->
+    <line x1="130" y1="145" x2="130" y2="160" stroke="#3a5a2a" stroke-width="3" opacity="0.7"/>
+    <line x1="160" y1="120" x2="160" y2="135" stroke="#3a5a2a" stroke-width="3" opacity="0.7"/>
+    <line x1="190" y1="145" x2="190" y2="160" stroke="#3a5a2a" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- 紫藤花穗 -->
+  <g filter="url(#brushStroke)" opacity="0.8">
+    <ellipse cx="115" cy="155" rx="8" ry="15" fill="url(#wisteria)"/>
+    <ellipse cx="125" cy="148" rx="7" ry="14" fill="url(#wisteria)"/>
+    <ellipse cx="135" cy="140" rx="8" ry="16" fill="url(#wisteria)"/>
+    <ellipse cx="145" cy="132" rx="7" ry="15" fill="url(#wisteria)"/>
+    <ellipse cx="155" cy="125" rx="8" ry="16" fill="url(#wisteria)"/>
+    <ellipse cx="165" cy="125" rx="7" ry="15" fill="url(#wisteria)"/>
+    <ellipse cx="175" cy="132" rx="8" ry="16" fill="url(#wisteria)"/>
+    <ellipse cx="185" cy="140" rx="7" ry="14" fill="url(#wisteria)"/>
+    <ellipse cx="195" cy="148" rx="8" ry="15" fill="url(#wisteria)"/>
+    <ellipse cx="205" cy="155" rx="7" ry="14" fill="url(#wisteria)"/>
+  </g>
+
+  <!-- 绿百叶窗框 -->
+  <rect x="0" y="0" width="12" height="180" fill="#2d4a1e" opacity="0.8"/>
+  <rect x="308" y="0" width="12" height="180" fill="#2d4a1e" opacity="0.8"/>
+  <rect x="0" y="0" width="320" height="8" fill="#2d4a1e" opacity="0.8"/>
+  <rect x="0" y="172" width="320" height="8" fill="#2d4a1e" opacity="0.8"/>
+
+  <!-- 百叶纹理 -->
+  <g opacity="0.4">
+    <line x1="0" y1="20" x2="12" y2="20" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="40" x2="12" y2="40" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="60" x2="12" y2="60" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="80" x2="12" y2="80" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="100" x2="12" y2="100" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="120" x2="12" y2="120" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="140" x2="12" y2="140" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="0" y1="160" x2="12" y2="160" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="20" x2="320" y2="20" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="40" x2="320" y2="40" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="60" x2="320" y2="60" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="80" x2="320" y2="80" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="100" x2="320" y2="100" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="120" x2="320" y2="120" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="140" x2="320" y2="140" stroke="#1a3a0a" stroke-width="2"/>
+    <line x1="308" y1="160" x2="320" y2="160" stroke="#1a3a0a" stroke-width="2"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="120" width="80" height="60" fill="url(#water)" opacity="0.4"/>
+  <rect x="260" y="140" width="60" height="40" fill="#2d4a1e" opacity="0.3"/>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 黄墙底 -->
+  <rect width="320" height="180" fill="#ffd51c"/>
+
+  <!-- 绿地 -->
+  <rect x="0" y="140" width="320" height="40" fill="#16a54a"/>
+
+  <!-- 黑地平线 -->
+  <line x1="0" y1="140" x2="320" y2="140" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- 放射动作线 - 猫周围 -->
+  <g stroke="#000" stroke-linecap="round">
+    <line x1="78" y1="30" x2="58" y2="10" stroke-width="8"/>
+    <line x1="98" y1="22" x2="100" y2="0" stroke-width="8"/>
+    <line x1="118" y1="30" x2="138" y2="10" stroke-width="8"/>
+    <line x1="125" y1="50" x2="148" y2="42" stroke-width="8"/>
+    <line x1="125" y1="70" x2="148" y2="78" stroke-width="8"/>
+    <line x1="118" y1="90" x2="138" y2="110" stroke-width="8"/>
+    <line x1="98" y1="98" x2="100" y2="120" stroke-width="8"/>
+    <line x1="78" y1="90" x2="58" y2="110" stroke-width="8"/>
+    <line x1="70" y1="70" x2="48" y2="78" stroke-width="8"/>
+    <line x1="70" y1="50" x2="48" y2="42" stroke-width="8"/>
+  </g>
+
+  <!-- 猫 - 先描边后填色 -->
+  <g>
+    <!-- 猫身体描边 -->
+    <ellipse cx="100" cy="60" rx="28" ry="22" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <!-- 猫头描边 -->
+    <circle cx="100" cy="28" r="18" fill="none" stroke="#000" stroke-width="26"/>
+    <!-- 猫耳描边 -->
+    <polygon points="86,14 80,0 94,10" fill="none" stroke="#000" stroke-width="26" stroke-linejoin="round"/>
+    <polygon points="114,14 120,0 106,10" fill="none" stroke="#000" stroke-width="26" stroke-linejoin="round"/>
+    <!-- 猫尾描边 -->
+    <path d="M128,60 Q150,50 155,35" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- 猫身体填色 -->
+    <ellipse cx="100" cy="60" rx="28" ry="22" fill="#ffd51c"/>
+    <!-- 猫头填色 -->
+    <circle cx="100" cy="28" r="18" fill="#ffd51c"/>
+    <!-- 猫耳填色 -->
+    <polygon points="86,14 80,0 94,10" fill="#ffd51c"/>
+    <polygon points="114,14 120,0 106,10" fill="#ffd51c"/>
+    <!-- 猫尾填色 -->
+    <path d="M128,60 Q150,50 155,35" fill="none" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- 猫眼 -->
+    <circle cx="93" cy="25" r="3" fill="#000"/>
+    <circle cx="107" cy="25" r="3" fill="#000"/>
+    <!-- 猫嘴 -->
+    <path d="M96,33 L100,37 L104,33" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 跳舞小人 1 - 左 -->
+  <g>
+    <!-- 肢体描边 -->
+    <line x1="210" y1="110" x2="210" y2="70" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="80" x2="190" y2="55" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="80" x2="230" y2="50" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="110" x2="195" y2="135" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="110" x2="225" y2="135" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="210" cy="55" r="16" fill="none" stroke="#000" stroke-width="26"/>
+
+    <!-- 肢体填色 -->
+    <line x1="210" y1="110" x2="210" y2="70" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="80" x2="190" y2="55" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="80" x2="230" y2="50" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="110" x2="195" y2="135" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="210" y1="110" x2="225" y2="135" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="210" cy="55" r="16" fill="#ffd51c"/>
+  </g>
+
+  <!-- 跳舞小人 2 - 右 -->
+  <g>
+    <line x1="270" y1="110" x2="270" y2="65" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="75" x2="250" y2="45" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="75" x2="290" y2="55" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="110" x2="255" y2="138" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="110" x2="285" y2="138" stroke="#000" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="270" cy="48" r="16" fill="none" stroke="#000" stroke-width="26"/>
+
+    <line x1="270" y1="110" x2="270" y2="65" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="75" x2="250" y2="45" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="75" x2="290" y2="55" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="110" x2="255" y2="138" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <line x1="270" y1="110" x2="285" y2="138" stroke="#ffd51c" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="270" cy="48" r="16" fill="#ffd51c"/>
+  </g>
+
+  <!-- 动作弧线 - 小人 1 -->
+  <path d="M185,40 Q175,25 180,15" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M235,35 Q245,20 240,10" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 动作弧线 - 小人 2 -->
+  <path d="M245,30 Q235,15 240,5" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M295,40 Q305,25 300,15" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#fade)" pointer-events="none"/>
+</svg>

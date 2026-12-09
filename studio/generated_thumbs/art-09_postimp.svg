@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a6c"/>
+      <stop offset="40%" stop-color="#2d4a9e"/>
+      <stop offset="70%" stop-color="#4a6ab8"/>
+      <stop offset="100%" stop-color="#c9a84c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a6d2f"/>
+      <stop offset="100%" stop-color="#5a3d1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8d0" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#f0c040" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f0c040" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wallstrokes" x="0" y="0" width="18" height="26" patternUnits="userSpaceOnUse">
+      <path d="M9 0 Q7 8 9 13 Q11 18 9 26" stroke="#2a4a8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M4 0 Q2 8 4 13 Q6 18 4 26" stroke="#3a5a9a" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M14 0 Q12 8 14 13 Q16 18 14 26" stroke="#1a3a6a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    </pattern>
+    <pattern id="floorstrokes" x="0" y="0" width="20" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 Q10 5 20 7" stroke="#6a4d1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M0 3 Q10 1 20 3" stroke="#7a5d2a" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+    </pattern>
+    <filter id="turbulence">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect x="0" y="0" width="320" height="110" fill="url(#sky)"/>
+
+  <!-- 星空漩涡 -->
+  <g opacity="0.9">
+    <circle cx="60" cy="30" r="18" fill="none" stroke="#f0d060" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.8"/>
+    <circle cx="60" cy="30" r="10" fill="none" stroke="#f0d060" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.6"/>
+    <circle cx="60" cy="30" r="3" fill="#fff8d0"/>
+    <circle cx="150" cy="18" r="12" fill="none" stroke="#f0d060" stroke-width="2" stroke-dasharray="3 4" opacity="0.7"/>
+    <circle cx="150" cy="18" r="2" fill="#fff8d0"/>
+    <circle cx="250" cy="25" r="15" fill="none" stroke="#f0d060" stroke-width="2.2" stroke-dasharray="4 5" opacity="0.7"/>
+    <circle cx="250" cy="25" r="2.5" fill="#fff8d0"/>
+    <circle cx="280" cy="50" r="1.5" fill="#fff8d0" opacity="0.9"/>
+    <circle cx="200" cy="40" r="1.5" fill="#fff8d0" opacity="0.8"/>
+    <circle cx="100" cy="55" r="1.2" fill="#fff8d0" opacity="0.7"/>
+    <circle cx="30" cy="50" r="1.5" fill="#fff8d0" opacity="0.8"/>
+  </g>
+
+  <!-- 月亮 -->
+  <circle cx="220" cy="28" r="14" fill="url(#glow)"/>
+  <circle cx="220" cy="28" r="8" fill="#fff8d0" opacity="0.9"/>
+
+  <!-- 远山 -->
+  <path d="M0 95 Q40 65 80 85 Q120 55 160 80 Q200 60 240 82 Q280 65 320 85 L320 110 L0 110Z" fill="#2a3a5a" opacity="0.7"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="110" width="320" height="70" fill="url(#ground)"/>
+
+  <!-- 地面透视线笔触 -->
+  <g opacity="0.6">
+    <path d="M0 115 Q80 108 160 118 Q240 112 320 116" stroke="#8a6d2f" stroke-width="2" fill="none"/>
+    <path d="M0 130 Q80 122 160 132 Q240 126 320 130" stroke="#7a5d2a" stroke-width="2" fill="none"/>
+    <path d="M0 145 Q80 136 160 146 Q240 140 320 144" stroke="#6a4d1a" stroke-width="2" fill="none"/>
+    <path d="M0 160 Q80 152 160 162 Q240 156 320 160" stroke="#5a3d1a" stroke-width="1.8" fill="none"/>
+  </g>
+
+  <!-- 地面透视汇聚线 -->
+  <g stroke="#5a3d1a" stroke-width="1.2" opacity="0.5">
+    <line x1="160" y1="110" x2="80" y2="180"/>
+    <line x1="160" y1="110" x2="240" y2="180"/>
+    <line x1="160" y1="110" x2="40" y2="180"/>
+    <line x1="160" y1="110" x2="280" y2="180"/>
+    <line x1="160" y1="110" x2="0" y2="170"/>
+    <line x1="160" y1="110" x2="320" y2="170"/>
+  </g>
+
+  <!-- 房屋 -->
+  <g>
+    <rect x="170" y="70" width="40" height="40" fill="#3a3a5a" stroke="#1a1a3a" stroke-width="1.5"/>
+    <polygon points="165,70 190,50 215,70" fill="#4a3a2a" stroke="#2a1a0a" stroke-width="1"/>
+    <rect x="185" y="82" width="10" height="12" fill="#f0d060" opacity="0.7"/>
+    <rect x="178" y="95" width="8" height="15" fill="#2a2a4a"/>
+    <!-- 窗户光晕 -->
+    <circle cx="190" cy="88" r="8" fill="url(#glow)" opacity="0.5"/>
+  </g>
+
+  <!-- 柏树 -->
+  <g>
+    <path d="M60 110 Q55 80 58 50 Q62 30 60 15 Q58 30 62 50 Q65 80 60 110Z" fill="#1a3a1a" stroke="#0a2a0a" stroke-width="1.5"/>
+    <path d="M60 110 Q50 85 55 60 Q58 40 55 25 Q52 40 55 60 Q58 85 60 110Z" fill="#2a4a2a" opacity="0.7"/>
+    <path d="M60 110 Q68 85 65 60 Q62 40 65 25 Q68 40 65 60 Q62 85 60 110Z" fill="#1a4a1a" opacity="0.6"/>
+  </g>
+
+  <!-- 地面短笔触（梵高风格） -->
+  <g stroke="#8a6d2f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8">
+    <path d="M20 120 q8 -3 10 0"/>
+    <path d="M50 128 q6 -2 8 0"/>
+    <path d="M100 135 q7 -3 9 0"/>
+    <path d="M200 125 q8 -3 10 0"/>
+    <path d="M250 133 q6 -2 8 0"/>
+    <path d="M290 120 q7 -3 9 0"/>
+    <path d="M35 145 q6 -2 8 0"/>
+    <path d="M120 150 q7 -3 9 0"/>
+    <path d="M220 148 q6 -2 8 0"/>
+    <path d="M270 155 q7 -3 9 0"/>
+  </g>
+
+  <!-- 天空短笔触 -->
+  <g stroke="#f0d060" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M80 20 q6 -4 8 0"/>
+    <path d="M120 35 q5 -3 7 0"/>
+    <path d="M180 15 q6 -4 8 0"/>
+    <path d="M240 40 q5 -3 7 0"/>
+    <path d="M300 30 q6 -4 8 0"/>
+    <path d="M40 45 q5 -3 7 0"/>
+  </g>
+
+  <!-- 深蓝描边环境线 -->
+  <g stroke="#1a2a4a" stroke-width="1.2" fill="none" opacity="0.5">
+    <path d="M0 110 Q80 105 160 110 Q240 105 320 110"/>
+    <path d="M170 70 L210 70 L215 70 L210 110 L170 110Z"/>
+  </g>
+
+  <!-- 灯晕环外扩 -->
+  <circle cx="190" cy="88" r="14" fill="none" stroke="#f0d060" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.6"/>
+  <circle cx="190" cy="88" r="20" fill="none" stroke="#f0d060" stroke-width="1" stroke-dasharray="2 6" opacity="0.35"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="160" width="320" height="20" fill="url(#ground)" opacity="0.4"/>
+</svg>

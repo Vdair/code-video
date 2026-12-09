@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="crayon-texture" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-edge">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="3" seed="5" result="turb"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="bg-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fefdf8"/>
+      <stop offset="100%" stop-color="#faf7ed"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 白纸背景 -->
+  <rect width="320" height="180" fill="url(#bg-paper)"/>
+
+  <!-- 纸面纹理斑点 -->
+  <circle cx="45" cy="30" r="1.2" fill="#e8e0cc" opacity="0.5"/>
+  <circle cx="280" cy="150" r="0.8" fill="#e8e0cc" opacity="0.4"/>
+  <circle cx="200" cy="20" r="1" fill="#e8e0cc" opacity="0.3"/>
+
+  <!-- 成人（左侧，较高） -->
+  <g filter="url(#crayon-texture)">
+    <!-- 成人头部 -->
+    <ellipse cx="110" cy="68" rx="18" ry="20" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <!-- 成人点眼 -->
+    <circle cx="103" cy="65" r="2.5" fill="#2a1a0a"/>
+    <circle cx="117" cy="65" r="2.5" fill="#2a1a0a"/>
+    <!-- 成人歪嘴 -->
+    <path d="M104,78 Q110,82 118,76" fill="none" stroke="#3a2a1a" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+    <!-- 成人头发乱涂 -->
+    <path d="M92,55 Q95,42 105,38 Q115,35 125,40 Q132,48 128,55" fill="none" stroke="#4a3520" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M95,50 Q100,42 108,40" fill="none" stroke="#5a4030" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M118,42 Q124,38 128,45" fill="none" stroke="#5a4030" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <!-- 成人身体 -->
+    <path d="M110,88 L110,135" fill="none" stroke="#3a2a1a" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+    <!-- 成人手臂（弯腰递东西） -->
+    <path d="M110,100 Q95,108 88,118" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+    <path d="M110,100 Q125,105 130,115" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+    <!-- 成人腿 -->
+    <path d="M110,135 L98,162" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <path d="M110,135 L122,162" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <!-- 成人鞋子 -->
+    <ellipse cx="95" cy="164" rx="8" ry="3.5" fill="#5a3a20" opacity="0.7"/>
+    <ellipse cx="125" cy="164" rx="8" ry="3.5" fill="#5a3a20" opacity="0.7"/>
+  </g>
+
+  <!-- 儿童（右侧，较矮） -->
+  <g filter="url(#crayon-texture)">
+    <!-- 儿童头部 -->
+    <ellipse cx="210" cy="95" rx="14" ry="16" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <!-- 儿童点眼 -->
+    <circle cx="205" cy="93" r="2.2" fill="#2a1a0a"/>
+    <circle cx="216" cy="93" r="2.2" fill="#2a1a0a"/>
+    <!-- 儿童歪嘴 -->
+    <path d="M205,104 Q210,107 217,103" fill="none" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <!-- 儿童头发乱涂 -->
+    <path d="M196,84 Q200,72 210,68 Q218,66 224,72 Q226,80 224,84" fill="none" stroke="#4a3520" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M200,78 Q206,70 212,68" fill="none" stroke="#5a4030" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+    <!-- 儿童身体 -->
+    <path d="M210,111 L210,148" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+    <!-- 儿童手臂（伸手接东西） -->
+    <path d="M210,118 Q195,122 188,130" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M210,118 Q222,120 228,128" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- 儿童腿 -->
+    <path d="M210,148 L200,168" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M210,148 L220,168" fill="none" stroke="#3a2a1a" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+    <!-- 儿童鞋子 -->
+    <ellipse cx="197" cy="170" rx="7" ry="3" fill="#5a3a20" opacity="0.7"/>
+    <ellipse cx="223" cy="170" rx="7" ry="3" fill="#5a3a20" opacity="0.7"/>
+  </g>
+
+  <!-- 传递的物体（蜡笔涂抹的苹果） -->
+  <g filter="url(#crayon-texture)">
+    <circle cx="140" cy="118" r="9" fill="none" stroke="#c43a30" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M140,109 Q143,104 148,106" fill="none" stroke="#5a8a30" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M140,109 Q137,104 133,106" fill="none" stroke="#5a8a30" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <!-- 苹果高光乱涂 -->
+    <path d="M135,114 Q137,112 139,114" fill="none" stroke="#f0d0c0" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- 地面乱涂线条 -->
+  <g filter="url(#crayon-texture)">
+    <path d="M60,168 Q120,172 180,170 Q240,168 280,172" fill="none" stroke="#8a7a60" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M70,172 Q130,176 190,174 Q250,172 290,176" fill="none" stroke="#8a7a60" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- 顶部手写标题 -->
+  <g filter="url(#crayon-texture)">
+    <text x="160" y="22" text-anchor="middle" font-family="Comic Sans MS, cursive, sans-serif" font-size="13" fill="#4a3520" opacity="0.75" transform="rotate(-2, 160, 22)">妈妈给我苹果</text>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="280" y="140" width="40" height="40" fill="url(#bg-paper)" opacity="0.0"/>
+  <path d="M320,180 L320,155 Q300,165 280,180 Z" fill="#3a2a1a" opacity="0.08"/>
+</svg>

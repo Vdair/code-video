@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fdfaf2"/>
+      <stop offset="1" stop-color="#f5edda"/>
+    </linearGradient>
+    <linearGradient id="drBrush" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#e8d5b8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#e8d5b8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e8d5b8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="drBrush2" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#dcc9a8" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#dcc9a8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#dcc9a8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skinBase" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f9e3d4"/>
+      <stop offset="1" stop-color="#f5d8c5"/>
+    </linearGradient>
+    <linearGradient id="shadowTone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eac4b0"/>
+      <stop offset="1" stop-color="#dfb09a"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#c8b8d8"/>
+      <stop offset="1" stop-color="#b5a3c9"/>
+    </linearGradient>
+    <filter id="softEdge" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+    <filter id="brushTex" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 白纸背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 背景干刷扫痕 左后侧 -->
+  <g filter="url(#softEdge)">
+    <rect x="40" y="30" width="90" height="55" rx="25" fill="url(#drBrush)" transform="rotate(-8 85 57)" opacity="0.5"/>
+    <rect x="60" y="90" width="70" height="40" rx="20" fill="url(#drBrush2)" transform="rotate(5 95 110)" opacity="0.4"/>
+    <rect x="200" y="25" width="80" height="50" rx="22" fill="url(#drBrush)" transform="rotate(10 240 50)" opacity="0.35"/>
+    <rect x="220" y="100" width="60" height="35" rx="18" fill="url(#drBrush2)" transform="rotate(-6 250 117)" opacity="0.3"/>
+  </g>
+
+  <!-- 人物组 -->
+  <g filter="url(#brushTex)">
+    <!-- 第二人物（后方，较小） -->
+    <g transform="translate(215, 38)">
+      <!-- 头发 -->
+      <path d="M22,12 Q26,-2 34,-4 Q40,-3 42,6 L40,30 Q36,36 30,36 Q24,34 22,28 Z" fill="#7d6b5a" opacity="0.85"/>
+      <!-- 脸 -->
+      <ellipse cx="32" cy="16" rx="11" ry="12" fill="url(#skinBase)"/>
+      <!-- 形状阴影 -->
+      <path d="M24,22 Q28,26 34,25 Q38,24 39,20 Q36,26 30,27 Q25,26 24,22Z" fill="url(#shadowTone)" opacity="0.7"/>
+      <path d="M23,14 Q26,12 28,14 Q26,13 23,14Z" fill="url(#shadowTone)" opacity="0.5"/>
+      <!-- 衣袍 -->
+      <path d="M14,50 Q20,38 32,36 Q44,38 50,50 L52,92 Q40,96 30,95 Q18,94 14,92 Z" fill="#c9b8a8" opacity="0.7"/>
+      <path d="M20,52 Q28,48 36,50 Q42,52 46,56 L44,80 Q34,84 24,82 Q18,78 20,52Z" fill="#b8a594" opacity="0.55"/>
+    </g>
+
+    <!-- 主人物（前方，较大） -->
+    <g transform="translate(70, 12)">
+      <!-- 头发 复古卷发 -->
+      <path d="M38,-4 Q30,-14 22,-10 Q14,-4 16,8 Q12,4 14,-2 Q18,-10 28,-12 Q40,-10 44,0 Q46,6 42,12 Q38,16 34,14 Q40,12 42,6 Q38,-2 38,-4Z" fill="#8b7355"/>
+      <path d="M18,8 Q10,14 12,26 Q14,34 20,38 Q16,30 18,22 Q20,14 18,8Z" fill="#8b7355"/>
+      <path d="M44,6 Q50,12 48,22 Q46,30 40,34 Q44,26 42,18 Q40,10 44,6Z" fill="#8b7355"/>
+
+      <!-- 脸 奶白透粉 -->
+      <ellipse cx="30" cy="16" rx="14" ry="15" fill="url(#skinBase)"/>
+
+      <!-- 桃色形状阴影 颧骨/眼窝/鼻侧/下巴底/脖下 -->
+      <path d="M18,22 Q22,28 28,29 Q34,30 38,27 Q40,24 41,20 Q38,28 32,31 Q24,32 18,22Z" fill="url(#shadowTone)" opacity="0.75"/>
+      <path d="M16,14 Q20,11 24,13 Q20,12 16,14Z" fill="url(#shadowTone)" opacity="0.5"/>
+      <path d="M36,13 Q40,11 44,14 Q40,12 36,13Z" fill="url(#shadowTone)" opacity="0.45"/>
+      <path d="M26,6 Q30,4 34,6 Q32,5 28,5 Q26,5 26,6Z" fill="url(#shadowTone)" opacity="0.4"/>
+      <!-- 鼻侧阴影 -->
+      <path d="M28,12 L27,18 Q28,20 30,21 Q29,18 29,14Z" fill="url(#shadowTone)" opacity="0.5"/>
+      <!-- 脖下阴影 -->
+      <path d="M22,30 Q26,36 34,35 Q38,34 40,32 Q34,38 26,37 Q20,34 22,30Z" fill="url(#shadowTone)" opacity="0.6"/>
+
+      <!-- 眼睛 简洁 -->
+      <ellipse cx="24" cy="17" rx="2.2" ry="2.8" fill="#5a4a3a"/>
+      <ellipse cx="36" cy="17" rx="2.2" ry="2.8" fill="#5a4a3a"/>
+      <!-- 眉毛 -->
+      <path d="M20,12 Q24,10 27,11" stroke="#7a6a58" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M33,11 Q36,10 40,12" stroke="#7a6a58" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- 嘴唇 极简 -->
+      <path d="M27,25 Q30,27 33,25" stroke="#c48a7a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+      <!-- 衣服 大块水粉平扫 大量露纸 -->
+      <path d="M8,48 Q16,36 30,34 Q44,36 52,48 L54,96 Q42,102 30,101 Q18,100 8,96 Z" fill="url(#dressGrad)" opacity="0.75"/>
+      <!-- 衣服上的大块笔触 -->
+      <path d="M14,52 Q24,44 36,46 Q46,48 50,54 L48,78 Q36,84 24,82 Q14,78 12,70 Z" fill="#d8cbe8" opacity="0.5"/>
+      <path d="M20,58 Q30,52 40,56 Q46,60 48,66 L46,86 Q34,90 22,88 Q16,84 18,74 Z" fill="#a893c0" opacity="0.45"/>
+      <!-- 定型线 -->
+      <path d="M10,50 Q28,38 50,50" stroke="#8a7598" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M12,92 Q30,99 48,94" stroke="#8a7598" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <!-- 领口 -->
+      <path d="M24,34 Q30,40 36,34" stroke="#8a7598" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- 手臂 -->
+      <path d="M8,52 Q2,60 4,70 Q6,76 10,78" fill="url(#skinBase)" stroke="url(#shadowTone)" stroke-width="0.8" opacity="0.85"/>
+      <path d="M52,52 Q58,58 56,68 Q54,74 50,76" fill="url(#skinBase)" stroke="url(#shadowTone)" stroke-width="0.8" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- 单点强色 小物 -->
+  <g transform="translate(148, 132)">
+    <rect x="-6" y="-8" width="12" height="16" rx="2" fill="#d45a3a" opacity="0.9"/>
+    <rect x="-2" y="-12" width="4" height="4" rx="1" fill="#e8a050" opacity="0.8"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 极克制 -->
+  <linearGradient id="cornerMask" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2a1a" stop-opacity="0"/>
+    <stop offset="1" stop-color="#3a2a1a" stop-opacity="0.18"/>
+  </linearGradient>
+  <rect x="200" y="100" width="120" height="80" fill="url(#cornerMask)" opacity="0.5"/>
+</svg>

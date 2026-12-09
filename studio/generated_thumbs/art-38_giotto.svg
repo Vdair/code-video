@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8b89a"/>
+      <stop offset="100%" stop-color="#a89470"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a7a5c"/>
+      <stop offset="100%" stop-color="#6b5b3e"/>
+    </linearGradient>
+    <linearGradient id="robe1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a7a9a"/>
+      <stop offset="60%" stop-color="#3d5a78"/>
+      <stop offset="100%" stop-color="#2c4358"/>
+    </linearGradient>
+    <linearGradient id="robe2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9a6b4a"/>
+      <stop offset="60%" stop-color="#7a4e32"/>
+      <stop offset="100%" stop-color="#5c3a22"/>
+    </linearGradient>
+    <linearGradient id="robe3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6a4a"/>
+      <stop offset="100%" stop-color="#2e4a2e"/>
+    </linearGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d8a0"/>
+      <stop offset="100%" stop-color="#c8a860"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a6a50"/>
+      <stop offset="100%" stop-color="#5a4a35"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9a8a6a"/>
+      <stop offset="50%" stop-color="#7a6a50"/>
+      <stop offset="100%" stop-color="#5a4a35"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1a140e" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1a140e" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 山岩背景 -->
+  <path d="M0 100 L40 55 L75 80 L110 40 L145 70 L180 30 L210 65 L250 35 L280 70 L320 45 L320 120 L0 120 Z" fill="url(#rock)" opacity="0.7"/>
+  <path d="M0 120 L320 120 L320 140 L0 140 Z" fill="url(#ground)"/>
+
+  <!-- 建筑拱门 -->
+  <rect x="110" y="30" width="70" height="90" rx="35" ry="35" fill="url(#arch)" opacity="0.8"/>
+  <rect x="115" y="35" width="60" height="80" rx="30" ry="30" fill="#8a7a5c" opacity="0.5"/>
+
+  <!-- 中央人物（圣母/圣徒） -->
+  <!-- 身体 -->
+  <path d="M145 75 Q155 70 165 75 L170 120 Q160 130 150 120 Z" fill="url(#robe1)"/>
+  <!-- 头 -->
+  <circle cx="155" cy="58" r="12" fill="#d4b896"/>
+  <!-- 光环 -->
+  <circle cx="155" cy="55" r="16" fill="none" stroke="url(#halo)" stroke-width="3"/>
+  <circle cx="155" cy="55" r="18" fill="none" stroke="#c8a860" stroke-width="1" opacity="0.6"/>
+  <!-- 脸部特征 -->
+  <circle cx="151" cy="56" r="1.5" fill="#3a2a1a"/>
+  <circle cx="159" cy="56" r="1.5" fill="#3a2a1a"/>
+  <path d="M153 61 Q155 63 157 61" stroke="#3a2a1a" stroke-width="1" fill="none"/>
+  <!-- 衣褶 -->
+  <path d="M155 78 Q152 90 153 105" stroke="#1a2a3a" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M162 80 Q165 95 163 110" stroke="#1a2a3a" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M148 82 Q145 95 147 108" stroke="#1a2a3a" stroke-width="1" fill="none" opacity="0.4"/>
+
+  <!-- 左侧人物（跪姿） -->
+  <path d="M95 105 Q100 95 105 105 L110 130 Q100 135 92 130 Z" fill="url(#robe2)"/>
+  <circle cx="100" cy="88" r="10" fill="#c8a888"/>
+  <circle cx="100" cy="85" r="13" fill="none" stroke="url(#halo)" stroke-width="2.5"/>
+  <path d="M97 92 Q100 94 103 92" stroke="#3a2a1a" stroke-width="1" fill="none"/>
+  <!-- 手部接触 -->
+  <path d="M108 112 Q115 115 120 112" stroke="#c8a888" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- 右侧人物（站立） -->
+  <path d="M215 70 Q225 65 235 70 L238 115 Q228 125 218 115 Z" fill="url(#robe3)"/>
+  <circle cx="225" cy="52" r="11" fill="#d4b896"/>
+  <circle cx="225" cy="49" r="14" fill="none" stroke="url(#halo)" stroke-width="2.5"/>
+  <path d="M221 54 Q225 56 229 54" stroke="#3a2a1a" stroke-width="1" fill="none"/>
+  <path d="M228 75 Q232 90 230 105" stroke="#1a3a1a" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- 右臂伸向中央 -->
+  <path d="M218 80 Q200 85 195 90" stroke="#4a6a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="193" cy="91" r="3" fill="#c8a888"/>
+
+  <!-- 地面石板 -->
+  <path d="M0 140 L320 140 L320 150 L0 150 Z" fill="#5a4a35" opacity="0.5"/>
+  <line x1="0" y1="145" x2="320" y2="145" stroke="#4a3a28" stroke-width="1" opacity="0.4"/>
+  <line x1="40" y1="140" x2="40" y2="150" stroke="#4a3a28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="120" y1="140" x2="120" y2="150" stroke="#4a3a28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="200" y1="140" x2="200" y2="150" stroke="#4a3a28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="280" y1="140" x2="280" y2="150" stroke="#4a3a28" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- 衣褶阴影 -->
+  <path d="M150 120 Q155 128 160 120" stroke="#1a2a3a" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M220 115 Q225 122 230 115" stroke="#1a3a1a" stroke-width="1" fill="none" opacity="0.3"/>
+
+  <!-- 颗粒纹理 -->
+  <rect width="320" height="180" filter="url(#grain)" opacity="0.6"/>
+
+  <!-- 底部暗角 -->
+  <rect width="320" height="40" y="140" fill="url(#fade)" opacity="0.5"/>
+</svg>

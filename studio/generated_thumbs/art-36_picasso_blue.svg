@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132240"/>
+      <stop offset="55%" stop-color="#1d3866"/>
+      <stop offset="100%" stop-color="#2d5a94"/>
+    </linearGradient>
+    <linearGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5" gradientUnits="objectBoundingBox" spreadMethod="pad">
+      <stop offset="0%" stop-color="#b6c8d8" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#6b8fb6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2d5a94" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d5a94"/>
+      <stop offset="100%" stop-color="#132240"/>
+    </linearGradient>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="n" mode="multiply" result="g"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.6"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="canvasTex" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <circle cx="1" cy="1" r="0.4" fill="#b6c8d8" opacity="0.12"/>
+      <circle cx="3" cy="3" r="0.4" fill="#132240" opacity="0.15"/>
+    </pattern>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132240" stop-opacity="0.55"/>
+      <stop offset="30%" stop-color="#132240" stop-opacity="0.1"/>
+      <stop offset="70%" stop-color="#132240" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#132240" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景墙与地面 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+  <rect x="0" y="95" width="320" height="85" fill="#132240" opacity="0.7"/>
+  <line x1="0" y1="98" x2="320" y2="98" stroke="#3b6878" stroke-width="2" opacity="0.5"/>
+
+  <!-- 窗外夜海 -->
+  <rect x="215" y="18" width="90" height="72" fill="#1d3866" stroke="#3b6878" stroke-width="3"/>
+  <path d="M215 55 Q230 48 245 55 T275 55 T305 55 L305 90 L215 90 Z" fill="#2d5a94" opacity="0.6"/>
+  <path d="M215 62 Q228 56 240 62 T268 62 T290 62" fill="none" stroke="#6b8fb6" stroke-width="1" opacity="0.5"/>
+  <path d="M215 70 Q232 64 248 70 T278 70 T305 70" fill="none" stroke="#3b6878" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- 月亮与光晕 -->
+  <circle cx="275" cy="35" r="18" fill="url(#moonGlow)" opacity="0.7"/>
+  <circle cx="275" cy="35" r="8" fill="#b6c8d8" opacity="0.85"/>
+  <circle cx="273" cy="33" r="6" fill="#b6c8d8" opacity="0.4"/>
+
+  <!-- 月光碎影 -->
+  <ellipse cx="240" cy="52" rx="12" ry="2" fill="#b6c8d8" opacity="0.25"/>
+  <ellipse cx="260" cy="58" rx="8" ry="1.5" fill="#b6c8d8" opacity="0.2"/>
+  <ellipse cx="285" cy="48" rx="6" ry="1" fill="#b6c8d8" opacity="0.3"/>
+
+  <!-- 云 -->
+  <path d="M220 28 Q230 22 238 28 Q246 24 252 30 Q258 36 250 38 L220 38 Q214 34 220 28Z" fill="#2d5a94" opacity="0.5"/>
+  <path d="M250 22 Q258 18 264 22 Q270 20 274 24 Q278 28 272 30 L250 30 Q246 26 250 22Z" fill="#3b6878" opacity="0.4"/>
+
+  <!-- 桌子 -->
+  <path d="M40 115 L250 115 L265 130 L280 125 L295 138 L55 138 Z" fill="url(#tableGrad)" stroke="#6b8fb6" stroke-width="2" opacity="0.9"/>
+
+  <!-- 桌面上的碗/杯子 -->
+  <ellipse cx="180" cy="118" rx="18" ry="6" fill="#3b6878" stroke="#6b8fb6" stroke-width="1.5"/>
+  <path d="M168 118 Q168 105 172 102 L188 102 Q192 105 192 118" fill="#2d5a94" stroke="#6b8fb6" stroke-width="1.5" opacity="0.8"/>
+
+  <!-- 人物：拉长的忧郁吉他手（蓝色时期标志性形象） -->
+  <g filter="url(#rough)" opacity="0.95">
+    <!-- 拉长的身体与头 -->
+    <ellipse cx="105" cy="60" rx="14" ry="18" fill="#2d5a94" stroke="#6b8fb6" stroke-width="2.5"/>
+    <!-- 脖子拉长 -->
+    <rect x="99" y="72" width="12" height="20" fill="#2d5a94" stroke="#6b8fb6" stroke-width="2"/>
+    <!-- 瘦长躯干 -->
+    <path d="M90 90 Q95 88 105 90 Q115 92 120 90 L125 115 Q115 120 100 120 Q88 118 90 90Z" fill="#1d3866" stroke="#6b8fb6" stroke-width="2.5"/>
+    <!-- 左臂下垂拉长 -->
+    <path d="M92 95 Q80 105 70 115 Q62 122 58 130" fill="none" stroke="#2d5a94" stroke-width="7" stroke-linecap="round"/>
+    <path d="M92 95 Q80 105 70 115 Q62 122 58 130" fill="none" stroke="#6b8fb6" stroke-width="2" stroke-linecap="round"/>
+    <!-- 右臂抱吉他 -->
+    <path d="M118 95 Q128 100 132 110 Q135 118 130 125" fill="none" stroke="#2d5a94" stroke-width="7" stroke-linecap="round"/>
+    <path d="M118 95 Q128 100 132 110 Q135 118 130 125" fill="none" stroke="#6b8fb6" stroke-width="2" stroke-linecap="round"/>
+    <!-- 手 -->
+    <circle cx="58" cy="130" r="4" fill="#2d5a94" stroke="#6b8fb6" stroke-width="1.5"/>
+    <circle cx="130" cy="125" r="4" fill="#2d5a94" stroke="#6b8fb6" stroke-width="1.5"/>
+
+    <!-- 吉他 -->
+    <path d="M125 100 Q140 95 148 105 Q155 115 150 128 Q145 138 135 140 Q125 138 125 128 Z" fill="#132240" stroke="#6b8fb6" stroke-width="2.5"/>
+    <circle cx="137" cy="112" r="5" fill="#3b6878" stroke="#6b8fb6" stroke-width="1.5"/>
+    <line x1="128" y1="102" x2="145" y2="138" stroke="#b6c8d8" stroke-width="1" opacity="0.7"/>
+
+    <!-- 披肩褶线 -->
+    <path d="M92 100 Q100 108 110 104" fill="none" stroke="#b6c8d8" stroke-width="1.5" opacity="0.6"/>
+    <path d="M95 108 Q103 114 112 110" fill="none" stroke="#b6c8d8" stroke-width="1.5" opacity="0.5"/>
+    <path d="M90 115 Q100 120 108 116" fill="none" stroke="#6b8fb6" stroke-width="1" opacity="0.7"/>
+
+    <!-- 冷光渐变在人物上 -->
+    <ellipse cx="105" cy="70" rx="30" ry="35" fill="#b6c8d8" opacity="0.08"/>
+  </g>
+
+  <!-- 橘白猫（用明度区分：橘=中蓝） -->
+  <g filter="url(#rough)">
+    <ellipse cx="210" cy="125" rx="12" ry="7" fill="#3b6878" stroke="#6b8fb6" stroke-width="1.5"/>
+    <circle cx="202" cy="118" r="5" fill="#3b6878" stroke="#6b8fb6" stroke-width="1.5"/>
+    <path d="M198 114 L196 108 L201 112" fill="#3b6878" stroke="#6b8fb6" stroke-width="1"/>
+    <path d="M205 114 L207 108 L209 112" fill="#3b6878" stroke="#6b8fb6" stroke-width="1"/>
+    <circle cx="200" cy="117" r="1" fill="#b6c8d8"/>
+    <circle cx="204" cy="117" r="1" fill="#b6c8d8"/>
+    <!-- 尾巴 -->
+    <path d="M220 125 Q228 120 230 112" fill="none" stroke="#3b6878" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 粗轮廓线（visibleLines） -->
+  <path d="M92 95 Q80 105 70 115 Q62 122 58 130" fill="none" stroke="#132240" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M118 95 Q128 100 132 110 Q135 118 130 125" fill="none" stroke="#132240" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M90 90 Q95 88 105 90 Q115 92 120 90 L125 115 Q115 120 100 120 Q88 118 90 90Z" fill="none" stroke="#132240" stroke-width="3" opacity="0.4"/>
+
+  <!-- 画布纹理叠加 -->
+  <rect width="320" height="180" fill="url(#canvasTex)" opacity="0.7"/>
+
+  <!-- 冷暗角 -->
+  <rect width="320" height="180" fill="url(#vignette)"/>
+
+  <!-- 极淡干刷细丝 -->
+  <line x1="30" y1="40" x2="80" y2="35" stroke="#b6c8d8" stroke-width="0.5" opacity="0.2"/>
+  <line x1="150" y1="25" x2="200" y2="20" stroke="#b6c8d8" stroke-width="0.5" opacity="0.15"/>
+  <line x1="100" y1="140" x2="160" y2="145" stroke="#6b8fb6" stroke-width="0.5" opacity="0.18"/>
+  <line x1="240" y1="100" x2="290" y2="95" stroke="#b6c8d8" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- 窗框原样拷回 -->
+  <rect x="215" y="18" width="90" height="72" fill="none" stroke="#6b8fb6" stroke-width="3"/>
+  <line x1="260" y1="18" x2="260" y2="90" stroke="#6b8fb6" stroke-width="1.5" opacity="0.6"/>
+  <line x1="215" y1="50" x2="305" y2="50" stroke="#6b8fb6" stroke-width="1.5" opacity="0.6"/>
+</svg>

@@ -1,0 +1,43 @@
+identity:
+  name: "Stop-Motion Craft (8 Materials)"
+  category: "stop-motion"
+  mood: "tactile, handmade, charming, miniature"
+  pace: "rhythmic"
+  best_for: "40-60s stop-motion character stories in clay, papercraft, tin, felt, cardboard, wood, crochet, or patchwork fabric"
+
+visual_language:
+  color_palette:
+    primary: ["#E07A5F", "#3D405B"]
+    accent: ["#F2CC8F", "#81B29A"]
+    background: "#F4EFE6"
+    text: "#2B2D42"
+    muted: "#6C757D"
+  composition: "miniature physical stage with empty background plate + transparent-cutout character/action sheets + contact shadows"
+  texture: "tactile handmade material chosen from 8 packages (clay, papercraft, tin, felt, cardboard, wood, crochet, fabric)"
+
+typography:
+  headings:
+    font: "EB Garamond"
+    weight: 700
+    tracking: "0.02em"
+  body:
+    font: "Inter"
+    weight: 600
+    line_height: 1.5
+
+motion:
+  transitions: ["cut", "camera-pan", "focus-pull"]
+  animation_style: "authentic stop-motion stepping on twos (12/15 fps stepped cel motion) with squash-and-stretch and grounded contact shadows"
+  pacing_rules:
+    min_scene_hold_sec: 2.5
+    max_scene_hold_sec: 7.0
+
+audio:
+  preset: "art-warm"
+
+overlays:
+  caption_style: "museum-serif"
+
+quality_rules:
+  - "Never call video-generation AI models: image model draws character/action sheets, code slices cells and steps frames"
+  - "Always ground puppets with contact shadows matched to the scene light"

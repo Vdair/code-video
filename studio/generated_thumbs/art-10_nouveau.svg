@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9cba0"/>
+      <stop offset="0.55" stop-color="#cfd3a6"/>
+      <stop offset="1" stop-color="#ecc9a2"/>
+    </linearGradient>
+    <linearGradient id="haloGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d5a3"/>
+      <stop offset="0.5" stop-color="#f0e6c8"/>
+      <stop offset="1" stop-color="#d4b87a"/>
+    </linearGradient>
+    <linearGradient id="robeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a8b5a"/>
+      <stop offset="1" stop-color="#4a5a35"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c86b4a"/>
+      <stop offset="1" stop-color="#a04a30"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5e6b8"/>
+      <stop offset="0.7" stop-color="#e8d5a3"/>
+      <stop offset="1" stop-color="#d4b87a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" x="0" y="0" width="62" height="54" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="10" fill="none" stroke="rgba(120,140,100,0.38)" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.6" fill="rgba(120,140,100,0.38)"/>
+      <circle cx="41" cy="37" r="10" fill="none" stroke="rgba(120,140,100,0.38)" stroke-width="1.5"/>
+      <circle cx="41" cy="37" r="2.6" fill="rgba(120,140,100,0.38)"/>
+    </pattern>
+    <clipPath id="innerClip">
+      <rect x="34" y="32" width="252" height="116"/>
+    </clipPath>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect x="34" y="32" width="252" height="116" fill="url(#dots)" clip-path="url(#innerClip)"/>
+
+  <!-- 马赛克地砖带 -->
+  <g opacity="0.35">
+    <rect x="34" y="132" width="252" height="16" fill="#8a9a6a"/>
+    <path d="M34 140h252M34 148h252" stroke="#6a7a50" stroke-width="0.8"/>
+    <path d="M54 132v16M74 132v16M94 132v16M114 132v16M134 132v16M154 132v16M174 132v16M194 132v16M214 132v16M234 132v16M254 132v16M274 132v16" stroke="#6a7a50" stroke-width="0.6"/>
+  </g>
+
+  <!-- 太阳升起 -->
+  <circle cx="240" cy="58" r="30" fill="url(#sunGrad)" filter="url(#softGlow)"/>
+  <circle cx="240" cy="58" r="18" fill="#f0e0b0" opacity="0.7"/>
+
+  <!-- 慕夏式光环（大圆环） -->
+  <circle cx="160" cy="100" r="58" fill="none" stroke="url(#haloGrad)" stroke-width="4"/>
+  <circle cx="160" cy="100" r="52" fill="none" stroke="#d4b87a" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="160" cy="100" r="64" fill="none" stroke="#c8a860" stroke-width="1" opacity="0.4"/>
+
+  <!-- 光环装饰纹样 -->
+  <g opacity="0.5">
+    <path d="M160 42v-6M160 164v-6M102 100h-6M224 100h-6" stroke="#c8a860" stroke-width="2"/>
+    <path d="M119 59l-4-4M201 141l4 4M201 59l4-4M119 141l-4 4" stroke="#c8a860" stroke-width="1.5"/>
+  </g>
+
+  <!-- 少女剪影（错位垫底） -->
+  <g transform="translate(2,3)" opacity="0.25">
+    <ellipse cx="160" cy="108" rx="16" ry="20" fill="#2a3a1a"/>
+    <circle cx="160" cy="82" r="12" fill="#2a3a1a"/>
+    <path d="M148 100Q140 120 130 130Q125 135 128 138Q145 130 152 110Z" fill="#2a3a1a"/>
+    <path d="M172 100Q180 120 190 130Q195 135 192 138Q175 130 168 110Z" fill="#2a3a1a"/>
+  </g>
+
+  <!-- 少女主体 -->
+  <g>
+    <!-- 长袍 -->
+    <path d="M148 105Q145 125 138 138Q132 148 140 150Q150 148 160 148Q170 148 180 150Q188 148 182 138Q175 125 172 105Z" fill="url(#robeGrad)"/>
+    <!-- 衣领装饰 -->
+    <path d="M152 105Q160 112 168 105" fill="none" stroke="#d4b87a" stroke-width="2"/>
+    <!-- 头部 -->
+    <ellipse cx="160" cy="85" rx="11" ry="13" fill="#f0e0c0"/>
+    <!-- 头发 -->
+    <path d="M149 82Q146 70 152 66Q158 62 160 66Q162 62 168 66Q174 70 171 82Q168 76 160 76Q152 76 149 82Z" fill="#4a3020"/>
+    <path d="M149 80Q144 88 143 96Q141 104 145 108" fill="none" stroke="#4a3020" stroke-width="3.5"/>
+    <path d="M171 80Q176 88 177 96Q179 104 175 108" fill="none" stroke="#4a3020" stroke-width="3.5"/>
+    <!-- 面部 -->
+    <circle cx="156" cy="84" r="1.5" fill="#5a4030"/>
+    <circle cx="164" cy="84" r="1.5" fill="#5a4030"/>
+    <path d="M157 89Q160 91 163 89" fill="none" stroke="#c07060" stroke-width="1.2"/>
+    <!-- 飘带（S形热气感） -->
+    <path d="M145 110Q130 105 120 115Q110 125 115 135Q120 145 135 140Q145 137 140 125" fill="none" stroke="url(#ribbonGrad)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M175 110Q190 105 200 115Q210 125 205 135Q195 145 180 140Q170 137 175 125" fill="none" stroke="url(#ribbonGrad)" stroke-width="5" stroke-linecap="round"/>
+    <!-- 卷发波浪 -->
+    <path d="M145 96Q138 92 136 98Q134 104 140 102" fill="none" stroke="#4a3020" stroke-width="2.5"/>
+    <path d="M175 96Q182 92 184 98Q186 104 180 102" fill="none" stroke="#4a3020" stroke-width="2.5"/>
+  </g>
+
+  <!-- 两侧花卉装饰 -->
+  <g opacity="0.7">
+    <path d="M100 70Q95 55 85 50Q78 47 80 42Q88 40 95 48Q102 56 100 70Z" fill="#c86b4a"/>
+    <path d="M100 70Q90 75 85 85Q82 92 86 95Q94 90 98 82Z" fill="#8a9a6a"/>
+    <circle cx="88" cy="55" r="4" fill="#e8d5a3"/>
+    <path d="M220 70Q225 55 235 50Q242 47 240 42Q232 40 225 48Q218 56 220 70Z" fill="#c86b4a"/>
+    <path d="M220 70Q230 75 235 85Q238 92 234 95Q226 90 222 82Z" fill="#8a9a6a"/>
+    <circle cx="232" cy="55" r="4" fill="#e8d5a3"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#bottomFade)" opacity="0.4"/>
+  <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3a1a" stop-opacity="0"/>
+    <stop offset="1" stop-color="#1a2a10" stop-opacity="0.8"/>
+  </linearGradient>
+
+  <!-- 顶部装饰线 -->
+  <path d="M34 32h252" stroke="#c8a860" stroke-width="2" opacity="0.6"/>
+  <path d="M34 36h252" stroke="#c8a860" stroke-width="0.8" opacity="0.3"/>
+</svg>

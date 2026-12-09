@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="paperShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.5" flood-color="#3a2e1e" flood-opacity="0.35"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0.8" dy="1.2" stdDeviation="1.8" flood-color="#2e2418" flood-opacity="0.28"/>
+    </filter>
+    <filter id="deepShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="2" dy="3.5" stdDeviation="3" flood-color="#1f180e" flood-opacity="0.4"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a87c"/>
+      <stop offset="100%" stop-color="#a68b5e"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a054"/>
+      <stop offset="100%" stop-color="#b87d3a"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0d9b5"/>
+      <stop offset="100%" stop-color="#dbbf8a"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c44a3a"/>
+      <stop offset="100%" stop-color="#8b2a1e"/>
+    </linearGradient>
+    <linearGradient id="collarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d5a3"/>
+      <stop offset="100%" stop-color="#c4a86c"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b8e4e"/>
+      <stop offset="100%" stop-color="#4a6b2e"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe0"/>
+      <stop offset="100%" stop-color="#d9ceb5"/>
+    </linearGradient>
+    <linearGradient id="spiralGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c87a"/>
+      <stop offset="100%" stop-color="#c49a3c"/>
+    </linearGradient>
+    <pattern id="paperTexture" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.4" fill="#00000008"/>
+      <circle cx="4" cy="4" r="0.3" fill="#00000006"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+  <rect width="320" height="180" fill="url(#paperTexture)" opacity="0.5"/>
+
+  <!-- 民俗云朵 -->
+  <g filter="url(#softShadow)">
+    <path d="M48 42 Q52 28 68 26 Q72 18 84 20 Q96 14 108 22 Q118 18 126 28 Q138 26 140 38 Q148 42 140 50 L52 50 Q42 48 48 42Z" fill="url(#cloudGrad)" opacity="0.85"/>
+  </g>
+
+  <!-- 背景装饰叶 -->
+  <g filter="url(#softShadow)">
+    <path d="M260 30 Q270 18 278 28 Q272 38 260 30Z" fill="url(#leafGrad)" opacity="0.7"/>
+    <path d="M272 22 Q282 12 288 24 Q280 32 272 22Z" fill="url(#leafGrad)" opacity="0.55"/>
+  </g>
+
+  <!-- 卷纸螺旋 -->
+  <g filter="url(#softShadow)">
+    <path d="M275 148 Q278 140 284 138 Q290 136 288 144 Q286 150 280 152 Q274 154 275 148Z" fill="none" stroke="url(#spiralGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M284 138 Q282 132 288 130 Q294 128 292 134" fill="none" stroke="url(#spiralGrad)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 人物主体 - 层叠纸雕 -->
+  <!-- 最底层：头发后部 -->
+  <g filter="url(#deepShadow)">
+    <path d="M130 38 Q128 28 140 22 Q160 14 180 20 Q198 26 200 38 Q202 50 198 58 L132 58 Q128 48 130 38Z" fill="url(#hairGrad)"/>
+  </g>
+
+  <!-- 第二层：面部 -->
+  <g filter="url(#paperShadow)">
+    <ellipse cx="165" cy="52" rx="32" ry="38" fill="url(#skinGrad)"/>
+  </g>
+
+  <!-- 第三层：头发前部（刘海） -->
+  <g filter="url(#softShadow)">
+    <path d="M133 42 Q140 28 155 24 Q168 20 178 24 Q190 28 195 42 Q192 36 180 32 Q168 28 155 32 Q142 36 133 42Z" fill="url(#hairGrad)"/>
+    <path d="M138 48 Q145 34 160 30 Q172 28 182 32 Q190 36 192 46 Q188 38 176 34 Q164 32 152 36 Q142 40 138 48Z" fill="#c48a3e" opacity="0.6"/>
+  </g>
+
+  <!-- 第四层：衣领 -->
+  <g filter="url(#paperShadow)">
+    <path d="M133 72 Q140 62 165 66 Q190 62 197 72 L192 82 Q180 76 165 78 Q150 76 138 82 Z" fill="url(#collarGrad)"/>
+  </g>
+
+  <!-- 第五层：连衣裙上身 -->
+  <g filter="url(#deepShadow)">
+    <path d="M133 78 Q138 68 165 72 Q192 68 197 78 L200 105 Q198 115 190 118 L140 118 Q132 115 130 105 Z" fill="url(#dressGrad)"/>
+  </g>
+
+  <!-- 第六层：裙子装饰条纹 -->
+  <g filter="url(#softShadow)">
+    <path d="M136 90 L194 90" stroke="#e8d5a3" stroke-width="2.5" opacity="0.7"/>
+    <path d="M134 98 L196 98" stroke="#e8d5a3" stroke-width="2" opacity="0.6"/>
+    <path d="M132 106 L198 106" stroke="#e8d5a3" stroke-width="1.8" opacity="0.5"/>
+  </g>
+
+  <!-- 第七层：面部特征 -->
+  <g filter="url(#softShadow)">
+    <!-- 眉毛 -->
+    <path d="M148 44 Q153 40 158 42" fill="none" stroke="#5a3a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M172 42 Q177 40 182 44" fill="none" stroke="#5a3a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- 眼睛 -->
+    <ellipse cx="153" cy="48" rx="3.5" ry="2.8" fill="#3a2a1a"/>
+    <ellipse cx="177" cy="48" rx="3.5" ry="2.8" fill="#3a2a1a"/>
+    <circle cx="154" cy="47.5" r="1.2" fill="#f5efe0"/>
+    <circle cx="178" cy="47.5" r="1.2" fill="#f5efe0"/>
+    <!-- 鼻子 -->
+    <path d="M164 50 Q166 56 163 58" fill="none" stroke="#c4a06a" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- 嘴 -->
+    <path d="M158 64 Q165 68 172 64" fill="none" stroke="#8b4a3a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- 腮红 -->
+    <ellipse cx="146" cy="56" rx="6" ry="4" fill="#d4886a" opacity="0.35"/>
+    <ellipse cx="184" cy="56" rx="6" ry="4" fill="#d4886a" opacity="0.35"/>
+  </g>
+
+  <!-- 第八层：民俗装饰 - 头饰花环 -->
+  <g filter="url(#softShadow)">
+    <circle cx="148" cy="28" r="4" fill="#d4a054" opacity="0.8"/>
+    <circle cx="158" cy="24" r="3.5" fill="#c44a3a" opacity="0.75"/>
+    <circle cx="168" cy="22" r="4.5" fill="#6b8e4e" opacity="0.8"/>
+    <circle cx="178" cy="24" r="3.8" fill="#d4a054" opacity="0.75"/>
+    <circle cx="186" cy="28" r="3.2" fill="#c44a3a" opacity="0.7"/>
+  </g>
+
+  <!-- 第九层：耳饰 -->
+  <g filter="url(#softShadow)">
+    <circle cx="133" cy="54" r="3" fill="#e8c87a"/>
+    <circle cx="197" cy="54" r="3" fill="#e8c87a"/>
+  </g>
+
+  <!-- 前景装饰叶 -->
+  <g filter="url(#paperShadow)">
+    <path d="M42 130 Q48 118 56 126 Q52 136 42 130Z" fill="url(#leafGrad)" opacity="0.8"/>
+    <path d="M50 122 Q58 112 64 122 Q56 130 50 122Z" fill="url(#leafGrad)" opacity="0.65"/>
+    <path d="M38 138 Q44 128 50 136 Q44 144 38 138Z" fill="#5a7a3e" opacity="0.55"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="260" y="130" width="60" height="50" fill="url(#bgGrad)" opacity="0.6"/>
+  <rect x="270" y="140" width="50" height="40" rx="4" fill="#3a2e1e" opacity="0.15"/>
+
+  <!-- 整体纸纹理叠加 -->
+  <rect width="320" height="180" fill="url(#paperTexture)" opacity="0.3"/>
+</svg>

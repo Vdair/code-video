@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d9b0"/>
+      <stop offset="1" stop-color="#d4bf8f"/>
+    </linearGradient>
+    <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c49a2a"/>
+      <stop offset="0.3" stop-color="#f2d060"/>
+      <stop offset="0.5" stop-color="#fff4a0"/>
+      <stop offset="0.7" stop-color="#e8b830"/>
+      <stop offset="1" stop-color="#a87c18"/>
+    </linearGradient>
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d878"/>
+      <stop offset="0.5" stop-color="#c99720"/>
+      <stop offset="1" stop-color="#8f6510"/>
+    </linearGradient>
+    <linearGradient id="stained1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a6bb5"/>
+      <stop offset="0.5" stop-color="#7a3a8a"/>
+      <stop offset="1" stop-color="#b53a3a"/>
+    </linearGradient>
+    <linearGradient id="stained2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a8a5a"/>
+      <stop offset="0.5" stop-color="#3a6bb5"/>
+      <stop offset="1" stop-color="#c9a020"/>
+    </linearGradient>
+    <pattern id="diaper" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0L12 6L6 12Z" fill="none" stroke="#b8922a" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="6" cy="6" r="0.8" fill="#a87c18" opacity="0.4"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="archClip">
+      <path d="M100,40 L100,130 L160,130 L160,40 Q130,8 100,40Z"/>
+    </clipPath>
+    <clipPath id="archClip2">
+      <path d="M180,45 L180,130 L240,130 L240,45 Q210,12 180,45Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 羊皮纸底 -->
+  <rect width="320" height="180" fill="url(#parchment)"/>
+  <rect width="320" height="180" fill="url(#diaper)" opacity="0.6"/>
+
+  <!-- 金箔边框 -->
+  <rect x="6" y="6" width="308" height="168" fill="none" stroke="url(#goldH)" stroke-width="4"/>
+  <rect x="10" y="10" width="300" height="160" fill="none" stroke="#a87c18" stroke-width="1"/>
+  <rect x="14" y="14" width="292" height="152" fill="none" stroke="url(#goldV)" stroke-width="2" opacity="0.7"/>
+
+  <!-- 山墙与尖塔 -->
+  <path d="M50,20 L70,20 L60,6 Z" fill="url(#goldV)" stroke="#8f6510" stroke-width="0.8"/>
+  <circle cx="60" cy="5" r="2.5" fill="url(#goldH)"/>
+  <path d="M250,18 L270,18 L260,4 Z" fill="url(#goldV)" stroke="#8f6510" stroke-width="0.8"/>
+  <circle cx="260" cy="3" r="2.5" fill="url(#goldH)"/>
+
+  <!-- 主尖拱窗 + 彩玻璃 -->
+  <g clip-path="url(#archClip)">
+    <rect x="95" y="35" width="70" height="100" fill="#2a1a3a"/>
+    <path d="M100,40 L100,130 L130,130 L130,40 Q115,15 100,40Z" fill="url(#stained1)" opacity="0.85"/>
+    <path d="M130,40 L130,130 L160,130 L160,40 Q145,15 130,40Z" fill="url(#stained2)" opacity="0.85"/>
+    <circle cx="130" cy="85" r="12" fill="#f2d060" opacity="0.7" filter="url(#glow)"/>
+    <path d="M100,40 L100,130 L160,130 L160,40 Q130,8 100,40Z" fill="none" stroke="#c49a2a" stroke-width="2.5"/>
+  </g>
+
+  <!-- 副尖拱窗 -->
+  <g clip-path="url(#archClip2)">
+    <rect x="175" y="40" width="70" height="95" fill="#2a1a3a"/>
+    <path d="M180,45 L180,130 L210,130 L210,45 Q195,18 180,45Z" fill="url(#stained2)" opacity="0.8"/>
+    <path d="M210,45 L210,130 L240,130 L240,45 Q225,18 210,45Z" fill="url(#stained1)" opacity="0.8"/>
+    <circle cx="210" cy="85" r="10" fill="#f2d060" opacity="0.6" filter="url(#glow)"/>
+    <path d="M180,45 L180,130 L240,130 L240,45 Q210,12 180,45Z" fill="none" stroke="#c49a2a" stroke-width="2.5"/>
+  </g>
+
+  <!-- 宝座 -->
+  <rect x="262" y="88" width="42" height="42" rx="2" fill="#8a5a20" stroke="#c49a2a" stroke-width="1.5"/>
+  <rect x="258" y="84" width="50" height="6" rx="1" fill="url(#goldH)"/>
+  <path d="M262,88 L304,88 L304,100 L262,100Z" fill="#6a3a10" opacity="0.5"/>
+  <circle cx="283" cy="96" r="4" fill="url(#goldH)"/>
+
+  <!-- 拉丁文栏 -->
+  <g opacity="0.55">
+    <line x1="20" y1="42" x2="88" y2="42" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="50" x2="88" y2="50" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="58" x2="88" y2="58" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="66" x2="88" y2="66" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="74" x2="88" y2="74" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="82" x2="88" y2="82" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="90" x2="88" y2="90" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="98" x2="88" y2="98" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="106" x2="88" y2="106" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="114" x2="88" y2="114" stroke="#4a2a10" stroke-width="1.2"/>
+    <line x1="20" y1="122" x2="88" y2="122" stroke="#4a2a10" stroke-width="1.2"/>
+  </g>
+
+  <!-- 首字母装饰 -->
+  <rect x="16" y="32" width="14" height="18" fill="url(#goldH)" stroke="#8f6510" stroke-width="0.8"/>
+  <path d="M23,36 L20,46 L26,42 L23,36Z" fill="#a82a2a"/>
+
+  <!-- 页边小骑士 -->
+  <g transform="translate(275,140)">
+    <rect x="-2" y="-8" width="4" height="10" rx="1" fill="#3a3a5a"/>
+    <circle cx="0" cy="-11" r="3" fill="#d4a870"/>
+    <path d="M-2,-8 L2,-8 L2,-4 L-2,-4Z" fill="#4a4a6a"/>
+    <rect x="-6" y="-9" width="2" height="6" fill="#8a8a9a"/>
+    <rect x="4" y="-9" width="2" height="6" fill="#8a8a9a"/>
+  </g>
+
+  <!-- 藤蔓花饰 -->
+  <g opacity="0.8">
+    <path d="M15,150 Q30,140 45,148 Q60,156 75,145" fill="none" stroke="#4a7a2a" stroke-width="1.5"/>
+    <circle cx="30" cy="146" r="3" fill="#a82a3a"/>
+    <circle cx="50" cy="151" r="2.5" fill="#a82a3a"/>
+    <circle cx="68" cy="147" r="2" fill="#a82a3a"/>
+    <path d="M245,148 Q260,138 275,146 Q290,154 305,142" fill="none" stroke="#4a7a2a" stroke-width="1.5"/>
+    <circle cx="258" cy="143" r="3" fill="#a82a3a"/>
+    <circle cx="280" cy="150" r="2.5" fill="#a82a3a"/>
+  </g>
+
+  <!-- 蜗牛 -->
+  <g transform="translate(120,150)">
+    <ellipse cx="0" cy="0" rx="8" ry="3" fill="#8a6a4a"/>
+    <circle cx="5" cy="-3" r="4" fill="#6a4a2a" stroke="#4a2a10" stroke-width="0.6"/>
+    <path d="M5,-3 Q8,-6 5,-7 Q2,-8 3,-5" fill="none" stroke="#4a2a10" stroke-width="0.5"/>
+  </g>
+
+  <!-- 老鼠 -->
+  <g transform="translate(200,155)">
+    <ellipse cx="0" cy="0" rx="6" ry="3" fill="#5a4a3a"/>
+    <circle cx="-6" cy="-1" r="2" fill="#5a4a3a"/>
+    <circle cx="-7" cy="-2" r="0.8" fill="#1a1a1a"/>
+    <path d="M6,0 Q12,-2 14,-4" stroke="#3a3a3a" stroke-width="0.8" fill="none"/>
+  </g>
+
+  <!-- 猫 -->
+  <g transform="translate(50,145)">
+    <ellipse cx="0" cy="0" rx="9" ry="5" fill="#3a3a3a"/>
+    <circle cx="-7" cy="-4" r="4" fill="#3a3a3a"/>
+    <path d="M-10,-7 L-12,-12 M-6,-7 L-7,-12" stroke="#3a3a3a" stroke-width="1" fill="none"/>
+    <circle cx="-8" cy="-5" r="0.8" fill="#c9a020"/>
+    <path d="M9,-1 Q14,-3 16,-6" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- 少女 -->
+  <g transform="translate(155,135)">
+    <path d="M0,-12 Q-8,-16 -6,-24 Q-4,-30 0,-32 Q4,-30 6,-24 Q8,-16 0,-12Z" fill="#d4a870"/>
+    <path d="M-6,-24 Q0,-28 6,-24 Q8,-20 6,-14 Q0,-18 -6,-14 Q-8,-20 -6,-24Z" fill="#a82a3a"/>
+    <rect x="-5" y="-12" width="10" height="14" rx="2" fill="#3a5a8a"/>
+    <path d="M-5,-12 L0,-8 L5,-12" fill="#c49a2a"/>
+  </g>
+
+  <!-- 斜向高光扫过 -->
+  <g opacity="0.35">
+    <path d="M-20,80 L140,-20" stroke="#fff8c0" stroke-width="14" filter="url(#glow)"/>
+    <path d="M40,110 L200,10" stroke="#fff8c0" stroke-width="8" filter="url(#glow)"/>
+  </g>
+
+  <!-- 四角星（高光经过处） -->
+  <g fill="#fff8c0" filter="url(#glow)" opacity="0.85">
+    <path d="M90,40 L91.5,36 L93,40 L97,41.5 L93,43 L91.5,47 L90,43 L86,41.5Z"/>
+    <path d="M160,70 L161,67 L162,70 L165,71 L162,72 L161,75 L160,72 L157,71Z"/>
+    <path d="M220,30 L221,27 L222,30 L225,31 L222,32 L221,35 L220,32 L217,31Z"/>
+  </g>
+
+  <!-- 颗粒 -->
+  <rect width="320" height="180" filter="url(#grain)" opacity="0.4"/>
+
+  <!-- 暗色渐变遮罩 -->
+  <rect width="320" height="180" fill="url(#parchment)" opacity="0"/>
+  <path d="M320,180 L320,140 L260,180Z" fill="#1a1008" opacity="0.25"/>
+  <path d="M0,180 L0,150 L40,180Z" fill="#1a1008" opacity="0.2"/>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="benday-blue" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="#2f5cc8"/>
+      <circle cx="6" cy="6" r="5.6" fill="#fff"/>
+      <circle cx="18" cy="6" r="5.6" fill="#fff"/>
+      <circle cx="6" cy="18" r="5.6" fill="#fff"/>
+      <circle cx="18" cy="18" r="5.6" fill="#fff"/>
+      <circle cx="12" cy="12" r="5.6" fill="#fff"/>
+    </pattern>
+    <pattern id="benday-skin" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="13" height="13" fill="#fae0cc"/>
+      <circle cx="2" cy="2" r="3.3" fill="#e2483c"/>
+      <circle cx="11" cy="2" r="3.3" fill="#e2483c"/>
+      <circle cx="2" cy="11" r="3.3" fill="#e2483c"/>
+      <circle cx="11" cy="11" r="3.3" fill="#e2483c"/>
+      <circle cx="6.5" cy="6.5" r="3.3" fill="#e2483c"/>
+    </pattern>
+    <pattern id="benday-yellow" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#f5d000"/>
+      <circle cx="3" cy="3" r="2.2" fill="#000" opacity="0.18"/>
+      <circle cx="10" cy="3" r="2.2" fill="#000" opacity="0.18"/>
+      <circle cx="3" cy="10" r="2.2" fill="#000" opacity="0.18"/>
+      <circle cx="10" cy="10" r="2.2" fill="#000" opacity="0.18"/>
+      <circle cx="7" cy="7" r="2.2" fill="#000" opacity="0.18"/>
+    </pattern>
+    <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.75" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="#f5d000"/>
+
+  <!-- 沃霍尔四宫格 -->
+  <!-- 第一格：蓝底 -->
+  <rect x="0" y="0" width="160" height="90" fill="url(#benday-blue)" stroke="#000" stroke-width="3"/>
+  <!-- 第二格：黄底 -->
+  <rect x="160" y="0" width="160" height="90" fill="url(#benday-yellow)" stroke="#000" stroke-width="3"/>
+  <!-- 第三格：红底 -->
+  <rect x="0" y="90" width="160" height="90" fill="#e2483c" stroke="#000" stroke-width="3"/>
+  <!-- 第四格：肤底 -->
+  <rect x="160" y="90" width="160" height="90" fill="url(#benday-skin)" stroke="#000" stroke-width="3"/>
+
+  <!-- 拟声框 -->
+  <g transform="translate(185,8)">
+    <polygon points="0,0 80,0 95,12 80,24 0,24" fill="#fff" stroke="#000" stroke-width="2.5"/>
+    <text x="40" y="17" font-family="Impact,sans-serif" font-size="15" font-weight="bold" fill="#e2483c" text-anchor="middle" letter-spacing="1">WHAAM!</text>
+  </g>
+
+  <!-- 第一格人物（蓝底，红发） -->
+  <g transform="translate(20,20)">
+    <circle cx="30" cy="22" r="16" fill="url(#benday-skin)" stroke="#000" stroke-width="2.5"/>
+    <path d="M14,22 Q18,2 30,2 Q42,2 46,22 Q38,14 30,14 Q22,14 14,22" fill="#e2483c" stroke="#000" stroke-width="2.5"/>
+    <circle cx="24" cy="20" r="2.5" fill="#000"/>
+    <circle cx="36" cy="20" r="2.5" fill="#000"/>
+    <path d="M22,30 Q30,35 38,30" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第二格人物（黄底，蓝发） -->
+  <g transform="translate(180,20)">
+    <circle cx="30" cy="22" r="16" fill="url(#benday-skin)" stroke="#000" stroke-width="2.5"/>
+    <path d="M14,22 Q18,2 30,2 Q42,2 46,22 Q38,14 30,14 Q22,14 14,22" fill="#2f5cc8" stroke="#000" stroke-width="2.5"/>
+    <circle cx="24" cy="20" r="2.5" fill="#000"/>
+    <circle cx="36" cy="20" r="2.5" fill="#000"/>
+    <path d="M22,30 Q30,35 38,30" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第三格人物（红底，黄发） -->
+  <g transform="translate(20,110)">
+    <circle cx="30" cy="22" r="16" fill="url(#benday-skin)" stroke="#000" stroke-width="2.5"/>
+    <path d="M14,22 Q18,2 30,2 Q42,2 46,22 Q38,14 30,14 Q22,14 14,22" fill="#f5d000" stroke="#000" stroke-width="2.5"/>
+    <circle cx="24" cy="20" r="2.5" fill="#000"/>
+    <circle cx="36" cy="20" r="2.5" fill="#000"/>
+    <path d="M22,30 Q30,35 38,30" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第四格人物（肤底，黑发） -->
+  <g transform="translate(180,110)">
+    <circle cx="30" cy="22" r="16" fill="url(#benday-skin)" stroke="#000" stroke-width="2.5"/>
+    <path d="M14,22 Q18,2 30,2 Q42,2 46,22 Q38,14 30,14 Q22,14 14,22" fill="#000" stroke="#000" stroke-width="2.5"/>
+    <circle cx="24" cy="20" r="2.5" fill="#fff"/>
+    <circle cx="36" cy="20" r="2.5" fill="#fff"/>
+    <path d="M22,30 Q30,35 38,30" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 思考点闪 -->
+  <g transform="translate(140,38)">
+    <circle cx="0" cy="0" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="8" cy="6" r="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="18" cy="14" r="5.5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  </g>
+
+  <!-- 猫扭臀剪影 -->
+  <g transform="translate(265,140)">
+    <path d="M0,15 Q-5,-2 -12,-8 Q-8,-12 -2,-10 Q2,-4 4,2 Q6,-4 12,-8 Q16,-10 18,-6 Q14,2 8,15 Z" fill="#000" stroke="#000" stroke-width="2"/>
+    <circle cx="3" cy="2" r="1.5" fill="#fff"/>
+  </g>
+
+  <!-- 暗色遮罩 -->
+  <rect width="320" height="180" fill="url(#vignette)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a44a"/>
+      <stop offset="60%" stop-color="#d4b85c"/>
+      <stop offset="100%" stop-color="#e8c97a"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b4513"/>
+      <stop offset="100%" stop-color="#6b3410"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a056"/>
+      <stop offset="100%" stop-color="#b8783a"/>
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d5a6e"/>
+      <stop offset="100%" stop-color="#1a3a4a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c84b31"/>
+      <stop offset="100%" stop-color="#a03020"/>
+    </linearGradient>
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply" result="textured"/>
+    </filter>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="6" y2="6" stroke="#000" stroke-width="0.3" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空色域 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远山剪影 -->
+  <path d="M0 95 Q60 55 120 80 Q160 60 200 75 Q260 50 320 70 L320 110 L0 110Z" fill="#5a7a3a" opacity="0.7"/>
+  <path d="M0 100 Q80 70 160 90 Q240 65 320 85 L320 115 L0 115Z" fill="#4a6a2a" opacity="0.6"/>
+
+  <!-- 地面色域 -->
+  <path d="M0 105 Q100 95 200 100 Q260 90 320 100 L320 180 L0 180Z" fill="url(#earth)"/>
+  <rect x="0" y="105" width="320" height="75" fill="url(#hatch)" opacity="0.3"/>
+
+  <!-- 人物主体：坐姿女性，平面轮廓 -->
+  <!-- 裙摆 -->
+  <path d="M120 155 Q110 130 115 110 Q125 95 140 90 L180 90 Q195 95 200 110 Q205 130 195 155Z" fill="url(#robe)" filter="url(#texture)"/>
+  <!-- 裙摆褶皱暗示 -->
+  <path d="M130 155 Q135 130 140 110" stroke="#1a3040" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <path d="M175 155 Q170 130 165 110" stroke="#1a3040" stroke-width="1.2" fill="none" opacity="0.5"/>
+
+  <!-- 上身 -->
+  <path d="M140 90 Q135 70 140 55 Q150 42 160 40 Q170 42 175 55 Q180 70 180 90Z" fill="url(#accent)" filter="url(#texture)"/>
+
+  <!-- 头部 -->
+  <ellipse cx="158" cy="32" rx="14" ry="16" fill="url(#skin)"/>
+  <!-- 头发 -->
+  <path d="M144 28 Q140 15 150 12 Q158 8 166 12 Q176 15 172 28 Q168 22 158 20 Q148 22 144 28Z" fill="#1a1a1a"/>
+
+  <!-- 手臂 -->
+  <path d="M140 55 Q125 60 118 75 Q115 85 120 90" stroke="url(#skin)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M175 55 Q190 58 198 70 Q202 80 198 88" stroke="url(#skin)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+  <!-- 手中花束 -->
+  <circle cx="120" cy="88" r="4" fill="#e8c97a"/>
+  <circle cx="116" cy="84" r="3.5" fill="#c84b31"/>
+  <circle cx="124" cy="83" r="3" fill="#d4a056"/>
+  <line x1="120" y1="88" x2="120" y2="96" stroke="#4a6a2a" stroke-width="1.5"/>
+
+  <!-- 右侧静物：陶罐 -->
+  <ellipse cx="260" cy="130" rx="18" ry="22" fill="#a0522d" filter="url(#texture)"/>
+  <ellipse cx="260" cy="110" rx="12" ry="5" fill="#8b4513"/>
+  <ellipse cx="260" cy="110" rx="8" ry="3" fill="#3a2010"/>
+  <path d="M248 115 Q250 108 260 106 Q270 108 272 115" stroke="#6b3410" stroke-width="1.5" fill="none"/>
+
+  <!-- 左侧树木剪影 -->
+  <path d="M30 155 Q28 120 25 90 Q22 70 20 55" stroke="#3a2a1a" stroke-width="5" fill="none"/>
+  <path d="M20 55 Q10 50 5 55 Q10 60 20 55" fill="#2d5a2a"/>
+  <path d="M20 55 Q30 48 35 52 Q30 58 20 55" fill="#3a6a2a"/>
+  <path d="M20 55 Q18 45 22 40 Q26 45 20 55" fill="#4a7a3a"/>
+  <path d="M25 70 Q15 65 10 68 Q15 73 25 70" fill="#2d5a2a"/>
+  <path d="M25 70 Q35 63 40 66 Q35 72 25 70" fill="#3a6a2a"/>
+
+  <!-- 地面装饰色块 -->
+  <ellipse cx="80" cy="150" rx="25" ry="6" fill="#c84b31" opacity="0.3"/>
+  <ellipse cx="220" cy="145" rx="20" ry="5" fill="#d4a056" opacity="0.25"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="260" y="140" width="60" height="40" fill="url(#sky)" opacity="0.0"/>
+  <path d="M320 180 L320 150 Q300 155 280 165 Q270 175 260 180Z" fill="#1a1a1a" opacity="0.15"/>
+</svg>

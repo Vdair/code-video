@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ceeb"/>
+      <stop offset="100%" stop-color="#b0e0f0"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f0e8"/>
+      <stop offset="100%" stop-color="#e0ddd0"/>
+    </linearGradient>
+    <linearGradient id="shadowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.25)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </linearGradient>
+    <filter id="roughEdge" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 天空背景 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远处雪山 -->
+  <polygon points="0,110 60,70 110,105 160,60 220,100 270,75 320,110 320,140 0,140" fill="#d0d8e0" stroke="#b8c0c8" stroke-width="1"/>
+  <polygon points="0,115 60,80 110,110 160,70 220,105 270,82 320,115 320,140 0,140" fill="#e8eef2" stroke="#c8d0d8" stroke-width="1"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="125" width="320" height="55" fill="url(#groundGrad)"/>
+  <line x1="0" y1="125" x2="320" y2="125" stroke="#c8c0b0" stroke-width="1.5"/>
+
+  <!-- 左侧房子 -->
+  <rect x="25" y="65" width="70" height="60" fill="#c0392b" stroke="#8b2c1f" stroke-width="2" filter="url(#roughEdge)"/>
+  <polygon points="18,65 60,30 102,65" fill="#5d4e37" stroke="#3d3225" stroke-width="2"/>
+  <rect x="50" y="90" width="20" height="35" fill="#5d4e37" stroke="#3d3225" stroke-width="1.5"/>
+  <rect x="32" y="78" width="14" height="14" fill="#aed6f1" stroke="#5d8aa8" stroke-width="1.5"/>
+  <rect x="74" y="78" width="14" height="14" fill="#aed6f1" stroke="#5d8aa8" stroke-width="1.5"/>
+
+  <!-- 右侧学校/商店建筑 -->
+  <rect x="220" y="55" width="85" height="70" fill="#e8dcc8" stroke="#b8a888" stroke-width="2" filter="url(#roughEdge)"/>
+  <polygon points="212,55 262,20 312,55" fill="#7a6a5a" stroke="#4a3d2f" stroke-width="2"/>
+  <rect x="240" y="80" width="45" height="45" fill="#c0392b" stroke="#8b2c1f" stroke-width="2"/>
+  <rect x="252" y="95" width="12" height="30" fill="#5d4e37" stroke="#3d3225" stroke-width="1.5"/>
+  <rect x="270" y="95" width="12" height="30" fill="#5d4e37" stroke="#3d3225" stroke-width="1.5"/>
+  <text x="262" y="75" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="8" fill="#4a3d2f" font-weight="bold">SCHOOL</text>
+
+  <!-- 中间人物1：穿橙色外套的男孩 -->
+  <g filter="url(#roughEdge)">
+    <!-- 身体 -->
+    <rect x="130" y="85" width="30" height="40" rx="3" fill="#e67e22" stroke="#b85c0e" stroke-width="2"/>
+    <!-- 头 -->
+    <circle cx="145" cy="72" r="14" fill="#f5cba7" stroke="#c8a080" stroke-width="2"/>
+    <!-- 帽子 -->
+    <path d="M128,68 Q145,52 162,68" fill="#2c3e50" stroke="#1a252f" stroke-width="2"/>
+    <rect x="128" y="64" width="34" height="6" rx="2" fill="#2c3e50" stroke="#1a252f" stroke-width="1.5"/>
+    <!-- 眼睛 -->
+    <circle cx="139" cy="72" r="2.5" fill="#1a1a1a"/>
+    <circle cx="151" cy="72" r="2.5" fill="#1a1a1a"/>
+    <!-- 嘴 -->
+    <line x1="141" y1="80" x2="149" y2="80" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <rect x="133" y="125" width="8" height="15" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+    <rect x="149" y="125" width="8" height="15" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+    <!-- 手臂 -->
+    <rect x="120" y="90" width="8" height="25" rx="3" fill="#e67e22" stroke="#b85c0e" stroke-width="1.5"/>
+    <rect x="162" y="90" width="8" height="25" rx="3" fill="#e67e22" stroke="#b85c0e" stroke-width="1.5"/>
+  </g>
+
+  <!-- 中间人物2：穿绿色衣服戴帽子的男孩 -->
+  <g filter="url(#roughEdge)">
+    <rect x="165" y="88" width="28" height="37" rx="3" fill="#27ae60" stroke="#1e8449" stroke-width="2"/>
+    <circle cx="179" cy="75" r="13" fill="#f5cba7" stroke="#c8a080" stroke-width="2"/>
+    <path d="M163,71 Q179,56 195,71" fill="#c0392b" stroke="#8b2c1f" stroke-width="2"/>
+    <rect x="163" y="67" width="32" height="5" rx="2" fill="#c0392b" stroke="#8b2c1f" stroke-width="1.5"/>
+    <circle cx="173" cy="75" r="2.3" fill="#1a1a1a"/>
+    <circle cx="185" cy="75" r="2.3" fill="#1a1a1a"/>
+    <line x1="176" y1="82" x2="182" y2="82" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="168" y="125" width="7" height="14" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+    <rect x="183" y="125" width="7" height="14" fill="#4a4a4a" stroke="#333" stroke-width="1.5"/>
+    <rect x="157" y="93" width="7" height="22" rx="3" fill="#27ae60" stroke="#1e8449" stroke-width="1.5"/>
+    <rect x="194" y="93" width="7" height="22" rx="3" fill="#27ae60" stroke="#1e8449" stroke-width="1.5"/>
+  </g>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="145" cy="142" rx="22" ry="4" fill="rgba(0,0,0,0.15)"/>
+  <ellipse cx="179" cy="142" rx="20" ry="4" fill="rgba(0,0,0,0.15)"/>
+
+  <!-- 路灯 -->
+  <rect x="200" y="75" width="4" height="50" fill="#555" stroke="#333" stroke-width="1"/>
+  <circle cx="202" cy="72" r="6" fill="#f4d03f" stroke="#d4ac0d" stroke-width="1.5"/>
+  <ellipse cx="202" cy="72" rx="8" ry="3" fill="rgba(244,208,63,0.3)"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#shadowGrad)" opacity="0.5"/>
+</svg>

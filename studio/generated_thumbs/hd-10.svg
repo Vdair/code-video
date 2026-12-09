@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefefc"/>
+      <stop offset="100%" stop-color="#f8f6f0"/>
+    </linearGradient>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="jitter">
+      <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- 白纸背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 大面积留白：约65%区域保持纯白，画面集中在右下侧 -->
+
+  <!-- 松散靛蓝速写线 - 人物轮廓（母亲弯腰拥抱姿态） -->
+  <g filter="url(#rough)" fill="none" stroke="#2a3a5c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <!-- 头部轮廓 - 圈状搜索线叠画 -->
+    <ellipse cx="185" cy="58" rx="18" ry="20" stroke-width="0.7"/>
+    <ellipse cx="185" cy="58" rx="16" ry="18" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="185" cy="58" rx="14" ry="16" stroke-width="0.4" opacity="0.3"/>
+
+    <!-- 发髻 - 缠绕圈线 -->
+    <circle cx="185" cy="40" r="9" stroke-width="0.7"/>
+    <circle cx="185" cy="40" r="7" stroke-width="0.5" opacity="0.5"/>
+    <path d="M178,38 Q185,30 192,38" stroke-width="0.6"/>
+    <path d="M180,42 Q185,48 190,42" stroke-width="0.5" opacity="0.6"/>
+
+    <!-- 身体 - 弯腰姿态 -->
+    <path d="M185,78 Q175,95 160,115" stroke-width="0.8"/>
+    <path d="M185,78 Q195,95 210,115" stroke-width="0.8"/>
+
+    <!-- 手臂环抱 -->
+    <path d="M160,115 Q150,108 145,100" stroke-width="0.7"/>
+    <path d="M210,115 Q220,108 225,100" stroke-width="0.7"/>
+
+    <!-- 裙摆 -->
+    <path d="M160,115 Q170,130 185,135 Q200,130 210,115" stroke-width="0.7"/>
+    <path d="M165,120 Q185,138 205,120" stroke-width="0.5" opacity="0.4"/>
+
+    <!-- 孩子头部 -->
+    <ellipse cx="185" cy="108" rx="12" ry="13" stroke-width="0.7"/>
+    <ellipse cx="185" cy="108" rx="10" ry="11" stroke-width="0.5" opacity="0.4"/>
+
+    <!-- 孩子身体 -->
+    <path d="M185,121 Q185,135 185,148" stroke-width="0.6"/>
+
+    <!-- 情绪抖动线 - 肩膀周围 -->
+    <path d="M155,95 Q152,92 150,95" stroke-width="0.4" opacity="0.5"/>
+    <path d="M215,95 Q218,92 220,95" stroke-width="0.4" opacity="0.5"/>
+    <path d="M175,72 Q172,68 170,72" stroke-width="0.35" opacity="0.4"/>
+    <path d="M195,72 Q198,68 200,72" stroke-width="0.35" opacity="0.4"/>
+
+    <!-- 地面暗示线 -->
+    <path d="M130,150 Q185,155 240,150" stroke-width="0.5" opacity="0.4"/>
+  </g>
+
+  <!-- 全画唯一高饱和橙色焦点 - 孩子手中的小物件（一颗橘子/小灯笼） -->
+  <g filter="url(#jitter)">
+    <circle cx="185" cy="100" r="6" fill="#f05a28" opacity="0.92"/>
+    <circle cx="183" cy="98" r="2.5" fill="#ff7a3d" opacity="0.6"/>
+    <path d="M185,94 Q187,90 189,92" stroke="#2a3a5c" stroke-width="0.5" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- 脸颊淡腮红 -->
+  <ellipse cx="178" cy="62" rx="5" ry="3" fill="#f0a0a0" opacity="0.25"/>
+  <ellipse cx="192" cy="62" rx="5" ry="3" fill="#f0a0a0" opacity="0.25"/>
+  <ellipse cx="180" cy="112" rx="4" ry="2.5" fill="#f0a0a0" opacity="0.2"/>
+  <ellipse cx="190" cy="112" rx="4" ry="2.5" fill="#f0a0a0" opacity="0.2"/>
+
+  <!-- 侧边深蓝手写短句 - 左上留白区域 -->
+  <g fill="#2a3a5c" opacity="0.75" font-family="Georgia, serif" font-style="italic">
+    <text x="28" y="55" font-size="9" transform="rotate(-3, 28, 55)">小小的手心里</text>
+    <text x="28" y="70" font-size="9" transform="rotate(-2, 28, 70)">藏着一整个</text>
+    <text x="28" y="85" font-size="9" transform="rotate(-1, 28, 85)">秋天的暖</text>
+  </g>
+
+  <!-- 极淡的纸张纹理叠加 -->
+  <rect width="320" height="180" fill="none" stroke="#d4c9b8" stroke-width="0.3" opacity="0.15"/>
+</svg>

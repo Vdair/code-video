@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="sfumato" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.8"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5"/>
+    </filter>
+    <filter id="crackle">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply" result="crack"/>
+    </filter>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22180e"/>
+      <stop offset="40%" stop-color="#3a2a18"/>
+      <stop offset="100%" stop-color="#4a3520"/>
+    </linearGradient>
+    <radialGradient id="windowLight" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0%" stop-color="#e8d5a3" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#c4a265" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorPool" cx="0.5" cy="0.55" r="0.7">
+      <stop offset="0%" stop-color="#d4b87a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1a0e04" stop-opacity="0.6"/>
+    </radialGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a9bb5"/>
+      <stop offset="50%" stop-color="#b8c9d4"/>
+      <stop offset="100%" stop-color="#d4c8a8"/>
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a9ea8"/>
+      <stop offset="100%" stop-color="#b0b8a0"/>
+    </linearGradient>
+    <pattern id="canvasWeave" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="none"/>
+      <line x1="0" y1="0" x2="3" y2="0" stroke="#2a1a0a" stroke-width="0.3" stroke-opacity="0.15"/>
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#2a1a0a" stroke-width="0.3" stroke-opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <!-- 远景天空 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#skyGrad)"/>
+
+  <!-- 远山空气透视 -->
+  <path d="M0 95 Q60 58 120 72 Q180 48 240 65 Q290 52 320 60 L320 110 L0 110Z" fill="url(#mountainGrad)" opacity="0.5" filter="url(#softGlow)"/>
+  <path d="M0 100 Q80 75 160 85 Q240 68 320 78 L320 115 L0 115Z" fill="#9aac9e" opacity="0.4" filter="url(#softGlow)"/>
+
+  <!-- 河面碎光 -->
+  <rect x="0" y="108" width="320" height="12" fill="#8a9eb0" opacity="0.5"/>
+  <g opacity="0.6">
+    <line x1="40" y1="110" x2="55" y2="110" stroke="#f0e8c8" stroke-width="0.6"/>
+    <line x1="90" y1="112" x2="100" y2="112" stroke="#f0e8c8" stroke-width="0.5"/>
+    <line x1="150" y1="109" x2="168" y2="109" stroke="#f0e8c8" stroke-width="0.7"/>
+    <line x1="210" y1="111" x2="225" y2="111" stroke="#f0e8c8" stroke-width="0.5"/>
+    <line x1="260" y1="113" x2="275" y2="113" stroke="#f0e8c8" stroke-width="0.6"/>
+    <line x1="300" y1="110" x2="310" y2="110" stroke="#f0e8c8" stroke-width="0.4"/>
+  </g>
+
+  <!-- 室内墙壁 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#wallGrad)"/>
+  <rect x="0" y="0" width="320" height="180" fill="url(#windowLight)"/>
+
+  <!-- 半圆拱窗 -->
+  <path d="M110 90 L110 30 Q160 -5 210 30 L210 90 Z" fill="#1a1208" stroke="#6b5a3e" stroke-width="2.5"/>
+  <path d="M112 88 L112 32 Q160 0 208 32 L208 88 Z" fill="url(#skyGrad)" opacity="0.9"/>
+  <!-- 窗棂 -->
+  <line x1="160" y1="8" x2="160" y2="88" stroke="#5a4a30" stroke-width="2"/>
+  <line x1="112" y1="55" x2="208" y2="55" stroke="#5a4a30" stroke-width="1.5"/>
+  <!-- 石框高光 -->
+  <path d="M110 90 L110 30 Q160 -5 210 30 L210 90" fill="none" stroke="#9a8a60" stroke-width="1" opacity="0.6"/>
+
+  <!-- 地砖透视棋盘 -->
+  <g opacity="0.85">
+    <polygon points="0,180 320,180 280,110 40,110" fill="#5c2418"/>
+    <polygon points="40,110 280,110 260,95 60,95" fill="#a88c64"/>
+    <polygon points="60,95 260,95 245,82 75,82" fill="#5c2418"/>
+    <polygon points="75,82 245,82 232,71 88,71" fill="#a88c64"/>
+    <polygon points="88,71 232,71 222,62 98,62" fill="#5c2418"/>
+    <polygon points="98,62 222,62 214,54 106,54" fill="#a88c64"/>
+    <polygon points="106,54 214,54 208,48 112,48" fill="#5c2418"/>
+  </g>
+
+  <!-- 地砖光池 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#floorPool)"/>
+
+  <!-- 方桌白布 -->
+  <g filter="url(#sfumato)">
+    <polygon points="120,130 200,130 215,155 105,155" fill="#e8dcc8"/>
+    <polygon points="105,155 215,155 220,170 100,170" fill="#d4c8b0"/>
+    <path d="M100,170 Q160,175 220,170" fill="none" stroke="#c0b498" stroke-width="1"/>
+    <!-- 桌布褶皱 -->
+    <line x1="130" y1="130" x2="125" y2="170" stroke="#c8b898" stroke-width="0.8" opacity="0.6"/>
+    <line x1="160" y1="130" x2="160" y2="170" stroke="#c8b898" stroke-width="0.8" opacity="0.6"/>
+    <line x1="190" y1="130" x2="195" y2="170" stroke="#c8b898" stroke-width="0.8" opacity="0.6"/>
+  </g>
+
+  <!-- 梯背椅 -->
+  <g filter="url(#sfumato)">
+    <rect x="230" y="100" width="4" height="55" fill="#3a2010"/>
+    <rect x="260" y="100" width="4" height="55" fill="#3a2010"/>
+    <rect x="228" y="100" width="38" height="5" fill="#4a2a15"/>
+    <rect x="228" y="115" width="38" height="4" fill="#4a2a15"/>
+    <rect x="228" y="130" width="38" height="4" fill="#4a2a15"/>
+    <rect x="228" y="145" width="38" height="4" fill="#4a2a15"/>
+    <rect x="230" y="155" width="34" height="5" fill="#3a2010"/>
+  </g>
+
+  <!-- 达芬奇扑翼机 -->
+  <g transform="translate(180, 25) rotate(-8)" filter="url(#sfumato)">
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#5a3a1a" stroke-width="1.5"/>
+    <line x1="15" y1="-2" x2="15" y2="8" stroke="#5a3a1a" stroke-width="1"/>
+    <path d="M5,-2 Q15,-18 25,-2" fill="none" stroke="#8a6a3a" stroke-width="0.8" opacity="0.7"/>
+    <path d="M5,2 Q15,18 25,2" fill="none" stroke="#8a6a3a" stroke-width="0.8" opacity="0.7"/>
+    <ellipse cx="15" cy="-10" rx="8" ry="3" fill="#c8b898" opacity="0.4"/>
+    <ellipse cx="15" cy="10" rx="8" ry="3" fill="#c8b898" opacity="0.4"/>
+  </g>
+
+  <!-- 浮尘光点 -->
+  <g opacity="0.5">
+    <circle cx="145" cy="40" r="0.8" fill="#f0e0a0"/>
+    <circle cx="170" cy="55" r="0.6" fill="#f0e0a0"/>
+    <circle cx="135" cy="65" r="0.7" fill="#f0e0a0"/>
+    <circle cx="155" cy="35" r="0.5" fill="#f0e0a0"/>
+    <circle cx="165" cy="70" r="0.6" fill="#f0e0a0"/>
+    <circle cx="140" cy="50" r="0.4" fill="#f0e0a0"/>
+    <circle cx="175" cy="45" r="0.5" fill="#f0e0a0"/>
+  </g>
+
+  <!-- 龟裂纹/画布纹叠加 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#canvasWeave)" opacity="0.4"/>
+  <rect x="0" y="0" width="320" height="180" fill="none" filter="url(#crackle)" opacity="0.12"/>
+
+  <!-- 黄釉暖色罩 -->
+  <rect x="0" y="0" width="320" height="180" fill="#c8a040" opacity="0.08"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <radialGradient id="vignette" cx="0.85" cy="0.9" r="0.5">
+    <stop offset="0%" stop-color="#0a0500" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#0a0500" stop-opacity="0"/>
+  </radialGradient>
+  <rect x="0" y="0" width="320" height="180" fill="url(#vignette)"/>
+</svg>

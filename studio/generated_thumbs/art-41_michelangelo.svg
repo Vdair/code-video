@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2f28"/>
+      <stop offset="100%" stop-color="#1a1410"/>
+    </linearGradient>
+    <linearGradient id="bodyLight" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#d4b896"/>
+      <stop offset="40%" stop-color="#c4a47a"/>
+      <stop offset="100%" stop-color="#8b6f4e"/>
+    </linearGradient>
+    <linearGradient id="bodyShadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b4e3a"/>
+      <stop offset="100%" stop-color="#3a2518"/>
+    </linearGradient>
+    <linearGradient id="drapery" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#8b7d6b"/>
+      <stop offset="50%" stop-color="#6b5d4e"/>
+      <stop offset="100%" stop-color="#4a3d30"/>
+    </linearGradient>
+    <filter id="sfumato">
+      <feGaussianBlur stdDeviation="0.8"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.9"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="softShadow">
+      <feGaussianBlur stdDeviation="1.5"/>
+      <feOffset dx="1" dy="2"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.35"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#2a1a10" stroke-width="0.3" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 背景建筑拱门暗示 -->
+  <path d="M60,180 L60,60 Q60,20 100,20 L220,20 Q260,20 260,60 L260,180" fill="none" stroke="#4a3a2a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M80,180 L80,70 Q80,35 110,35 L210,35 Q240,35 240,70 L240,180" fill="none" stroke="#5a4a3a" stroke-width="1" opacity="0.3"/>
+
+  <!-- 主体人物：扭转的躯干与伸展的手臂（雕塑性姿态） -->
+  <g filter="url(#softShadow)">
+    <!-- 头部 -->
+    <ellipse cx="160" cy="38" rx="14" ry="16" fill="url(#bodyLight)"/>
+    <ellipse cx="160" cy="38" rx="14" ry="16" fill="url(#hatch)"/>
+    <!-- 颈部 -->
+    <path d="M154,52 Q156,58 158,62 L162,62 Q164,58 166,52" fill="url(#bodyShadow)"/>
+    <!-- 躯干：扭转的胸腔 -->
+    <path d="M148,62 Q140,80 135,100 Q132,115 138,130 L182,130 Q188,115 185,100 Q180,80 172,62 Z" fill="url(#bodyLight)"/>
+    <path d="M148,62 Q140,80 135,100 Q132,115 138,130 L182,130 Q188,115 185,100 Q180,80 172,62 Z" fill="url(#hatch)"/>
+    <!-- 躯干阴影侧 -->
+    <path d="M148,62 Q140,80 135,100 Q132,115 138,130 L155,130 Q152,115 150,100 Q148,80 152,62 Z" fill="url(#bodyShadow)" opacity="0.6"/>
+    <!-- 左臂：向上伸展（创造张力） -->
+    <path d="M148,68 Q130,55 118,42 Q112,34 108,28" stroke="url(#bodyLight)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M148,68 Q130,55 118,42 Q112,34 108,28" stroke="url(#hatch)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <!-- 左手 -->
+    <path d="M108,28 Q102,22 98,20 M108,28 Q104,24 100,26 M108,28 Q106,22 104,18" stroke="url(#bodyLight)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- 右臂：向下伸展 -->
+    <path d="M172,68 Q190,80 200,95 Q206,105 208,115" stroke="url(#bodyLight)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M172,68 Q190,80 200,95 Q206,105 208,115" stroke="url(#hatch)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <!-- 右手 -->
+    <path d="M208,115 Q212,120 214,124 M208,115 Q210,122 208,126 M208,115 Q204,120 202,124" stroke="url(#bodyLight)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- 左腿 -->
+    <path d="M142,130 Q138,145 140,160 Q142,170 145,175" stroke="url(#bodyLight)" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M142,130 Q138,145 140,160 Q142,170 145,175" stroke="url(#hatch)" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <!-- 右腿（弯曲，创造动态） -->
+    <path d="M175,130 Q180,140 178,152 Q175,162 170,170" stroke="url(#bodyLight)" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M175,130 Q180,140 178,152 Q175,162 170,170" stroke="url(#hatch)" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- 飘动的布料（增加动势） -->
+  <path d="M108,28 Q90,20 75,25 Q60,30 55,40 Q50,50 58,55" stroke="url(#drapery)" stroke-width="4" fill="none" opacity="0.7" filter="url(#sfumato)"/>
+  <path d="M208,115 Q220,120 230,118 Q240,115 245,108" stroke="url(#drapery)" stroke-width="3.5" fill="none" opacity="0.6" filter="url(#sfumato)"/>
+  <path d="M145,175 Q140,178 135,176" stroke="url(#drapery)" stroke-width="3" fill="none" opacity="0.5"/>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="160" cy="176" rx="50" ry="6" fill="#0a0806" opacity="0.5" filter="url(#sfumato)"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="120" width="80" height="60" fill="url(#bg)" opacity="0.7"/>
+  <path d="M240,120 L320,120 L320,180 L240,180 Z" fill="#1a1410" opacity="0.5"/>
+
+  <!-- 细微高光点 -->
+  <circle cx="155" cy="34" r="2" fill="#f0e0c0" opacity="0.4"/>
+  <circle cx="165" cy="34" r="1.5" fill="#f0e0c0" opacity="0.3"/>
+</svg>

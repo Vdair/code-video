@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7D9A0"/>
+      <stop offset="100%" stop-color="#E8B86D"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9E5E"/>
+      <stop offset="100%" stop-color="#FF7A3C"/>
+    </linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+      <feComponentTransfer in="textured">
+        <feFuncA type="linear" slope="0.92"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 太阳 -->
+  <circle cx="270" cy="42" r="26" fill="url(#sun)" opacity="0.9"/>
+
+  <!-- 远处山丘 -->
+  <ellipse cx="80" cy="160" rx="130" ry="40" fill="#D98E4A" opacity="0.5"/>
+  <ellipse cx="240" cy="165" rx="140" ry="45" fill="#C97B3A" opacity="0.55"/>
+
+  <!-- 地面 -->
+  <ellipse cx="160" cy="175" rx="200" ry="30" fill="#B5651D" opacity="0.7"/>
+
+  <!-- 人物1：成人（左侧，站立，面向右） -->
+  <g filter="url(#paper)">
+    <!-- 身体 -->
+    <rect x="78" y="82" width="42" height="70" rx="16" fill="#2E5E8C"/>
+    <!-- 头 -->
+    <circle cx="99" cy="62" r="22" fill="#F2C49B"/>
+    <!-- 头发 -->
+    <path d="M77 58 Q82 40 99 38 Q116 40 121 58 Q118 48 99 46 Q80 48 77 58Z" fill="#4A3B2C"/>
+    <!-- 手臂（伸向右侧，长弧线） -->
+    <path d="M118 92 Q140 78 160 74" stroke="#F2C49B" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <!-- 手臂阴影侧 -->
+    <path d="M120 96 Q138 84 156 80" stroke="#D9A87C" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <!-- 腿 -->
+    <rect x="86" y="148" width="12" height="28" rx="5" fill="#3A6EA5"/>
+    <rect x="100" y="148" width="12" height="28" rx="5" fill="#2E5E8C"/>
+    <!-- 鞋子 -->
+    <ellipse cx="92" cy="176" rx="10" ry="5" fill="#5C3A1E"/>
+    <ellipse cx="106" cy="176" rx="10" ry="5" fill="#4A2E15"/>
+  </g>
+
+  <!-- 人物2：儿童（右侧，跳跃姿态，面向左） -->
+  <g filter="url(#paper)">
+    <!-- 身体（跳跃倾斜） -->
+    <rect x="190" y="70" width="32" height="55" rx="14" fill="#E86A3C" transform="rotate(-12 206 97)"/>
+    <!-- 头 -->
+    <circle cx="206" cy="52" r="18" fill="#F5D0A9"/>
+    <!-- 头发（短发几何块） -->
+    <path d="M188 48 Q190 34 206 32 Q222 34 224 48 Q220 38 206 37 Q192 38 188 48Z" fill="#6B4226"/>
+    <!-- 手臂（向上伸，与成人手部相连） -->
+    <path d="M178 82 Q165 68 160 74" stroke="#F5D0A9" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <!-- 手臂阴影 -->
+    <path d="M180 86 Q168 72 163 77" stroke="#D9B08C" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <!-- 腿（跳跃分开） -->
+    <rect x="186" y="122" width="10" height="22" rx="4" fill="#D95A2E" transform="rotate(18 191 133)"/>
+    <rect x="206" y="124" width="10" height="24" rx="4" fill="#C94A20" transform="rotate(-8 211 136)"/>
+    <!-- 鞋子 -->
+    <ellipse cx="184" cy="146" rx="9" ry="4" fill="#8B3A1A" transform="rotate(15 184 146)"/>
+    <ellipse cx="214" cy="149" rx="9" ry="4" fill="#7A2E12"/>
+  </g>
+
+  <!-- 两人之间的互动元素：击掌的放射线条 -->
+  <g opacity="0.7">
+    <line x1="158" y1="68" x2="150" y2="58" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="162" y1="64" x2="158" y2="52" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="168" y1="66" x2="170" y2="54" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="156" y1="74" x2="146" y2="74" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/>
+    <line x1="170" y1="72" x2="178" y2="70" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 地面装饰：小花草 -->
+  <g opacity="0.8">
+    <circle cx="40" cy="168" r="4" fill="#E85D3C"/>
+    <circle cx="48" cy="170" r="3" fill="#F2C49B"/>
+    <circle cx="260" cy="166" r="4" fill="#E85D3C"/>
+    <circle cx="270" cy="169" r="3" fill="#F2C49B"/>
+    <circle cx="130" cy="172" r="3" fill="#D9A87C"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩（左下角，极克制） -->
+  <linearGradient id="maskL" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0%" stop-color="#3A2010" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#3A2010" stop-opacity="0"/>
+  </linearGradient>
+  <rect x="0" y="130" width="80" height="50" fill="url(#maskL)"/>
+</svg>

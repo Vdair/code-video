@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ecff0"/>
+      <stop offset="55%" stop-color="#c1e4f5"/>
+      <stop offset="100%" stop-color="#f5eac8"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8cf6a"/>
+      <stop offset="100%" stop-color="#6ba84a"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#fff8d8"/>
+      <stop offset="100%" stop-color="#ffe48a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sunCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fffbe8"/>
+      <stop offset="70%" stop-color="#ffe680"/>
+      <stop offset="100%" stop-color="#ffd54a"/>
+    </radialGradient>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="cloudBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 太阳光晕 -->
+  <circle cx="250" cy="50" r="60" fill="url(#sunGlow)" filter="url(#softBlur)" opacity="0.7"/>
+  <circle cx="250" cy="50" r="22" fill="url(#sunCore)"/>
+
+  <!-- 云朵 -->
+  <g filter="url(#cloudBlur)" opacity="0.85">
+    <ellipse cx="70" cy="48" rx="45" ry="18" fill="#fffdf5"/>
+    <ellipse cx="95" cy="38" rx="35" ry="16" fill="#fffdf5"/>
+    <ellipse cx="50" cy="40" rx="28" ry="13" fill="#fffdf5"/>
+  </g>
+  <g filter="url(#cloudBlur)" opacity="0.6">
+    <ellipse cx="190" cy="30" rx="40" ry="14" fill="#fffdf5"/>
+    <ellipse cx="215" cy="24" rx="30" ry="12" fill="#fffdf5"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 120 Q60 75 120 110 Q160 85 200 108 Q250 78 320 105 L320 140 L0 140Z" fill="#7fb56a" opacity="0.55"/>
+  <path d="M0 130 Q70 100 140 125 Q200 105 260 122 Q290 112 320 118 L320 145 L0 145Z" fill="#5d9e4e" opacity="0.5"/>
+
+  <!-- 草地 -->
+  <path d="M0 135 Q80 120 160 132 Q240 118 320 130 L320 180 L0 180Z" fill="url(#meadow)"/>
+
+  <!-- 前景小草丛 -->
+  <g stroke="#4a8a3a" stroke-width="1.5" fill="none" opacity="0.7">
+    <path d="M30 168 Q32 155 28 148"/>
+    <path d="M33 168 Q36 152 40 146"/>
+    <path d="M27 168 Q24 158 20 152"/>
+    <path d="M285 160 Q288 148 284 140"/>
+    <path d="M290 160 Q294 145 298 138"/>
+    <path d="M282 160 Q278 150 274 144"/>
+    <path d="M150 172 Q152 160 148 154"/>
+    <path d="M155 172 Q158 158 162 152"/>
+  </g>
+
+  <!-- 主体：撑伞少女 -->
+  <g>
+    <!-- 影子 -->
+    <ellipse cx="160" cy="165" rx="28" ry="5" fill="#3f7830" opacity="0.35"/>
+
+    <!-- 裙子 -->
+    <path d="M145 148 Q160 168 175 148 L172 130 Q160 136 148 130Z" fill="#e8705a"/>
+    <path d="M148 132 Q160 138 172 132 L170 122 Q160 128 150 122Z" fill="#f08a70" opacity="0.5"/>
+
+    <!-- 上身 -->
+    <path d="M152 118 Q160 112 168 118 L170 130 Q160 136 150 130Z" fill="#f5e6c8"/>
+
+    <!-- 手臂（撑伞） -->
+    <path d="M160 116 Q172 104 182 98" stroke="#f5e6c8" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M160 116 Q148 108 142 104" stroke="#f5e6c8" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+    <!-- 头 -->
+    <circle cx="160" cy="106" r="12" fill="#f5e6c8"/>
+
+    <!-- 头发 -->
+    <path d="M148 104 Q146 94 156 92 Q166 90 172 96 Q174 100 172 104 Q168 98 160 97 Q152 98 148 104Z" fill="#6b4a32"/>
+    <path d="M148 104 Q150 98 156 96" fill="#6b4a32"/>
+    <path d="M172 104 Q170 98 164 96" fill="#6b4a32"/>
+
+    <!-- 眼睛 -->
+    <circle cx="156" cy="106" r="1.8" fill="#3a2a1a"/>
+    <circle cx="164" cy="106" r="1.8" fill="#3a2a1a"/>
+
+    <!-- 腮红 -->
+    <circle cx="153" cy="110" r="2.5" fill="#f0a080" opacity="0.5"/>
+    <circle cx="167" cy="110" r="2.5" fill="#f0a080" opacity="0.5"/>
+
+    <!-- 微笑 -->
+    <path d="M157 111 Q160 114 163 111" stroke="#5a3a2a" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+    <!-- 伞柄 -->
+    <line x1="160" y1="112" x2="182" y2="96" stroke="#8a6a4a" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 伞面 -->
+    <path d="M142 98 Q160 68 182 96 Q180 100 160 102 Q140 100 142 98Z" fill="#e85a5a" opacity="0.9"/>
+    <path d="M142 98 Q160 78 182 96" fill="none" stroke="#c94a4a" stroke-width="1.5"/>
+    <path d="M152 94 Q160 80 168 94" fill="none" stroke="#f08a80" stroke-width="1" opacity="0.6"/>
+    <!-- 伞尖 -->
+    <circle cx="182" cy="96" r="2" fill="#c94a4a"/>
+
+    <!-- 裙子条纹 -->
+    <path d="M150 132 Q160 138 170 132" stroke="#d05a4a" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M147 142 Q160 150 173 142" stroke="#d05a4a" stroke-width="1" fill="none" opacity="0.6"/>
+
+    <!-- 脚 -->
+    <ellipse cx="154" cy="162" rx="4" ry="2.5" fill="#5a3a2a"/>
+    <ellipse cx="166" cy="162" rx="4" ry="2.5" fill="#5a3a2a"/>
+  </g>
+
+  <!-- 小花点缀 -->
+  <g>
+    <circle cx="85" cy="158" r="3" fill="#f8e8d0"/>
+    <circle cx="85" cy="158" r="1.5" fill="#f0c040"/>
+    <circle cx="230" cy="155" r="3" fill="#f8e8d0"/>
+    <circle cx="230" cy="155" r="1.5" fill="#f0c040"/>
+    <circle cx="200" cy="165" r="2.5" fill="#e8d0f0"/>
+    <circle cx="200" cy="165" r="1.2" fill="#c080d0"/>
+    <circle cx="115" cy="170" r="2.5" fill="#f8e8d0"/>
+    <circle cx="115" cy="170" r="1.2" fill="#f0a040"/>
+  </g>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="130" width="120" height="50" fill="url(#sky)" opacity="0" />
+  <path d="M0 180 L0 150 Q30 155 60 170 Q90 178 120 180Z" fill="#2a4a1a" opacity="0.25"/>
+
+  <!-- 暖光氛围 -->
+  <rect width="320" height="180" fill="#ffe8a0" opacity="0.08"/>
+</svg>

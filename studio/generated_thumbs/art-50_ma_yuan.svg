@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e4dc"/>
+      <stop offset="100%" stop-color="#f5f2eb"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8c0b4"/>
+      <stop offset="100%" stop-color="#d4cec4"/>
+    </linearGradient>
+    <linearGradient id="rockGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3530"/>
+      <stop offset="60%" stop-color="#4a4540"/>
+      <stop offset="100%" stop-color="#5a5550"/>
+    </linearGradient>
+    <linearGradient id="branchGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a2520"/>
+      <stop offset="100%" stop-color="#1a1510"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f2eb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f5f2eb" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f5f2eb" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="inkBleed">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softEdge">
+      <feGaussianBlur stdDeviation="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- 背景：素绢底 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远山淡影（极简，留白主体） -->
+  <path d="M180 95 Q210 70 240 80 Q260 85 280 78 L280 95 Z" fill="#b8b0a4" opacity="0.35" filter="url(#softEdge)"/>
+  <path d="M200 100 Q230 82 260 88 Q275 92 290 86 L290 100 Z" fill="#c0b8ac" opacity="0.25" filter="url(#softEdge)"/>
+
+  <!-- 水面（大面积留白，仅下部微染） -->
+  <rect x="0" y="130" width="320" height="50" fill="url(#water)" opacity="0.5"/>
+  <path d="M0 140 Q80 138 160 140 Q240 142 320 139" stroke="#b0a898" stroke-width="0.5" fill="none" opacity="0.4"/>
+  <path d="M0 148 Q100 146 200 148 Q280 150 320 147" stroke="#b0a898" stroke-width="0.4" fill="none" opacity="0.3"/>
+
+  <!-- 右下角主体：崖岸岩石（偏置重心） -->
+  <path d="M220 180 L220 120 Q225 108 240 105 Q255 102 270 108 Q285 114 290 125 Q295 135 300 140 L320 140 L320 180 Z" fill="url(#rockGrad)" filter="url(#inkBleed)"/>
+  <!-- 岩石皴擦纹理 -->
+  <path d="M235 115 Q245 112 255 115" stroke="#2a2520" stroke-width="0.8" fill="none" opacity="0.6"/>
+  <path d="M250 120 Q260 118 270 122" stroke="#2a2520" stroke-width="0.7" fill="none" opacity="0.5"/>
+  <path d="M260 130 Q270 128 280 132" stroke="#2a2520" stroke-width="0.6" fill="none" opacity="0.4"/>
+  <path d="M240 140 Q250 138 260 142" stroke="#2a2520" stroke-width="0.5" fill="none" opacity="0.35"/>
+  <!-- 岩石侧面斧劈皴 -->
+  <path d="M225 125 L230 135" stroke="#1a1510" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <path d="M235 118 L240 130" stroke="#1a1510" stroke-width="1" fill="none" opacity="0.45"/>
+  <path d="M248 112 L252 125" stroke="#1a1510" stroke-width="0.9" fill="none" opacity="0.4"/>
+
+  <!-- 从右上伸出的梅枝（偏置构图引导） -->
+  <path d="M320 55 Q300 58 280 62 Q260 66 245 72 Q230 78 218 85 Q210 90 205 96" stroke="url(#branchGrad)" stroke-width="3.5" fill="none" stroke-linecap="round" filter="url(#inkBleed)"/>
+  <path d="M280 62 Q270 55 262 50 Q255 46 250 44" stroke="#2a2520" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M260 66 Q252 58 248 52" stroke="#2a2520" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M240 74 Q232 68 228 64" stroke="#2a2520" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <!-- 细枝末梢 -->
+  <path d="M250 44 Q245 40 242 38" stroke="#1a1510" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+  <path d="M248 52 Q243 48 240 46" stroke="#1a1510" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+
+  <!-- 梅花点染（节制设色） -->
+  <circle cx="242" cy="38" r="2.5" fill="#d4a0a0" opacity="0.8"/>
+  <circle cx="240" cy="46" r="2" fill="#d4a0a0" opacity="0.75"/>
+  <circle cx="250" cy="44" r="2.2" fill="#c89090" opacity="0.7"/>
+  <circle cx="228" cy="64" r="2" fill="#d4a0a0" opacity="0.7"/>
+  <circle cx="248" cy="52" r="1.8" fill="#c89090" opacity="0.65"/>
+  <circle cx="205" cy="96" r="2.5" fill="#d4a0a0" opacity="0.8"/>
+  <circle cx="218" cy="85" r="2" fill="#c89090" opacity="0.7"/>
+  <!-- 花苞 -->
+  <circle cx="245" cy="40" r="1.2" fill="#e0b0b0" opacity="0.6"/>
+  <circle cx="235" cy="60" r="1" fill="#e0b0b0" opacity="0.55"/>
+
+  <!-- 左下角孤舟与人物（极简笔意） -->
+  <path d="M30 142 Q40 138 55 138 Q65 138 72 142 Q65 146 55 146 Q40 146 30 142 Z" fill="#3a3530" opacity="0.7"/>
+  <!-- 舟中人物剪影 -->
+  <path d="M48 138 Q50 130 52 128 Q54 126 56 128 Q58 130 58 138" fill="#2a2520" opacity="0.65"/>
+  <!-- 钓竿 -->
+  <line x1="56" y1="130" x2="75" y2="120" stroke="#2a2520" stroke-width="0.8" opacity="0.6"/>
+  <line x1="75" y1="120" x2="78" y2="125" stroke="#2a2520" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- 水面倒影（淡墨晕染） -->
+  <ellipse cx="50" cy="148" rx="18" ry="3" fill="#3a3530" opacity="0.12" filter="url(#softEdge)"/>
+  <ellipse cx="260" cy="148" rx="25" ry="4" fill="#3a3530" opacity="0.1" filter="url(#softEdge)"/>
+
+  <!-- 薄雾层（留白氛围） -->
+  <rect x="0" y="90" width="320" height="50" fill="url(#mist)" opacity="0.5"/>
+
+  <!-- 右下角暗色渐变遮罩（极克制） -->
+  <rect x="280" y="150" width="40" height="30" fill="#2a2520" opacity="0.15" rx="3"/>
+</svg>

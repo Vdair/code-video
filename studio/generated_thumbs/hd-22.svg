@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f0e8"/>
+      <stop offset="1" stop-color="#ede5d8"/>
+    </linearGradient>
+    <linearGradient id="vermilion" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8402a"/>
+      <stop offset="1" stop-color="#a02010"/>
+    </linearGradient>
+    <linearGradient id="inkFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a1a1a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bloom" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1a1a1a" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 纸底 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 纸面纹理 -->
+  <g opacity="0.06">
+    <line x1="10" y1="30" x2="310" y2="28" stroke="#8a7a60" stroke-width="0.5"/>
+    <line x1="5" y1="70" x2="315" y2="72" stroke="#8a7a60" stroke-width="0.4"/>
+    <line x1="15" y1="120" x2="305" y2="118" stroke="#8a7a60" stroke-width="0.5"/>
+    <line x1="8" y1="155" x2="312" y2="157" stroke="#8a7a60" stroke-width="0.3"/>
+  </g>
+
+  <!-- 大墨团：左侧抽象骑行者身体与车轮 -->
+  <g filter="url(#rough)">
+    <!-- 大墨团身体 -->
+    <ellipse cx="105" cy="95" rx="42" ry="38" fill="#1a1a1a" opacity="0.88"/>
+    <ellipse cx="95" cy="88" rx="35" ry="30" fill="#2a2a2a" opacity="0.7"/>
+    <!-- 车轮墨团 -->
+    <circle cx="125" cy="135" r="22" fill="none" stroke="#1a1a1a" stroke-width="5" opacity="0.85"/>
+    <circle cx="60" cy="135" r="22" fill="none" stroke="#1a1a1a" stroke-width="4" opacity="0.75"/>
+    <!-- 车架游丝 -->
+    <path d="M60 135 L85 100 L125 100 L125 135" fill="none" stroke="#1a1a1a" stroke-width="2.5" opacity="0.8"/>
+    <path d="M85 100 L105 65" fill="none" stroke="#1a1a1a" stroke-width="1.8" opacity="0.7"/>
+  </g>
+
+  <!-- 人物头部：纸白漫画五官 -->
+  <g>
+    <!-- 脸部轮廓 -->
+    <path d="M108 48 Q118 42 128 48 Q134 56 130 66 Q124 74 114 74 Q104 74 100 64 Q97 55 108 48Z" fill="#f5f0e8" stroke="#1a1a1a" stroke-width="2.2" filter="url(#rough)"/>
+    <!-- 头发墨块 -->
+    <path d="M100 52 Q108 38 128 48 Q130 52 128 56 Q118 50 108 54 Q102 56 100 52Z" fill="#1a1a1a" opacity="0.9"/>
+    <!-- 眼睛 -->
+    <circle cx="112" cy="62" r="2.2" fill="#1a1a1a"/>
+    <circle cx="124" cy="62" r="2.2" fill="#1a1a1a"/>
+    <!-- 眉毛 -->
+    <path d="M106 56 Q112 53 118 55" fill="none" stroke="#1a1a1a" stroke-width="1.4" opacity="0.7"/>
+    <path d="M120 55 Q125 53 130 56" fill="none" stroke="#1a1a1a" stroke-width="1.4" opacity="0.7"/>
+    <!-- 鼻子 -->
+    <path d="M119 64 L118 69 L121 70" fill="none" stroke="#1a1a1a" stroke-width="1.2" opacity="0.6"/>
+    <!-- 嘴 -->
+    <path d="M112 76 Q118 79 124 76" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.7"/>
+    <!-- 朱红点缀：唇/腮 -->
+    <ellipse cx="108" cy="72" rx="3.5" ry="2" fill="url(#vermilion)" opacity="0.35"/>
+    <ellipse cx="128" cy="72" rx="3.5" ry="2" fill="url(#vermilion)" opacity="0.35"/>
+  </g>
+
+  <!-- 手臂与游丝长线 -->
+  <g filter="url(#rough)">
+    <!-- 前臂伸出 -->
+    <path d="M100 80 Q80 75 65 82 Q55 88 60 95" fill="none" stroke="#1a1a1a" stroke-width="2.8" opacity="0.8"/>
+    <!-- 手部 -->
+    <path d="M60 95 Q55 98 52 94 Q50 90 54 88" fill="none" stroke="#1a1a1a" stroke-width="2" opacity="0.7"/>
+    <!-- 另一臂 -->
+    <path d="M130 78 Q140 85 138 95" fill="none" stroke="#1a1a1a" stroke-width="2.5" opacity="0.7"/>
+  </g>
+
+  <!-- 朱红飘带/衣纹 -->
+  <g>
+    <path d="M95 90 Q75 100 65 115 Q60 125 68 130" fill="none" stroke="url(#vermilion)" stroke-width="3" opacity="0.7" filter="url(#rough)"/>
+    <path d="M130 88 Q150 95 155 108" fill="none" stroke="#c8402a" stroke-width="2.5" opacity="0.5" filter="url(#rough)"/>
+    <!-- 朱红印章 -->
+    <rect x="248" y="142" width="22" height="22" rx="2" fill="url(#vermilion)" opacity="0.85"/>
+    <text x="253" y="158" font-family="serif" font-size="12" fill="#f5f0e8" opacity="0.9">墨</text>
+  </g>
+
+  <!-- 飞白墨迹：背景游丝 -->
+  <g opacity="0.4" filter="url(#rough)">
+    <path d="M180 40 Q200 35 220 42 Q240 48 260 38" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+    <path d="M175 55 Q195 50 215 58 Q235 62 255 52" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    <path d="M185 150 Q210 145 235 155 Q255 160 275 148" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+    <path d="M170 140 Q190 135 215 142" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+  </g>
+
+  <!-- 墨点飞溅 -->
+  <g fill="#1a1a1a" opacity="0.5">
+    <circle cx="175" cy="100" r="1.8"/>
+    <circle cx="190" cy="110" r="1.2"/>
+    <circle cx="165" cy="120" r="2.5"/>
+    <circle cx="200" cy="95" r="1"/>
+    <circle cx="155" cy="115" r="1.5"/>
+    <circle cx="210" cy="130" r="2"/>
+  </g>
+
+  <!-- 朱红飞溅 -->
+  <g fill="#c8402a" opacity="0.45">
+    <circle cx="150" cy="105" r="1.8"/>
+    <circle cx="160" cy="112" r="1"/>
+    <circle cx="142" cy="118" r="2.2"/>
+    <circle cx="170" cy="108" r="0.8"/>
+  </g>
+
+  <!-- 右下暗角 -->
+  <rect x="220" y="120" width="100" height="60" fill="url(#inkFade)" opacity="0.25"/>
+</svg>

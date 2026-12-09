@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="windowLight" cx="0.28" cy="0.3" r="0.55" fx="0.25" fy="0.25">
+      <stop offset="0%" stop-color="#c8a060" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#7a5530" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#2a1a0e" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0d0905" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="candleGlow" cx="0.72" cy="0.55" r="0.3">
+      <stop offset="0%" stop-color="#e8b050" stop-opacity="0.7"/>
+      <stop offset="40%" stop-color="#b07030" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1a0e05" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2512"/>
+      <stop offset="60%" stop-color="#1e1108"/>
+      <stop offset="100%" stop-color="#0a0603"/>
+    </linearGradient>
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a3820"/>
+      <stop offset="50%" stop-color="#33200e"/>
+      <stop offset="100%" stop-color="#140c05"/>
+    </linearGradient>
+    <linearGradient id="dustBeam" x1="0" y1="0" x2="0.8" y2="0.6">
+      <stop offset="0%" stop-color="#d4b070" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#a07840" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#604020" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="glowBlur">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.12"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <pattern id="leadGlass" width="22" height="28" patternUnits="userSpaceOnUse">
+      <rect width="22" height="28" fill="#2a1a0c" opacity="0.7"/>
+      <line x1="0" y1="0" x2="22" y2="0" stroke="#1a0e05" stroke-width="2"/>
+      <line x1="0" y1="14" x2="22" y2="14" stroke="#1a0e05" stroke-width="2"/>
+      <line x1="11" y1="0" x2="11" y2="14" stroke="#1a0e05" stroke-width="2"/>
+      <line x1="0" y1="28" x2="22" y2="28" stroke="#1a0e05" stroke-width="2"/>
+      <line x1="0" y1="14" x2="0" y2="28" stroke="#1a0e05" stroke-width="2"/>
+      <line x1="22" y1="14" x2="22" y2="28" stroke="#1a0e05" stroke-width="2"/>
+    </pattern>
+    <clipPath id="windowClip">
+      <polygon points="55,20 145,20 155,85 45,85"/>
+    </clipPath>
+    <clipPath id="beamClip">
+      <polygon points="40,88 160,88 250,175 10,175"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景墙 -->
+  <rect width="320" height="180" fill="url(#wallGrad)"/>
+
+  <!-- 铅条菱格窗 -->
+  <g clip-path="url(#windowClip)">
+    <rect x="45" y="20" width="110" height="65" fill="#4a3020"/>
+    <rect x="45" y="20" width="110" height="65" fill="url(#pattern)" opacity="0.8"/>
+    <rect x="45" y="20" width="110" height="65" fill="url(#windowLight)" opacity="0.6"/>
+    <!-- 云影掠过 -->
+    <ellipse cx="95" cy="40" rx="40" ry="12" fill="#0a0603" opacity="0.5" filter="url(#glowBlur)">
+      <animate attributeName="cx" values="60;130;60" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <!-- 窗框 -->
+  <polygon points="55,20 145,20 155,85 45,85" fill="none" stroke="#2a1508" stroke-width="5"/>
+  <line x1="100" y1="20" x2="103" y2="85" stroke="#2a1508" stroke-width="3"/>
+  <line x1="55" y1="42" x2="148" y2="45" stroke="#2a1508" stroke-width="3"/>
+  <line x1="52" y1="64" x2="150" y2="66" stroke="#2a1508" stroke-width="3"/>
+
+  <!-- 光柱 -->
+  <polygon points="50,80 150,80 210,178 20,178" fill="url(#dustBeam)" filter="url(#glowBlur)" clip-path="url(#beamClip)" opacity="0.7"/>
+
+  <!-- 浮尘粒子 -->
+  <g opacity="0.55">
+    <circle cx="80" cy="100" r="1.2" fill="#d4b070">
+      <animate attributeName="cy" values="100;95;100" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="115" r="0.9" fill="#c8a060">
+      <animate attributeName="cy" values="115;108;115" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="95" cy="130" r="1.1" fill="#e0c080">
+      <animate attributeName="cy" values="130;122;130" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="130" cy="105" r="0.8" fill="#d4b070">
+      <animate attributeName="cy" values="105;98;105" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="70" cy="140" r="1.0" fill="#c8a060">
+      <animate attributeName="cy" values="140;133;140" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- 土耳其桌毯 -->
+  <path d="M20,140 L300,140 L310,165 L10,165 Z" fill="url(#tableGrad)"/>
+  <path d="M20,140 L300,140 L305,148 L15,148 Z" fill="#6a4020" opacity="0.5"/>
+  <!-- 桌毯细笔触纹理 -->
+  <g stroke="#4a2810" stroke-width="0.8" opacity="0.6">
+    <line x1="40" y1="143" x2="280" y2="143"/>
+    <line x1="35" y1="147" x2="285" y2="147"/>
+    <line x1="30" y1="151" x2="290" y2="151"/>
+    <line x1="25" y1="155" x2="295" y2="155"/>
+    <line x1="20" y1="159" x2="300" y2="159"/>
+  </g>
+  <!-- 桌毯花纹 -->
+  <g fill="none" stroke="#7a4a20" stroke-width="0.7" opacity="0.5">
+    <path d="M60,145 Q80,138 100,145 Q120,152 140,145 Q160,138 180,145 Q200,152 220,145 Q240,138 260,145"/>
+    <path d="M50,152 Q70,145 90,152 Q110,159 130,152 Q150,145 170,152 Q190,159 210,152 Q230,145 250,152 Q270,159 290,152"/>
+  </g>
+
+  <!-- 人物 - 半身像 -->
+  <g>
+    <!-- 身体 -->
+    <path d="M160,120 L180,120 L190,155 L150,155 Z" fill="#1a0e05"/>
+    <path d="M158,118 L182,118 L188,140 L152,140 Z" fill="#3a2010"/>
+    <!-- 衣领 -->
+    <path d="M160,118 L170,125 L180,118 L178,128 L170,132 L162,128 Z" fill="#c8a060" opacity="0.4"/>
+    <!-- 头部 -->
+    <ellipse cx="170" cy="105" rx="18" ry="22" fill="#4a3020"/>
+    <ellipse cx="170" cy="103" rx="15" ry="18" fill="#5a3a25"/>
+    <!-- 五官暗示 -->
+    <ellipse cx="165" cy="102" rx="2.5" ry="1.5" fill="#1a0e05" opacity="0.7"/>
+    <ellipse cx="175" cy="102" rx="2.5" ry="1.5" fill="#1a0e05" opacity="0.7"/>
+    <path d="M166,110 Q170,113 174,110" fill="none" stroke="#1a0e05" stroke-width="1.2" opacity="0.6"/>
+    <!-- 帽檐 -->
+    <ellipse cx="170" cy="90" rx="22" ry="6" fill="#1a0e05" opacity="0.8"/>
+    <path d="M148,90 Q170,78 192,90" fill="#2a1508" opacity="0.7"/>
+    <!-- 失边处理 - 边缘融入暗部 -->
+    <ellipse cx="170" cy="110" rx="28" ry="30" fill="none" stroke="#0a0603" stroke-width="8" opacity="0.4" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- 烛台与烛焰 -->
+  <g>
+    <rect x="248" y="128" width="4" height="30" fill="#3a2010"/>
+    <rect x="245" y="126" width="10" height="4" fill="#3a2010"/>
+    <ellipse cx="250" cy="120" rx="4" ry="8" fill="#5a3a20"/>
+    <!-- 烛焰 -->
+    <ellipse cx="250" cy="112" rx="3" ry="6" fill="#f0c050" filter="url(#glowBlur)" opacity="0.9"/>
+    <ellipse cx="250" cy="112" rx="1.8" ry="4" fill="#fff0c0"/>
+    <ellipse cx="250" cy="114" rx="0.8" ry="2" fill="#ffffff"/>
+    <!-- 烛光光晕 -->
+    <circle cx="250" cy="112" r="35" fill="url(#candleGlow)" filter="url(#glowBlur)"/>
+  </g>
+
+  <!-- 热气上升 -->
+  <path d="M250,106 Q248,95 252,84" fill="none" stroke="#c8a060" stroke-width="0.8" opacity="0.25">
+    <animate attributeName="d" values="M250,106 Q248,95 252,84;M250,106 Q253,93 248,82;M250,106 Q248,95 252,84" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 暗角 -->
+  <rect width="320" height="180" fill="url(#windowLight)" opacity="0.15" style="mix-blend-mode:multiply"/>
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.7">
+    <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.65"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+
+  <!-- 龟裂与颗粒 -->
+  <g opacity="0.3">
+    <path d="M30,60 L45,55 L52,65 L60,58" fill="none" stroke="#0a0603" stroke-width="0.5"/>
+    <path d="M200,30 L210,28 L215,35" fill="none" stroke="#0a0603" stroke-width="0.4"/>
+    <path d="M280,100 L290,95 L295,102" fill="none" stroke="#0a0603" stroke-width="0.5"/>
+    <path d="M150,160 L160,155 L168,158" fill="none" stroke="#0a0603" stroke-width="0.4"/>
+  </g>
+
+  <!-- 金褐釉 soft-light 层 -->
+  <rect width="320" height="180" fill="#8a6030" opacity="0.08" style="mix-blend-mode:soft-light"/>
+
+  <!-- 颗粒滤镜整体叠加 -->
+  <rect width="320" height="180" filter="url(#grain)" opacity="0.5"/>
+</svg>

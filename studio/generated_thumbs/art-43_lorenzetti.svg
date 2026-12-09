@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a45a"/>
+      <stop offset="60%" stop-color="#d4b896"/>
+      <stop offset="100%" stop-color="#e8d5b7"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8956a"/>
+      <stop offset="100%" stop-color="#8b6f4e"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a0522d"/>
+      <stop offset="100%" stop-color="#6b3a2a"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a46a"/>
+      <stop offset="100%" stop-color="#8b7355"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.15)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </linearGradient>
+    <pattern id="brick" width="8" height="4" patternUnits="userSpaceOnUse">
+      <rect width="8" height="4" fill="none"/>
+      <line x1="0" y1="2" x2="8" y2="2" stroke="#7a5c3e" stroke-width="0.3" opacity="0.4"/>
+      <line x1="4" y1="0" x2="4" y2="2" stroke="#7a5c3e" stroke-width="0.3" opacity="0.4"/>
+      <line x1="0" y1="2" x2="0" y2="4" stroke="#7a5c3e" stroke-width="0.3" opacity="0.4"/>
+      <line x1="8" y1="2" x2="8" y2="4" stroke="#7a5c3e" stroke-width="0.3" opacity="0.4"/>
+    </pattern>
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply" result="textured"/>
+    </filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远景山丘 -->
+  <path d="M0 110 Q60 80 120 100 Q180 70 240 95 Q300 75 320 90 L320 130 L0 130Z" fill="#b8a07a" opacity="0.6"/>
+  <path d="M0 120 Q80 95 160 110 Q240 90 320 105 L320 140 L0 140Z" fill="#a08860" opacity="0.5"/>
+
+  <!-- 左侧建筑群 -->
+  <rect x="10" y="55" width="55" height="75" fill="url(#wall)" filter="url(#texture)"/>
+  <rect x="10" y="55" width="55" height="75" fill="url(#brick)" opacity="0.3"/>
+  <polygon points="5,55 37,25 70,55" fill="url(#roof)"/>
+  <rect x="25" y="80" width="12" height="18" fill="#4a3020" rx="6" ry="3"/>
+  <rect x="45" y="70" width="10" height="10" fill="#4a3020" rx="5" ry="5"/>
+
+  <!-- 中央主建筑 -->
+  <rect x="80" y="40" width="70" height="90" fill="url(#wall)" filter="url(#texture)"/>
+  <rect x="80" y="40" width="70" height="90" fill="url(#brick)" opacity="0.3"/>
+  <polygon points="75,40 115,10 155,40" fill="url(#roof)"/>
+  <rect x="100" y="65" width="14" height="22" fill="#4a3020" rx="7" ry="4"/>
+  <rect x="125" y="55" width="12" height="12" fill="#4a3020" rx="6" ry="6"/>
+  <rect x="125" y="75" width="12" height="12" fill="#4a3020" rx="6" ry="6"/>
+
+  <!-- 右侧建筑 -->
+  <rect x="170" y="50" width="50" height="80" fill="url(#wall)" filter="url(#texture)"/>
+  <rect x="170" y="50" width="50" height="80" fill="url(#brick)" opacity="0.3"/>
+  <polygon points="165,50 195,20 225,50" fill="url(#roof)"/>
+  <rect x="185" y="75" width="10" height="16" fill="#4a3020" rx="5" ry="3"/>
+
+  <!-- 塔楼 -->
+  <rect x="240" y="30" width="30" height="100" fill="url(#wall)" filter="url(#texture)"/>
+  <rect x="240" y="30" width="30" height="100" fill="url(#brick)" opacity="0.3"/>
+  <polygon points="235,30 255,5 275,30" fill="url(#roof)"/>
+  <rect x="248" y="55" width="8" height="10" fill="#4a3020" rx="4" ry="4"/>
+  <rect x="248" y="75" width="8" height="10" fill="#4a3020" rx="4" ry="4"/>
+
+  <!-- 拱廊/门洞 -->
+  <path d="M150 130 Q165 110 180 130" fill="none" stroke="#6b3a2a" stroke-width="3"/>
+  <rect x="155" y="130" width="20" height="20" fill="#3a2010"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="130" width="320" height="50" fill="url(#ground)"/>
+
+  <!-- 人物剪影 - 行走的市民 -->
+  <g fill="#5a3a20" opacity="0.85">
+    <!-- 人物1 -->
+    <circle cx="60" cy="138" r="3"/>
+    <rect x="58" y="141" width="4" height="8" rx="1"/>
+    <line x1="58" y1="149" x2="56" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+    <line x1="62" y1="149" x2="64" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+
+    <!-- 人物2 -->
+    <circle cx="95" cy="136" r="3"/>
+    <rect x="93" y="139" width="4" height="8" rx="1"/>
+    <line x1="93" y1="147" x2="91" y2="156" stroke="#5a3a20" stroke-width="1.5"/>
+    <line x1="97" y1="147" x2="99" y2="156" stroke="#5a3a20" stroke-width="1.5"/>
+
+    <!-- 人物3 - 带货物 -->
+    <circle cx="140" cy="137" r="3"/>
+    <rect x="138" y="140" width="4" height="8" rx="1"/>
+    <line x1="138" y1="148" x2="136" y2="157" stroke="#5a3a20" stroke-width="1.5"/>
+    <line x1="142" y1="148" x2="144" y2="157" stroke="#5a3a20" stroke-width="1.5"/>
+    <rect x="143" y="138" width="6" height="4" fill="#8b5a2b" rx="1"/>
+
+    <!-- 人物4 -->
+    <circle cx="200" cy="138" r="3"/>
+    <rect x="198" y="141" width="4" height="8" rx="1"/>
+    <line x1="198" y1="149" x2="196" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+    <line x1="202" y1="149" x2="204" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+
+    <!-- 人物5 - 坐着的 -->
+    <circle cx="260" cy="142" r="3"/>
+    <rect x="258" y="145" width="4" height="6" rx="1"/>
+    <line x1="258" y1="151" x2="255" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+    <line x1="262" y1="151" x2="265" y2="158" stroke="#5a3a20" stroke-width="1.5"/>
+  </g>
+
+  <!-- 前景阴影遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#shadow)" opacity="0.3"/>
+
+  <!-- 金箔装饰点缀 -->
+  <circle cx="115" cy="12" r="4" fill="#d4a017" opacity="0.7"/>
+  <circle cx="255" cy="7" r="3" fill="#d4a017" opacity="0.6"/>
+  <circle cx="37" cy="27" r="2.5" fill="#d4a017" opacity="0.5"/>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="60%" stop-color="#16213e"/>
+      <stop offset="100%" stop-color="#0f3460"/>
+    </linearGradient>
+    <linearGradient id="portalGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="50%" stop-color="#00cc66"/>
+      <stop offset="100%" stop-color="#009944"/>
+    </linearGradient>
+    <linearGradient id="portalGlow" x1="0.5" y1="0.5" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="roughEdge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="stipple" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.4" fill="#ffffff" opacity="0.06"/>
+      <circle cx="3" cy="3" r="0.3" fill="#ffffff" opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+  <rect width="320" height="180" fill="url(#stipple)"/>
+
+  <!-- 斑驳纹理覆盖 -->
+  <rect width="320" height="180" fill="#0a0a1a" opacity="0.15" filter="url(#roughEdge)"/>
+
+  <!-- 传送门光晕 -->
+  <circle cx="260" cy="90" r="55" fill="url(#portalGlow)" opacity="0.4"/>
+  <circle cx="260" cy="90" r="35" fill="none" stroke="#00ff88" stroke-width="2.5" opacity="0.8"/>
+  <circle cx="260" cy="90" r="28" fill="none" stroke="#00ff88" stroke-width="1.5" opacity="0.5" stroke-dasharray="8 6"/>
+  <circle cx="260" cy="90" r="20" fill="#00ff88" opacity="0.15"/>
+
+  <!-- 传送门内部漩涡 -->
+  <ellipse cx="260" cy="90" rx="18" ry="18" fill="none" stroke="#00ff88" stroke-width="1" opacity="0.7" transform="rotate(30 260 90)"/>
+  <ellipse cx="260" cy="90" rx="12" ry="12" fill="none" stroke="#00ff88" stroke-width="0.8" opacity="0.5" transform="rotate(-20 260 90)"/>
+  <ellipse cx="260" cy="90" rx="6" ry="6" fill="#00ff88" opacity="0.3"/>
+
+  <!-- 角色：疯狂科学家剪影（Rick风格） -->
+  <!-- 身体 -->
+  <rect x="55" y="85" width="28" height="50" rx="6" fill="#4a6fa5" stroke="#2c3e50" stroke-width="2"/>
+  <!-- 实验室白大褂下摆 -->
+  <path d="M55 130 L48 145 L90 145 L83 130" fill="#e8e8e8" stroke="#2c3e50" stroke-width="2"/>
+  <!-- 头部 -->
+  <ellipse cx="69" cy="72" rx="16" ry="18" fill="#f5d5a0" stroke="#2c3e50" stroke-width="2"/>
+  <!-- 标志性尖刺发型 -->
+  <polygon points="55,58 60,38 65,55 69,32 73,55 78,38 83,58" fill="#5c8ab5" stroke="#2c3e50" stroke-width="1.8"/>
+  <!-- 眉毛（单眉上扬） -->
+  <line x1="58" y1="68" x2="66" y2="65" stroke="#2c3e50" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="72" y1="65" x2="80" y2="68" stroke="#2c3e50" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 眼睛 -->
+  <circle cx="63" cy="74" r="3.5" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="75" cy="74" r="3.5" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="64" cy="74" r="1.8" fill="#111"/>
+  <circle cx="76" cy="74" r="1.8" fill="#111"/>
+  <!-- 嘴（歪笑） -->
+  <path d="M62 82 Q69 87 76 81" fill="none" stroke="#2c3e50" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 手臂拿烧瓶 -->
+  <path d="M83 95 L100 88 L108 92" fill="none" stroke="#f5d5a0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M83 95 L100 88 L108 92" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+  <!-- 烧瓶 -->
+  <path d="M104 80 L104 88 L112 88 L112 80" fill="none" stroke="#2c3e50" stroke-width="1.8"/>
+  <circle cx="108" cy="80" r="5" fill="#00ff88" opacity="0.7" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="108" cy="80" r="2" fill="#00ff88" opacity="0.9"/>
+
+  <!-- 角色：少年助手（Morty风格） -->
+  <!-- 身体 -->
+  <rect x="130" y="95" width="22" height="40" rx="5" fill="#e8c84a" stroke="#2c3e50" stroke-width="2"/>
+  <!-- 头部 -->
+  <ellipse cx="141" cy="82" rx="13" ry="15" fill="#f5d5a0" stroke="#2c3e50" stroke-width="2"/>
+  <!-- 圆发 -->
+  <ellipse cx="141" cy="70" rx="12" ry="8" fill="#8B4513" stroke="#2c3e50" stroke-width="1.5"/>
+  <!-- 眼睛（瞪大） -->
+  <circle cx="136" cy="82" r="4" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="146" cy="82" r="4" fill="white" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="137" cy="82" r="2" fill="#111"/>
+  <circle cx="147" cy="82" r="2" fill="#111"/>
+  <!-- 嘴（O型惊讶） -->
+  <ellipse cx="141" cy="90" rx="3" ry="2.5" fill="#2c3e50"/>
+  <!-- 手臂 -->
+  <path d="M130 105 L118 110" fill="none" stroke="#f5d5a0" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M130 105 L118 110" fill="none" stroke="#2c3e50" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 时间机器/装置 -->
+  <rect x="170" y="120" width="40" height="30" rx="4" fill="#5c6b7a" stroke="#2c3e50" stroke-width="2"/>
+  <rect x="175" y="115" width="30" height="8" rx="2" fill="#3a4a5a" stroke="#2c3e50" stroke-width="1.5"/>
+  <circle cx="180" cy="135" r="4" fill="#00ff88" opacity="0.8" stroke="#2c3e50" stroke-width="1.2"/>
+  <circle cx="200" cy="135" r="4" fill="#ff4444" opacity="0.8" stroke="#2c3e50" stroke-width="1.2"/>
+  <rect x="185" y="128" width="10" height="4" rx="1" fill="#00ff88" opacity="0.5"/>
+
+  <!-- 历史元素：金字塔剪影 -->
+  <polygon points="15,145 40,100 65,145" fill="#2a1a0a" stroke="#2c3e50" stroke-width="1.5" opacity="0.7"/>
+  <polygon points="15,145 40,100 65,145" fill="none" stroke="#d4a017" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- 历史元素：恐龙骨架 -->
+  <path d="M280 140 L275 125 L280 115 L290 110 L300 115 L305 125 L300 140" fill="none" stroke="#d4c5a0" stroke-width="2" opacity="0.6"/>
+  <line x1="280" y1="115" x2="270" y2="108" stroke="#d4c5a0" stroke-width="1.5" opacity="0.5"/>
+  <line x1="300" y1="115" x2="310" y2="108" stroke="#d4c5a0" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 年代穿越粒子 -->
+  <circle cx="50" cy="40" r="1.5" fill="#00ff88" opacity="0.7"/>
+  <circle cx="120" cy="30" r="1" fill="#00ff88" opacity="0.5"/>
+  <circle cx="200" cy="25" r="1.5" fill="#00ff88" opacity="0.6"/>
+  <circle cx="290" cy="50" r="1" fill="#00ff88" opacity="0.4"/>
+  <circle cx="160" cy="55" r="1.2" fill="#00ff88" opacity="0.5"/>
+  <circle cx="30" cy="70" r="0.8" fill="#00ff88" opacity="0.4"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="120" width="80" height="60" fill="url(#bgGrad)" opacity="0.5"/>
+  <text x="250" y="155" font-family="monospace" font-size="8" fill="#00ff88" opacity="0.7">RICK &amp; MORTY</text>
+  <text x="250" y="168" font-family="monospace" font-size="6" fill="#00ff88" opacity="0.5">FLAT CARTOON</text>
+</svg>

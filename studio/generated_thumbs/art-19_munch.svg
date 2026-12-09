@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B1A1A"/>
+      <stop offset="35%" stop-color="#C0392B"/>
+      <stop offset="55%" stop-color="#E67E22"/>
+      <stop offset="70%" stop-color="#D4A017"/>
+      <stop offset="100%" stop-color="#2C3E50"/>
+    </linearGradient>
+    <linearGradient id="fjord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A3C4A"/>
+      <stop offset="40%" stop-color="#2E5F6B"/>
+      <stop offset="70%" stop-color="#3D7A8A"/>
+      <stop offset="100%" stop-color="#1A3C4A"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A3B2A"/>
+      <stop offset="50%" stop-color="#6B4F3A"/>
+      <stop offset="100%" stop-color="#3A2B1A"/>
+    </linearGradient>
+    <filter id="warp">
+      <feTurbulence type="turbulence" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="turb"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blur1">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+    <pattern id="flowPattern" width="320" height="180" patternUnits="userSpaceOnUse">
+      <path d="M0,100 Q30,70 60,95 T120,90 T180,100 T240,92 T300,98 T320,88" fill="none" stroke="#E67E22" stroke-width="2.5" opacity="0.7"/>
+      <path d="M0,110 Q40,80 80,105 T160,100 T240,108 T320,98" fill="none" stroke="#C0392B" stroke-width="2" opacity="0.6"/>
+      <path d="M0,80 Q35,55 70,82 T140,75 T220,85 T300,78 T320,72" fill="none" stroke="#D4A017" stroke-width="2.2" opacity="0.65"/>
+      <path d="M0,120 Q45,95 90,118 T180,112 T260,120 T320,114" fill="none" stroke="#E67E22" stroke-width="1.8" opacity="0.5"/>
+      <path d="M0,65 Q25,45 55,68 T120,60 T200,70 T280,62 T320,58" fill="none" stroke="#C0392B" stroke-width="1.5" opacity="0.55"/>
+      <path d="M0,135 Q50,110 100,132 T200,128 T280,135 T320,130" fill="none" stroke="#D4A017" stroke-width="1.6" opacity="0.45"/>
+      <path d="M0,50 Q30,30 60,52 T130,45 T210,55 T290,48 T320,44" fill="none" stroke="#8B1A1A" stroke-width="1.8" opacity="0.5"/>
+      <path d="M0,145 Q40,122 85,142 T170,138 T250,145 T320,140" fill="none" stroke="#C0392B" stroke-width="1.4" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- 血色天空 -->
+  <rect x="0" y="0" width="320" height="95" fill="url(#sky)"/>
+  <!-- 天空流线 -->
+  <rect x="0" y="0" width="320" height="95" fill="url(#flowPattern)" filter="url(#warp)" opacity="0.9"/>
+  <!-- 峡湾 -->
+  <rect x="0" y="95" width="320" height="35" fill="url(#fjord)"/>
+  <!-- 峡湾流线 -->
+  <g filter="url(#warp)" opacity="0.7">
+    <path d="M0,100 Q60,90 120,100 T240,98 T320,100" fill="none" stroke="#5BA3B5" stroke-width="1.5"/>
+    <path d="M0,110 Q70,102 140,110 T280,108 T320,110" fill="none" stroke="#4A8A9A" stroke-width="1.3"/>
+    <path d="M0,120 Q80,112 160,120 T320,118" fill="none" stroke="#3D7A8A" stroke-width="1.1"/>
+    <path d="M0,95 Q50,88 100,95 T200,93 T320,95" fill="none" stroke="#6BB3C5" stroke-width="1"/>
+  </g>
+  <!-- 桥与路 -->
+  <path d="M100,130 L320,110 L320,150 L100,150 Z" fill="url(#path)" opacity="0.85"/>
+  <path d="M100,130 L320,110" stroke="#2A1A0A" stroke-width="2" fill="none"/>
+  <path d="M100,150 L320,130" stroke="#2A1A0A" stroke-width="1.5" fill="none"/>
+  <!-- 栏杆 -->
+  <g stroke="#3A2B1A" stroke-width="1.2" fill="none" opacity="0.8">
+    <path d="M100,130 L100,150"/>
+    <path d="M140,127 L140,147"/>
+    <path d="M180,124 L180,144"/>
+    <path d="M220,121 L220,141"/>
+    <path d="M260,118 L260,138"/>
+    <path d="M300,115 L300,135"/>
+  </g>
+  <!-- 桥面流线 -->
+  <g filter="url(#warp)" opacity="0.5">
+    <path d="M110,135 Q180,125 250,118 T320,112" fill="none" stroke="#8B6B4A" stroke-width="1.2"/>
+    <path d="M110,142 Q190,133 270,126 T320,120" fill="none" stroke="#7A5B3A" stroke-width="1"/>
+  </g>
+
+  <!-- 呐喊人物 -->
+  <g filter="url(#blur1)">
+    <!-- 身体 -->
+    <ellipse cx="135" cy="140" rx="18" ry="30" fill="#1A1A1A" opacity="0.9"/>
+    <!-- 头部 -->
+    <ellipse cx="135" cy="105" rx="13" ry="15" fill="#D4C8A0" opacity="0.85"/>
+    <!-- 骷髅般面部 -->
+    <ellipse cx="135" cy="108" rx="9" ry="11" fill="#C8B890" opacity="0.9"/>
+    <!-- 眼睛：两个空洞 -->
+    <ellipse cx="131" cy="105" rx="3.5" ry="4.5" fill="#1A1A1A"/>
+    <ellipse cx="139" cy="105" rx="3.5" ry="4.5" fill="#1A1A1A"/>
+    <!-- 嘴巴：呐喊的O形 -->
+    <ellipse cx="135" cy="114" rx="4" ry="5.5" fill="#4A1A1A"/>
+    <ellipse cx="135" cy="114" rx="2.8" ry="4" fill="#1A1A1A"/>
+    <!-- 双手捂耳 -->
+    <ellipse cx="120" cy="112" rx="6" ry="10" fill="#C8B890" transform="rotate(-20,120,112)" opacity="0.8"/>
+    <ellipse cx="150" cy="112" rx="6" ry="10" fill="#C8B890" transform="rotate(20,150,112)" opacity="0.8"/>
+    <!-- 衣服纹理 -->
+    <path d="M125,125 Q135,135 125,145 M145,125 Q135,135 145,145" stroke="#2A2A2A" stroke-width="1" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- 背景两个模糊人影 -->
+  <g opacity="0.35" filter="url(#blur1)">
+    <ellipse cx="230" cy="128" rx="8" ry="22" fill="#2A2A2A"/>
+    <ellipse cx="230" cy="108" rx="6" ry="7" fill="#B8A880"/>
+    <ellipse cx="270" cy="124" rx="7" ry="20" fill="#2A2A2A"/>
+    <ellipse cx="270" cy="106" rx="5" ry="6" fill="#B8A880"/>
+  </g>
+
+  <!-- 天空漩涡云 -->
+  <g opacity="0.5" filter="url(#warp)">
+    <path d="M40,30 Q80,10 120,30 Q160,50 200,25 Q240,10 280,30" fill="none" stroke="#8B1A1A" stroke-width="3"/>
+    <path d="M20,50 Q70,30 120,48 Q170,65 230,42 Q280,28 310,45" fill="none" stroke="#C0392B" stroke-width="2.5"/>
+    <path d="M60,20 Q100,5 150,22 Q200,38 260,18 Q300,5 320,15" fill="none" stroke="#D4A017" stroke-width="2"/>
+  </g>
+
+  <!-- 峡湾水面倒影 -->
+  <g opacity="0.4">
+    <rect x="0" y="98" width="320" height="30" fill="#2E5F6B" opacity="0.3"/>
+    <path d="M0,100 Q80,95 160,100 T320,98" fill="none" stroke="#E67E22" stroke-width="1.5" opacity="0.4"/>
+    <path d="M0,108 Q100,103 200,108 T320,106" fill="none" stroke="#C0392B" stroke-width="1.2" opacity="0.3"/>
+  </g>
+
+  <!-- 底部暗角遮罩 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#sky)" opacity="0.15"/>
+  <rect x="0" y="150" width="320" height="30" fill="#1A1A1A" opacity="0.25"/>
+</svg>

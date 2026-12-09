@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0a2e"/>
+      <stop offset="0.5" stop-color="#2d1b4e"/>
+      <stop offset="1" stop-color="#0a0a1a"/>
+    </linearGradient>
+    <radialGradient id="chrome" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#c8d8e8"/>
+      <stop offset="0.5" stop-color="#5a7a9a"/>
+      <stop offset="0.75" stop-color="#1a2a3a"/>
+      <stop offset="1" stop-color="#0a0a15"/>
+    </radialGradient>
+    <radialGradient id="plasticBall" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.28" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.62" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a001e" stop-opacity="0.42"/>
+    </radialGradient>
+    <radialGradient id="purpleGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#aa44ff" stop-opacity="0.8"/>
+      <stop offset="0.4" stop-color="#6622aa" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="greenEye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#44ff88" stop-opacity="0.9"/>
+      <stop offset="0.3" stop-color="#22cc55" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a3a"/>
+      <stop offset="0.3" stop-color="#2a2a5a"/>
+      <stop offset="1" stop-color="#0a0a20"/>
+    </linearGradient>
+    <linearGradient id="cylBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a1a3a"/>
+      <stop offset="0.22" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.35" stop-color="#3a3a6a"/>
+      <stop offset="1" stop-color="#0a0a20"/>
+    </linearGradient>
+    <filter id="glowFilter">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="checker" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#2a2a4a"/>
+      <rect x="6" width="6" height="6" fill="#1a1a3a"/>
+      <rect y="6" width="6" height="6" fill="#1a1a3a"/>
+      <rect x="6" y="6" width="6" height="6" fill="#2a2a4a"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 地面棋盘格 -->
+  <rect x="0" y="120" width="320" height="60" fill="url(#checker)" opacity="0.7"/>
+  <rect x="0" y="120" width="320" height="60" fill="url(#floorGrad)" opacity="0.5"/>
+
+  <!-- 紫环旋转 -->
+  <g transform="translate(160,90)" filter="url(#glowFilter)">
+    <ellipse cx="0" cy="0" rx="55" ry="20" fill="none" stroke="#aa44ff" stroke-width="2.5" opacity="0.7" transform="rotate(-20)"/>
+    <ellipse cx="0" cy="0" rx="55" ry="20" fill="none" stroke="#cc66ff" stroke-width="1.5" opacity="0.5" transform="rotate(-20)"/>
+    <ellipse cx="0" cy="0" rx="55" ry="20" fill="none" stroke="#ff44cc" stroke-width="1" opacity="0.3" transform="rotate(-20)"/>
+  </g>
+
+  <!-- 铬球（环境映射） -->
+  <circle cx="160" cy="78" r="28" fill="url(#chrome)"/>
+  <circle cx="160" cy="78" r="28" fill="url(#plasticBall)"/>
+  <!-- 铬球上的环境反光 -->
+  <ellipse cx="152" cy="72" rx="6" ry="3.5" fill="#aaffdd" opacity="0.35"/>
+  <ellipse cx="156" cy="68" rx="3" ry="2" fill="#ffffff" opacity="0.7"/>
+  <!-- 铬球镜面高光 -->
+  <ellipse cx="153" cy="70" rx="4.5" ry="2.5" fill="#ffffff" opacity="0.85"/>
+
+  <!-- 塑料小人身体（圆柱形肢体） -->
+  <!-- 躯干 -->
+  <rect x="152" y="95" width="16" height="30" rx="4" fill="url(#cylBody)"/>
+  <!-- 躯干高光线 -->
+  <line x1="157" y1="98" x2="157" y2="122" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  <!-- 头部 -->
+  <circle cx="160" cy="90" r="9" fill="#3a3a6a"/>
+  <circle cx="160" cy="90" r="9" fill="url(#plasticBall)"/>
+  <!-- 头部高光 -->
+  <ellipse cx="157" cy="87" rx="2.5" ry="1.5" fill="#ffffff" opacity="0.85"/>
+  <!-- 猫眼绿光 -->
+  <ellipse cx="163" cy="89" rx="1.8" ry="1.2" fill="#44ff88" opacity="0.9" filter="url(#glowFilter)"/>
+  <ellipse cx="163" cy="89" rx="0.8" ry="0.5" fill="#ffffff" opacity="0.8"/>
+  <!-- 左臂 -->
+  <rect x="143" y="97" width="9" height="4" rx="2" fill="url(#cylBody)" transform="rotate(-15,152,99)"/>
+  <!-- 右臂 -->
+  <rect x="168" y="97" width="9" height="4" rx="2" fill="url(#cylBody)" transform="rotate(15,168,99)"/>
+  <!-- 左腿 -->
+  <rect x="150" y="120" width="5" height="15" rx="2" fill="url(#cylBody)"/>
+  <!-- 右腿 -->
+  <rect x="165" y="120" width="5" height="15" rx="2" fill="url(#cylBody)"/>
+
+  <!-- 地面倒影（逐像素棋盘倒影感） -->
+  <g opacity="0.25">
+    <circle cx="160" cy="138" r="28" fill="#3a3a6a"/>
+    <rect x="152" y="145" width="16" height="30" rx="4" fill="#3a3a6a"/>
+    <circle cx="160" cy="140" r="9" fill="#3a3a6a"/>
+  </g>
+
+  <!-- 镜头光晕 -->
+  <g filter="url(#glowFilter)">
+    <circle cx="200" cy="40" r="3" fill="#ffffff" opacity="0.6"/>
+    <circle cx="210" cy="35" r="5" fill="#ff88cc" opacity="0.3"/>
+    <circle cx="195" cy="45" r="2" fill="#88ccff" opacity="0.4"/>
+    <ellipse cx="220" cy="30" rx="12" ry="3" fill="#ffffff" opacity="0.15" transform="rotate(-30,220,30)"/>
+  </g>
+
+  <!-- 塑料底座/平台 -->
+  <ellipse cx="160" cy="136" rx="40" ry="6" fill="#2a2a4a"/>
+  <ellipse cx="160" cy="136" rx="40" ry="6" fill="url(#plasticBall)"/>
+  <ellipse cx="155" cy="134" rx="8" ry="2" fill="#ffffff" opacity="0.3"/>
+
+  <!-- 角落暗色渐变遮罩 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#bg)" opacity="0.6"/>
+</svg>

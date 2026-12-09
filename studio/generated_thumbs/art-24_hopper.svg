@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d8679"/>
+      <stop offset="1" stop-color="#4a6b60"/>
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efcf8f"/>
+      <stop offset="1" stop-color="#d4a95c"/>
+    </linearGradient>
+    <linearGradient id="floorDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b3d2b"/>
+      <stop offset="1" stop-color="#3e2a1e"/>
+    </linearGradient>
+    <linearGradient id="floorLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98b52"/>
+      <stop offset="1" stop-color="#a86e3d"/>
+    </linearGradient>
+    <clipPath id="lightBeam">
+      <polygon points="70,-10 200,-10 260,180 20,180"/>
+    </clipPath>
+    <clipPath id="lightBeam2">
+      <polygon points="110,-10 230,-10 290,180 50,180"/>
+    </clipPath>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="4"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.35"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景暗版 -->
+  <rect x="0" y="0" width="320" height="180" fill="#1a1512"/>
+  <rect x="0" y="0" width="320" height="120" fill="url(#wallGrad)"/>
+  <rect x="0" y="120" width="320" height="60" fill="url(#floorDark)"/>
+
+  <!-- 暗版窗框与窗影 -->
+  <rect x="30" y="25" width="70" height="60" fill="none" stroke="#3a3028" stroke-width="4"/>
+  <line x1="65" y1="25" x2="65" y2="85" stroke="#3a3028" stroke-width="2"/>
+  <line x1="30" y1="55" x2="100" y2="55" stroke="#3a3028" stroke-width="2"/>
+  <rect x="34" y="29" width="27" height="22" fill="#2a3b35" opacity="0.7"/>
+  <rect x="69" y="29" width="27" height="22" fill="#2a3b35" opacity="0.7"/>
+  <rect x="34" y="59" width="27" height="22" fill="#2a3b35" opacity="0.7"/>
+  <rect x="69" y="59" width="27" height="22" fill="#2a3b35" opacity="0.7"/>
+
+  <!-- 暗版人物剪影 -->
+  <g filter="url(#softShadow)">
+    <!-- 坐姿人物 -->
+    <ellipse cx="200" cy="105" rx="14" ry="16" fill="#2e2a25"/>
+    <ellipse cx="200" cy="88" rx="10" ry="9" fill="#2e2a25"/>
+    <rect x="186" y="118" width="28" height="6" fill="#2e2a25" rx="2"/>
+    <rect x="182" y="124" width="36" height="8" fill="#2e2a25" rx="2"/>
+    <!-- 椅子 -->
+    <rect x="184" y="110" width="32" height="3" fill="#3a2f25"/>
+    <rect x="183" y="113" width="3" height="25" fill="#3a2f25"/>
+    <rect x="214" y="113" width="3" height="25" fill="#3a2f25"/>
+  </g>
+
+  <!-- 暗版桌子与茶杯 -->
+  <rect x="140" y="128" width="80" height="4" fill="#3a2f25" rx="1"/>
+  <rect x="142" y="132" width="4" height="20" fill="#3a2f25"/>
+  <rect x="214" y="132" width="4" height="20" fill="#3a2f25"/>
+  <ellipse cx="195" cy="126" rx="6" ry="3" fill="#4a3d30"/>
+  <rect x="193" y="122" width="4" height="4" fill="#4a3d30" rx="1"/>
+
+  <!-- 暗版墙上门框阴影 -->
+  <rect x="240" y="35" width="50" height="85" fill="#3a3028" opacity="0.5"/>
+  <rect x="244" y="39" width="42" height="77" fill="#2a2520" opacity="0.4"/>
+
+  <!-- 光斑受光版（clip） -->
+  <g clip-path="url(#lightBeam)">
+    <rect x="0" y="0" width="320" height="120" fill="url(#wallLight)"/>
+    <rect x="0" y="120" width="320" height="60" fill="url(#floorLight)"/>
+
+    <!-- 受光版窗框 -->
+    <rect x="30" y="25" width="70" height="60" fill="none" stroke="#6b4f2a" stroke-width="4"/>
+    <line x1="65" y1="25" x2="65" y2="85" stroke="#6b4f2a" stroke-width="2"/>
+    <line x1="30" y1="55" x2="100" y2="55" stroke="#6b4f2a" stroke-width="2"/>
+    <rect x="34" y="29" width="27" height="22" fill="#8a9e8f" opacity="0.6"/>
+    <rect x="69" y="29" width="27" height="22" fill="#8a9e8f" opacity="0.6"/>
+    <rect x="34" y="59" width="27" height="22" fill="#8a9e8f" opacity="0.6"/>
+    <rect x="69" y="59" width="27" height="22" fill="#8a9e8f" opacity="0.6"/>
+
+    <!-- 受光版人物 -->
+    <ellipse cx="200" cy="105" rx="14" ry="16" fill="#d4a06a"/>
+    <ellipse cx="200" cy="88" rx="10" ry="9" fill="#e8c49a"/>
+    <rect x="186" y="118" width="28" height="6" fill="#b8845a" rx="2"/>
+    <rect x="182" y="124" width="36" height="8" fill="#b8845a" rx="2"/>
+    <!-- 受光椅子 -->
+    <rect x="184" y="110" width="32" height="3" fill="#8a5f3d"/>
+    <rect x="183" y="113" width="3" height="25" fill="#8a5f3d"/>
+    <rect x="214" y="113" width="3" height="25" fill="#8a5f3d"/>
+
+    <!-- 受光桌子茶杯 -->
+    <rect x="140" y="128" width="80" height="4" fill="#9a6b45" rx="1"/>
+    <rect x="142" y="132" width="4" height="20" fill="#9a6b45"/>
+    <rect x="214" y="132" width="4" height="20" fill="#9a6b45"/>
+    <ellipse cx="195" cy="126" rx="6" ry="3" fill="#c9a06a"/>
+    <rect x="193" y="122" width="4" height="4" fill="#c9a06a" rx="1"/>
+
+    <!-- 受光门框 -->
+    <rect x="240" y="35" width="50" height="85" fill="#a88850" opacity="0.5"/>
+    <rect x="244" y="39" width="42" height="77" fill="#8a7040" opacity="0.3"/>
+  </g>
+
+  <!-- 第二道光斑（更窄，营造移动感） -->
+  <g clip-path="url(#lightBeam2)">
+    <rect x="0" y="0" width="320" height="120" fill="#f5dda0" opacity="0.25"/>
+    <rect x="0" y="120" width="320" height="60" fill="#d4a25f" opacity="0.2"/>
+  </g>
+
+  <!-- 墙上的斜光投影线（硬边强调） -->
+  <line x1="70" y1="0" x2="20" y2="120" stroke="#e8c88a" stroke-width="1.5" opacity="0.4"/>
+  <line x1="200" y1="0" x2="260" y2="120" stroke="#e8c88a" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- 地板光斑硬边 -->
+  <polygon points="20,120 260,120 290,180 50,180" fill="#d4a25f" opacity="0.15"/>
+
+  <!-- 底部暗角遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="#0d0a08" opacity="0.6"/>
+  <rect x="0" y="160" width="320" height="20" fill="#080605" opacity="0.7"/>
+</svg>

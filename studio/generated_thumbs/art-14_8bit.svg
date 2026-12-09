@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="crossWall" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#1a1a2e"/>
+      <rect x="0" y="0" width="3" height="3" fill="#2d2d4a"/>
+      <rect x="24" y="24" width="3" height="3" fill="#2d2d4a"/>
+      <rect x="0" y="24" width="3" height="3" fill="#2d2d4a"/>
+      <rect x="24" y="0" width="3" height="3" fill="#2d2d4a"/>
+    </pattern>
+    <pattern id="brick" x="0" y="0" width="64" height="24" patternUnits="userSpaceOnUse">
+      <rect width="64" height="24" fill="#8b4513"/>
+      <rect x="0" y="0" width="30" height="10" fill="#c47a3a"/>
+      <rect x="32" y="0" width="30" height="10" fill="#c47a3a"/>
+      <rect x="16" y="12" width="30" height="10" fill="#c47a3a"/>
+      <rect x="48" y="12" width="16" height="10" fill="#c47a3a"/>
+      <rect x="0" y="0" width="30" height="1" fill="#fbe2a6"/>
+      <rect x="32" y="0" width="30" height="1" fill="#fbe2a6"/>
+      <rect x="16" y="12" width="30" height="1" fill="#fbe2a6"/>
+      <rect x="48" y="12" width="16" height="1" fill="#fbe2a6"/>
+      <rect x="0" y="0" width="1" height="10" fill="#fbe2a6"/>
+      <rect x="32" y="0" width="1" height="10" fill="#fbe2a6"/>
+      <rect x="16" y="12" width="1" height="10" fill="#fbe2a6"/>
+      <rect x="48" y="12" width="1" height="10" fill="#fbe2a6"/>
+    </pattern>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0856ef"/>
+      <stop offset="50%" stop-color="#47c4f8"/>
+      <stop offset="100%" stop-color="#aae9fb"/>
+    </linearGradient>
+    <filter id="pixelate">
+      <feFlood x="0" y="0" width="8" height="8"/>
+      <feComposite width="8" height="8"/>
+      <feTile result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+      <feMorphology operator="dilate" radius="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- 天空背景 -->
+  <rect width="320" height="106" fill="url(#skyGrad)"/>
+  <!-- 棋盘抖动云层 -->
+  <g fill="#aae9fb" opacity="0.6">
+    <rect x="0" y="40" width="8" height="8"/>
+    <rect x="16" y="40" width="8" height="8"/>
+    <rect x="32" y="40" width="8" height="8"/>
+    <rect x="48" y="40" width="8" height="8"/>
+    <rect x="8" y="48" width="8" height="8"/>
+    <rect x="24" y="48" width="8" height="8"/>
+    <rect x="40" y="48" width="8" height="8"/>
+    <rect x="56" y="48" width="8" height="8"/>
+    <rect x="80" y="32" width="8" height="8"/>
+    <rect x="96" y="32" width="8" height="8"/>
+    <rect x="112" y="32" width="8" height="8"/>
+    <rect x="88" y="40" width="8" height="8"/>
+    <rect x="104" y="40" width="8" height="8"/>
+    <rect x="120" y="40" width="8" height="8"/>
+    <rect x="160" y="24" width="8" height="8"/>
+    <rect x="176" y="24" width="8" height="8"/>
+    <rect x="192" y="24" width="8" height="8"/>
+    <rect x="168" y="32" width="8" height="8"/>
+    <rect x="184" y="32" width="8" height="8"/>
+    <rect x="200" y="32" width="8" height="8"/>
+    <rect x="240" y="48" width="8" height="8"/>
+    <rect x="256" y="48" width="8" height="8"/>
+    <rect x="272" y="48" width="8" height="8"/>
+    <rect x="248" y="56" width="8" height="8"/>
+    <rect x="264" y="56" width="8" height="8"/>
+    <rect x="280" y="56" width="8" height="8"/>
+  </g>
+
+  <!-- 十字点纹墙 -->
+  <rect y="0" width="320" height="106" fill="url(#crossWall)" opacity="0.3"/>
+
+  <!-- 砖块墙 -->
+  <rect y="0" width="320" height="106" fill="url(#brick)" opacity="0.5"/>
+
+  <!-- 木地板 -->
+  <rect y="106" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="114" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="115" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="123" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="124" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="132" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="133" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="141" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="142" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="150" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="151" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="159" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="160" width="320" height="8" fill="#6b3a1f"/>
+  <rect y="168" width="320" height="1" fill="#1a1a2e"/>
+  <rect y="169" width="320" height="11" fill="#6b3a1f"/>
+
+  <!-- 问号块 -->
+  <rect x="200" y="72" width="24" height="24" fill="#e8a010" stroke="#1a1a2e" stroke-width="1"/>
+  <rect x="200" y="72" width="24" height="2" fill="#fbe2a6"/>
+  <rect x="200" y="72" width="2" height="24" fill="#fbe2a6"/>
+  <text x="212" y="90" font-family="monospace" font-size="14" font-weight="bold" fill="#1a1a2e" text-anchor="middle">?</text>
+
+  <!-- 金币 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-16;0,0" dur="0.5s" repeatCount="indefinite"/>
+    <rect x="208" y="56" width="8" height="8" fill="#ffd700" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="210" y="58" width="4" height="4" fill="#fff8dc"/>
+  </g>
+
+  <!-- 角色 - 远侧手臂 -->
+  <rect x="152" y="88" width="8" height="16" fill="#f4a460" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- 身体 -->
+  <rect x="144" y="88" width="16" height="24" fill="#e04040" stroke="#1a1a2e" stroke-width="1"/>
+  <rect x="144" y="88" width="16" height="2" fill="#ff6b6b"/>
+
+  <!-- 腿 -->
+  <rect x="144" y="112" width="8" height="8" fill="#2d5a27" stroke="#1a1a2e" stroke-width="1"/>
+  <rect x="152" y="112" width="8" height="8" fill="#2d5a27" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- 头发 -->
+  <rect x="140" y="64" width="24" height="8" fill="#4a2800" stroke="#1a1a2e" stroke-width="1"/>
+  <rect x="140" y="72" width="8" height="8" fill="#4a2800" stroke="#1a1a2e" stroke-width="1"/>
+  <rect x="156" y="72" width="8" height="8" fill="#4a2800" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- 脸 -->
+  <rect x="144" y="72" width="16" height="16" fill="#f4a460" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- 眼睛 -->
+  <rect x="148" y="76" width="4" height="4" fill="#1a1a2e"/>
+  <rect x="156" y="76" width="4" height="4" fill="#1a1a2e"/>
+
+  <!-- 刘海 -->
+  <rect x="144" y="72" width="16" height="4" fill="#4a2800"/>
+
+  <!-- 近侧手臂 -->
+  <rect x="160" y="88" width="8" height="16" fill="#f4a460" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- 尾巴 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-5,168,120;5,168,120;-5,168,120" dur="0.3s" repeatCount="indefinite"/>
+    <rect x="168" y="112" width="8" height="8" fill="#e04040" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="176" y="112" width="8" height="8" fill="#e04040" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="184" y="112" width="8" height="8" fill="#e04040" stroke="#1a1a2e" stroke-width="1"/>
+  </g>
+
+  <!-- HUD 心 -->
+  <g>
+    <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/>
+    <rect x="16" y="16" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="24" y="16" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="8" y="24" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="16" y="24" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="24" y="24" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="32" y="24" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="16" y="32" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="24" y="32" width="8" height="8" fill="#ff4444" stroke="#1a1a2e" stroke-width="1"/>
+  </g>
+
+  <!-- 暗色渐变遮罩 -->
+  <rect width="320" height="180" fill="url(#skyGrad)" opacity="0.1"/>
+</svg>

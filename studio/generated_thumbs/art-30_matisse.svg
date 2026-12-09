@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4fb8"/>
+      <stop offset="100%" stop-color="#4f95dc"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f9a5a"/>
+      <stop offset="100%" stop-color="#15804a"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <pattern id="checker" width="48" height="44" patternUnits="userSpaceOnUse">
+      <rect width="48" height="44" fill="#1d4fb8"/>
+      <rect x="24" width="24" height="22" fill="#4f95dc"/>
+      <rect y="22" width="24" height="22" fill="#4f95dc"/>
+    </pattern>
+  </defs>
+
+  <!-- 墙面：双蓝棋盘 -->
+  <rect x="0" y="0" width="320" height="140" fill="url(#checker)"/>
+
+  <!-- 窗户：伊卡洛斯 -->
+  <rect x="40" y="18" width="90" height="100" fill="#0a2a6a" filter="url(#softShadow)" transform="rotate(-2 85 68)"/>
+  <!-- 黑人形 -->
+  <polygon points="70,35 95,35 90,55 100,60 88,75 95,95 82,90 80,108 72,108 70,90 58,95 65,75 52,60 62,55" fill="#1a1a1a" filter="url(#paperShadow)"/>
+  <!-- 红心 -->
+  <path d="M92,42c-3,-4 -8,-2 -8,2c0,3 4,5 8,8c4,-3 8,-5 8,-8c0,-4 -5,-6 -8,-2z" fill="#e63946" filter="url(#paperShadow)"/>
+  <!-- 黄星 -->
+  <polygon points="58,30 61,38 69,38 63,43 65,51 58,46 51,51 53,43 47,38 55,38" fill="#f4d03f" filter="url(#paperShadow)"/>
+
+  <!-- 地板 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#floorGrad)"/>
+  <rect x="0" y="138" width="320" height="4" fill="#1a1a1a" opacity="0.85"/>
+
+  <!-- 桌面：黑剪纸 -->
+  <path d="M180,128 L300,124 L310,138 L170,142 Z" fill="#1a1a1a" filter="url(#paperShadow)"/>
+
+  <!-- 椅子：黄剪纸 -->
+  <path d="M210,110 L230,108 L232,140 L212,142 Z" fill="#f4d03f" filter="url(#paperShadow)"/>
+  <path d="M212,140 L232,138 L238,145 L206,147 Z" fill="#f4d03f" filter="url(#paperShadow)"/>
+
+  <!-- 海藻：锥形茎 + 圆头手指 -->
+  <g filter="url(#paperShadow)">
+    <path d="M260,142 C258,120 262,100 270,82 C275,70 280,62 286,52 L290,54 C284,66 278,76 274,88 C268,104 268,124 268,142 Z" fill="#2d9c5a"/>
+    <!-- 左手指 -->
+    <ellipse cx="254" cy="118" rx="10" ry="6" fill="#2d9c5a" transform="rotate(-35 254 118)"/>
+    <ellipse cx="256" cy="98" rx="9" ry="5.5" fill="#2d9c5a" transform="rotate(-40 256 98)"/>
+    <ellipse cx="262" cy="78" rx="8" ry="5" fill="#2d9c5a" transform="rotate(-45 262 78)"/>
+    <!-- 右手指 -->
+    <ellipse cx="270" cy="108" rx="10" ry="6" fill="#2d9c5a" transform="rotate(30 270 108)"/>
+    <ellipse cx="276" cy="90" rx="9" ry="5.5" fill="#2d9c5a" transform="rotate(35 276 90)"/>
+    <ellipse cx="284" cy="70" rx="8" ry="5" fill="#2d9c5a" transform="rotate(40 284 70)"/>
+  </g>
+
+  <!-- 第二株海藻 -->
+  <g filter="url(#paperShadow)">
+    <path d="M300,142 C299,125 302,108 308,94 L312,96 C306,110 304,126 304,142 Z" fill="#35b06a"/>
+    <ellipse cx="296" cy="122" rx="9" ry="5" fill="#35b06a" transform="rotate(-30 296 122)"/>
+    <ellipse cx="302" cy="106" rx="8" ry="5" fill="#35b06a" transform="rotate(-35 302 106)"/>
+    <ellipse cx="308" cy="112" rx="8" ry="5" fill="#35b06a" transform="rotate(25 308 112)"/>
+    <ellipse cx="312" cy="96" rx="7" ry="4.5" fill="#35b06a" transform="rotate(30 312 96)"/>
+  </g>
+
+  <!-- 飘动纸片 -->
+  <polygon points="145,30 165,28 170,42 148,46" fill="#e63946" opacity="0.85" filter="url(#paperShadow)" transform="rotate(12 157 37)"/>
+  <polygon points="130,62 146,58 150,70 133,75" fill="#f4d03f" opacity="0.8" filter="url(#paperShadow)" transform="rotate(-8 140 66)"/>
+  <polygon points="175,55 190,52 194,62 178,66" fill="#2d9c5a" opacity="0.8" filter="url(#paperShadow)" transform="rotate(6 184 59)"/>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <linearGradient id="vignette" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0%" stop-color="#000" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+  <rect x="0" y="0" width="160" height="180" fill="url(#vignette)" opacity="0.6"/>
+</svg>

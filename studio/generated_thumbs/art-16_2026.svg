@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf3e7"/>
+      <stop offset="100%" stop-color="#fce4d6"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#f4a261"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d2d2d"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <pattern id="stipple" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none"/>
+      <rect x="1" y="1" width="1.5" height="1.5" fill="rgba(0,0,0,0.07)" rx="0.3"/>
+      <rect x="5" y="3" width="1.5" height="1.5" fill="rgba(0,0,0,0.05)" rx="0.3"/>
+      <rect x="2" y="6" width="1.5" height="1.5" fill="rgba(0,0,0,0.08)" rx="0.3"/>
+      <rect x="6" y="7" width="1.5" height="1.5" fill="rgba(0,0,0,0.06)" rx="0.3"/>
+      <rect x="3" y="4" width="1.5" height="1.5" fill="rgba(255,255,255,0.09)" rx="0.3"/>
+      <rect x="7" y="1" width="1.5" height="1.5" fill="rgba(255,255,255,0.07)" rx="0.3"/>
+    </pattern>
+    <pattern id="stippleDense" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="none"/>
+      <rect x="0" y="0" width="1.5" height="1.5" fill="rgba(0,0,0,0.09)" rx="0.3"/>
+      <rect x="3" y="2" width="1.5" height="1.5" fill="rgba(0,0,0,0.07)" rx="0.3"/>
+      <rect x="1" y="4" width="1.5" height="1.5" fill="rgba(0,0,0,0.1)" rx="0.3"/>
+      <rect x="4" y="5" width="1.5" height="1.5" fill="rgba(0,0,0,0.08)" rx="0.3"/>
+      <rect x="2" y="1" width="1.5" height="1.5" fill="rgba(255,255,255,0.08)" rx="0.3"/>
+      <rect x="5" y="3" width="1.5" height="1.5" fill="rgba(255,255,255,0.06)" rx="0.3"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="320" height="180" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- 背景 -->
+    <rect width="320" height="180" fill="url(#bg)"/>
+
+    <!-- 太阳 -->
+    <circle cx="260" cy="50" r="32" fill="url(#sun)"/>
+    <circle cx="260" cy="50" r="32" fill="url(#stippleDense)"/>
+
+    <!-- 云朵 -->
+    <g fill="#fff" opacity="0.85">
+      <ellipse cx="80" cy="40" rx="35" ry="16"/>
+      <ellipse cx="100" cy="32" rx="28" ry="14"/>
+      <ellipse cx="60" cy="36" rx="22" ry="12"/>
+      <ellipse cx="200" cy="55" rx="30" ry="13"/>
+      <ellipse cx="220" cy="48" rx="24" ry="11"/>
+      <ellipse cx="185" cy="50" rx="20" ry="10"/>
+    </g>
+
+    <!-- 地面 -->
+    <rect x="0" y="130" width="320" height="50" fill="#e8d5c4"/>
+    <rect x="0" y="130" width="320" height="50" fill="url(#stippleDense)"/>
+
+    <!-- 人物 - 跳跃姿态 -->
+    <!-- 阴影 -->
+    <ellipse cx="155" cy="148" rx="28" ry="6" fill="rgba(0,0,0,0.12)"/>
+
+    <!-- 左腿 -->
+    <path d="M140,120 L125,145 L118,148" stroke="#f4a261" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- 右腿 -->
+    <path d="M155,118 L170,140 L178,145" stroke="#f4a261" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- 身体 - 毛衣 -->
+    <path d="M130,75 Q128,95 135,115 L160,118 Q168,95 165,75 Z" fill="#f08b7d"/>
+    <!-- 毛衣亮面 -->
+    <path d="M135,78 Q140,95 142,112 L155,114 Q158,95 155,78 Z" fill="#f5a89b"/>
+
+    <!-- 左臂上举 -->
+    <path d="M132,82 Q115,65 108,48" stroke="#f4a261" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- 左手 -->
+    <circle cx="106" cy="44" r="5" fill="#f4a261"/>
+
+    <!-- 右臂 -->
+    <path d="M163,82 Q178,70 185,55" stroke="#f4a261" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- 右手 -->
+    <circle cx="187" cy="51" r="5" fill="#f4a261"/>
+
+    <!-- 头部 -->
+    <circle cx="148" cy="58" r="20" fill="#f4a261"/>
+
+    <!-- 头发 -->
+    <path d="M128,52 Q130,35 148,33 Q166,35 168,52 Q165,42 148,40 Q131,42 128,52 Z" fill="url(#hair)"/>
+    <path d="M128,52 Q125,58 128,62" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M168,52 Q171,58 168,62" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- 眼睛 -->
+    <circle cx="141" cy="56" r="3" fill="#2d2d2d"/>
+    <circle cx="155" cy="56" r="3" fill="#2d2d2d"/>
+    <circle cx="142" cy="55" r="1" fill="#fff"/>
+    <circle cx="156" cy="55" r="1" fill="#fff"/>
+
+    <!-- 微笑 -->
+    <path d="M143,63 Q148,68 153,63" stroke="#2d2d2d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- 腮红 -->
+    <circle cx="136" cy="61" r="4" fill="#f5a89b" opacity="0.5"/>
+    <circle cx="160" cy="61" r="4" fill="#f5a89b" opacity="0.5"/>
+
+    <!-- 杯子 - 碎裂效果 -->
+    <g transform="translate(195,95)">
+      <!-- 杯身碎片 -->
+      <path d="M0,0 L-8,15 L-3,18 L5,5 Z" fill="#a8d8ea"/>
+      <path d="M5,5 L-3,18 L8,22 L12,8 Z" fill="#c5e8f7"/>
+      <path d="M12,8 L8,22 L18,18 L16,3 Z" fill="#a8d8ea"/>
+      <path d="M-8,15 L-12,25 L-5,28 L-3,18 Z" fill="#c5e8f7"/>
+      <!-- 飞溅液滴 -->
+      <circle cx="-15" cy="10" r="2.5" fill="#a8d8ea" opacity="0.8"/>
+      <circle cx="22" cy="5" r="2" fill="#c5e8f7" opacity="0.7"/>
+      <circle cx="10" cy="-8" r="1.8" fill="#a8d8ea" opacity="0.6"/>
+      <circle cx="-8" cy="-5" r="1.5" fill="#c5e8f7" opacity="0.5"/>
+    </g>
+
+    <!-- 惊呼效果线 -->
+    <g stroke="#2d2d2d" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+      <line x1="170" y1="30" x2="175" y2="22"/>
+      <line x1="178" y1="28" x2="185" y2="20"/>
+      <line x1="186" y1="30" x2="194" y2="24"/>
+    </g>
+
+    <!-- 全局颗粒纹理叠加 -->
+    <rect width="320" height="180" fill="url(#stipple)" opacity="0.7"/>
+
+    <!-- 右下角暗色渐变遮罩 -->
+    <rect x="240" y="120" width="80" height="60" fill="url(#bg)" opacity="0.15"/>
+    <rect x="260" y="140" width="60" height="40" fill="rgba(0,0,0,0.08)" rx="4"/>
+  </g>
+</svg>

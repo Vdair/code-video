@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8ea"/>
+      <stop offset="55%" stop-color="#d4eaf5"/>
+      <stop offset="100%" stop-color="#fdf6e3"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bbf5a"/>
+      <stop offset="60%" stop-color="#5d9140"/>
+      <stop offset="100%" stop-color="#3d6b2e"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f0f5"/>
+    </linearGradient>
+    <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b4a2b"/>
+      <stop offset="100%" stop-color="#4a3015"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#fff4c0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#fff4c0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="waterEdge">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="grassBlade" x="0" y="0" width="8" height="12" patternUnits="userSpaceOnUse">
+      <path d="M4 12 Q3 6 4 0 Q4.5 4 4 12Z" fill="#6dae4a" opacity="0.7"/>
+      <path d="M2 12 Q1 7 2 2 Q2.5 5 2 12Z" fill="#7fbf55" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 太阳光晕 -->
+  <circle cx="250" cy="45" r="55" fill="url(#sunGlow)" filter="url(#softBlur)"/>
+
+  <!-- 蓬松积云 -->
+  <g filter="url(#softBlur)" opacity="0.85">
+    <ellipse cx="80" cy="48" rx="42" ry="22" fill="#ffffff"/>
+    <ellipse cx="110" cy="40" rx="35" ry="18" fill="#ffffff"/>
+    <ellipse cx="55" cy="52" rx="28" ry="14" fill="url(#cloud)"/>
+    <ellipse cx="200" cy="30" rx="30" ry="16" fill="#ffffff"/>
+    <ellipse cx="225" cy="25" rx="25" ry="13" fill="#ffffff"/>
+    <ellipse cx="180" cy="34" rx="22" ry="11" fill="url(#cloud)"/>
+    <ellipse cx="290" cy="55" rx="20" ry="10" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 100 Q60 60 120 85 Q160 70 200 90 Q240 75 280 88 Q300 92 320 86 L320 120 L0 120Z" fill="#9fc4a0" opacity="0.6"/>
+  <path d="M0 110 Q50 80 100 95 Q140 82 180 98 Q220 85 260 95 Q290 88 320 96 L320 125 L0 125Z" fill="#7ba878" opacity="0.7"/>
+
+  <!-- 草地 -->
+  <path d="M0 110 Q80 95 160 105 Q240 92 320 108 L320 180 L0 180Z" fill="url(#meadow)"/>
+
+  <!-- 草叶纹理 -->
+  <rect x="0" y="105" width="320" height="75" fill="url(#grassBlade)" opacity="0.5"/>
+
+  <!-- 大树干 -->
+  <path d="M45 115 Q42 90 48 70 Q50 55 55 45 L60 45 Q57 55 55 70 Q58 90 60 115Z" fill="url(#treeTrunk)"/>
+  <path d="M48 80 Q40 72 35 65" stroke="#4a3015" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M55 70 Q65 60 72 52" stroke="#4a3015" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- 树冠 -->
+  <g filter="url(#softBlur)" opacity="0.9">
+    <ellipse cx="52" cy="38" rx="45" ry="28" fill="#4d8f3a"/>
+    <ellipse cx="35" cy="45" rx="30" ry="20" fill="#5da044"/>
+    <ellipse cx="70" cy="42" rx="32" ry="22" fill="#3f7a30"/>
+    <ellipse cx="50" cy="28" rx="28" ry="16" fill="#6db850"/>
+    <ellipse cx="60" cy="50" rx="20" ry="14" fill="#8cc96a" opacity="0.6"/>
+  </g>
+
+  <!-- 树影光斑 -->
+  <circle cx="30" cy="32" r="5" fill="#a8d88a" opacity="0.5"/>
+  <circle cx="62" cy="25" r="4" fill="#b8e898" opacity="0.4"/>
+  <circle cx="44" cy="48" r="6" fill="#c8f0a0" opacity="0.35"/>
+
+  <!-- 远处小树 -->
+  <g opacity="0.7">
+    <rect x="145" y="95" width="4" height="20" fill="#5a3d20"/>
+    <ellipse cx="147" cy="88" rx="14" ry="10" fill="#6dae4a"/>
+    <rect x="175" y="90" width="3.5" height="18" fill="#5a3d20"/>
+    <ellipse cx="177" cy="84" rx="12" ry="9" fill="#7fbf55"/>
+  </g>
+
+  <!-- 小径 -->
+  <path d="M160 180 Q165 150 158 130 Q150 115 155 100" stroke="#c9b58a" stroke-width="14" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <path d="M160 180 Q165 150 158 130 Q150 115 155 100" stroke="#d9c9a0" stroke-width="6" fill="none" opacity="0.4" stroke-linecap="round"/>
+
+  <!-- 草地上的野花 -->
+  <circle cx="95" cy="140" r="2.5" fill="#f5e6c8"/>
+  <circle cx="120" cy="155" r="2" fill="#f0d0a0"/>
+  <circle cx="210" cy="145" r="2.5" fill="#f5e6c8"/>
+  <circle cx="240" cy="160" r="2" fill="#f0d0a0"/>
+  <circle cx="270" cy="135" r="2" fill="#f5e6c8"/>
+
+  <!-- 纱帘被风鼓起的意象（化为飘动的云带状） -->
+  <path d="M130 68 Q150 60 170 66 Q190 72 210 64" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.5" stroke-linecap="round" filter="url(#softBlur)"/>
+  <path d="M135 74 Q158 66 178 72 Q198 78 215 70" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.35" stroke-linecap="round" filter="url(#softBlur)"/>
+
+  <!-- 月牙影（赛璐璐风格） -->
+  <g opacity="0.25">
+    <path d="M40 128 Q60 118 80 124 Q62 126 40 128Z" fill="#2d4a20"/>
+    <path d="M200 138 Q220 128 240 134 Q222 136 200 138Z" fill="#2d4a20"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <path d="M240 180 L320 180 L320 130 Q280 150 240 180Z" fill="#1a2e10" opacity="0.25"/>
+  <path d="M280 180 L320 180 L320 155 Q300 165 280 180Z" fill="#1a2e10" opacity="0.2"/>
+</svg>

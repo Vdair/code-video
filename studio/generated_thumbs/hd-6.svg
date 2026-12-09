@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="12" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <rect width="320" height="180" fill="#faf8f2"/>
+
+  <!-- 纸面轻微纹理 -->
+  <rect width="320" height="180" fill="none" stroke="#e8e4da" stroke-width="0.3" opacity="0.5"/>
+
+  <g filter="url(#rough)" fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- 头发顶部缠绕线团 -->
+    <path d="M120,22 C125,15 135,10 148,9 C160,8 172,11 182,16 C190,20 198,18 204,22 C210,26 214,20 210,14 C206,8 198,6 188,7 C176,8 164,6 152,7 C140,8 128,12 120,18 C114,22 112,26 120,22Z" stroke-width="0.8" opacity="0.9"/>
+    <path d="M118,24 C122,14 134,8 150,7 C166,6 180,9 190,15 C198,20 206,19 212,23 C216,27 212,20 206,15 C198,9 186,5 172,5 C158,5 142,9 130,15 C120,20 116,26 118,24Z" stroke-width="0.7" opacity="0.8"/>
+    <path d="M116,26 C120,16 132,9 148,7 C164,5 178,8 188,14 C196,19 204,18 210,22 C214,26 210,19 204,14 C196,8 184,4 170,4 C156,4 140,8 128,14 C119,19 115,25 116,26Z" stroke-width="0.6" opacity="0.7"/>
+
+    <!-- 头部轮廓（不闭合，断续） -->
+    <path d="M112,38 C110,48 110,58 112,68 C114,76 118,82 124,86" stroke-width="0.9"/>
+    <path d="M126,88 C132,92 140,94 148,94" stroke-width="0.8"/>
+    <path d="M150,94 C158,94 166,92 172,88" stroke-width="0.9"/>
+    <path d="M174,86 C180,82 184,76 186,68 C188,58 188,48 186,38" stroke-width="0.9"/>
+
+    <!-- 头发侧面垂落缠绕 -->
+    <path d="M112,38 C108,44 106,52 108,60 C110,68 114,74 120,78 C124,80 128,79 126,75 C124,71 120,68 118,62 C116,56 116,48 118,40" stroke-width="0.6" opacity="0.85"/>
+    <path d="M110,40 C106,46 104,54 106,62 C108,70 112,76 118,80 C122,82 126,81 124,77 C122,73 118,70 116,64 C114,58 114,50 116,42" stroke-width="0.5" opacity="0.7"/>
+    <path d="M186,38 C190,44 192,52 190,60 C188,68 184,74 178,78 C174,80 170,79 172,75 C174,71 178,68 180,62 C182,56 182,48 180,40" stroke-width="0.6" opacity="0.85"/>
+    <path d="M188,40 C192,46 194,54 192,62 C190,70 186,76 180,80 C176,82 172,81 174,77 C176,73 180,70 182,64 C184,58 184,50 182,42" stroke-width="0.5" opacity="0.7"/>
+
+    <!-- 眉毛 - 快速交叉线 -->
+    <path d="M130,48 C134,45 140,44 146,45" stroke-width="0.9"/>
+    <path d="M132,49 C136,46 142,45 148,46" stroke-width="0.7"/>
+    <path d="M170,45 C176,44 182,45 186,48" stroke-width="0.9"/>
+    <path d="M168,46 C174,45 180,46 184,49" stroke-width="0.7"/>
+
+    <!-- 左眼 - 缠绕线条形成暗部 -->
+    <path d="M134,54 C136,52 140,51 144,52 C147,53 149,55 148,57" stroke-width="0.8"/>
+    <path d="M135,55 C137,53 141,52 145,53 C148,54 150,56 149,58" stroke-width="0.7"/>
+    <path d="M136,56 C138,54 142,53 146,54" stroke-width="0.6"/>
+    <path d="M137,53 C139,52 142,51 145,52" stroke-width="0.5"/>
+    <!-- 瞳孔密集缠绕 -->
+    <path d="M140,53 C141,52 143,52 144,53 C145,54 144,55 143,55 C142,55 141,54 140,53Z" stroke-width="0.7"/>
+    <path d="M141,53 C142,52.5 143,52.5 144,53 C144.5,53.5 144,54 143,54 C142,54 141,53.5 141,53Z" stroke-width="0.5"/>
+
+    <!-- 右眼 -->
+    <path d="M164,54 C166,52 170,51 174,52 C177,53 179,55 178,57" stroke-width="0.8"/>
+    <path d="M165,55 C167,53 171,52 175,53 C178,54 180,56 179,58" stroke-width="0.7"/>
+    <path d="M166,56 C168,54 172,53 176,54" stroke-width="0.6"/>
+    <path d="M167,53 C169,52 172,51 175,52" stroke-width="0.5"/>
+    <path d="M170,53 C171,52 173,52 174,53 C175,54 174,55 173,55 C172,55 171,54 170,53Z" stroke-width="0.7"/>
+    <path d="M171,53 C172,52.5 173,52.5 174,53 C174.5,53.5 174,54 173,54 C172,54 171,53.5 171,53Z" stroke-width="0.5"/>
+
+    <!-- 鼻子 - 轻线 -->
+    <path d="M149,58 C150,62 150,66 148,70" stroke-width="0.6"/>
+    <path d="M150,58 C151,62 151,66 149,70" stroke-width="0.4"/>
+    <path d="M147,70 C149,72 152,72 154,70" stroke-width="0.5"/>
+
+    <!-- 嘴唇 - 缠绕密集 -->
+    <path d="M140,78 C144,76 150,76 156,78 C160,79 162,81 160,83 C156,85 150,85 146,84 C142,83 139,81 140,78Z" stroke-width="0.7"/>
+    <path d="M142,79 C146,77 152,77 158,79 C161,80 163,82 161,84 C157,86 151,86 147,85 C143,84 141,82 142,79Z" stroke-width="0.5"/>
+    <path d="M144,80 C148,78 154,78 159,80" stroke-width="0.4"/>
+
+    <!-- 颈部 -->
+    <path d="M138,94 C140,100 142,106 144,112" stroke-width="0.7"/>
+    <path d="M158,94 C156,100 154,106 152,112" stroke-width="0.7"/>
+    <path d="M140,95 C142,101 144,107 146,113" stroke-width="0.5"/>
+    <path d="M156,95 C154,101 152,107 150,113" stroke-width="0.5"/>
+
+    <!-- 肩部/衣领 -->
+    <path d="M132,112 C126,116 118,118 108,120 C98,122 88,124 80,128" stroke-width="0.7"/>
+    <path d="M164,112 C170,116 178,118 188,120 C198,122 208,124 216,128" stroke-width="0.7"/>
+    <path d="M130,114 C124,118 116,120 106,122 C96,124 86,126 78,130" stroke-width="0.5"/>
+    <path d="M166,114 C172,118 180,120 190,122 C200,124 210,126 218,130" stroke-width="0.5"/>
+
+    <!-- 衣领交叉线 -->
+    <path d="M140,113 C138,118 136,124 134,130" stroke-width="0.6"/>
+    <path d="M156,113 C158,118 160,124 162,130" stroke-width="0.6"/>
+    <path d="M142,114 C140,119 138,125 136,131" stroke-width="0.4"/>
+    <path d="M154,114 C156,119 158,125 160,131" stroke-width="0.4"/>
+
+    <!-- 肩膀下方衣纹缠绕 -->
+    <path d="M110,122 C105,126 100,130 96,136" stroke-width="0.5"/>
+    <path d="M186,122 C191,126 196,130 200,136" stroke-width="0.5"/>
+    <path d="M115,124 C110,128 105,132 101,138" stroke-width="0.4"/>
+    <path d="M181,124 C186,128 191,132 195,138" stroke-width="0.4"/>
+
+    <!-- 额前碎发 -->
+    <path d="M120,30 C118,36 116,42 118,48" stroke-width="0.5" opacity="0.7"/>
+    <path d="M124,28 C122,34 120,40 122,46" stroke-width="0.4" opacity="0.6"/>
+    <path d="M178,30 C180,36 182,42 180,48" stroke-width="0.5" opacity="0.7"/>
+    <path d="M174,28 C176,34 178,40 176,46" stroke-width="0.4" opacity="0.6"/>
+
+    <!-- 顶部更多缠绕发丝 -->
+    <path d="M130,20 C128,14 132,8 140,6 C148,4 156,5 162,9" stroke-width="0.5" opacity="0.6"/>
+    <path d="M134,18 C132,12 136,7 144,5 C152,3 160,4 166,8" stroke-width="0.4" opacity="0.5"/>
+    <path d="M150,8 C152,4 158,2 166,3 C174,4 180,8 184,14" stroke-width="0.5" opacity="0.6"/>
+    <path d="M146,10 C148,6 154,4 162,5 C170,6 176,10 180,16" stroke-width="0.4" opacity="0.5"/>
+
+    <!-- 下巴阴影缠绕 -->
+    <path d="M132,88 C136,90 142,91 148,91 C154,91 160,90 164,88" stroke-width="0.4" opacity="0.6"/>
+    <path d="M134,89 C138,91 144,92 150,92 C156,92 162,91 166,89" stroke-width="0.3" opacity="0.5"/>
+
+    <!-- 脸颊侧面阴影 -->
+    <path d="M116,56 C115,62 115,68 117,74" stroke-width="0.4" opacity="0.5"/>
+    <path d="M118,58 C117,64 117,70 119,76" stroke-width="0.3" opacity="0.4"/>
+    <path d="M182,56 C183,62 183,68 181,74" stroke-width="0.4" opacity="0.5"/>
+    <path d="M180,58 C181,64 181,70 179,76" stroke-width="0.3" opacity="0.4"/>
+  </g>
+
+  <!-- 额外粗糙笔触层 -->
+  <g filter="url(#rough2)" fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.5">
+    <path d="M128,24 C124,16 130,10 140,7 C150,4 160,5 168,10" stroke-width="0.4"/>
+    <path d="M136,50 C140,47 146,46 152,47" stroke-width="0.5"/>
+    <path d="M166,50 C170,47 176,46 182,47" stroke-width="0.5"/>
+    <path d="M144,82 C148,80 154,80 158,82" stroke-width="0.4"/>
+  </g>
+</svg>

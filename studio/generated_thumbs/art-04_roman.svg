@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c1a0e"/>
+      <stop offset="45%" stop-color="#7a3b1a"/>
+      <stop offset="75%" stop-color="#c46a2a"/>
+      <stop offset="100%" stop-color="#e8923a"/>
+    </linearGradient>
+    <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b1a"/>
+      <stop offset="50%" stop-color="#e83a0a"/>
+      <stop offset="100%" stop-color="#a01808"/>
+    </linearGradient>
+    <linearGradient id="mosaicGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a017"/>
+      <stop offset="50%" stop-color="#c8920e"/>
+      <stop offset="100%" stop-color="#8a5a08"/>
+    </linearGradient>
+    <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8ddd0"/>
+      <stop offset="100%" stop-color="#b8a890"/>
+    </linearGradient>
+    <pattern id="tesserae" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#3d2b1a"/>
+      <rect x="0" y="0" width="2.8" height="2.8" rx="0.4" fill="#d4a017" opacity="0.9"/>
+      <rect x="3" y="0" width="2.8" height="2.8" rx="0.4" fill="#c8920e" opacity="0.85"/>
+      <rect x="0" y="3" width="2.8" height="2.8" rx="0.4" fill="#8a5a08" opacity="0.8"/>
+      <rect x="3" y="3" width="2.8" height="2.8" rx="0.4" fill="#b07808" opacity="0.9"/>
+    </pattern>
+    <pattern id="tesseraeDark" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#1a0e06"/>
+      <rect x="0" y="0" width="2.8" height="2.8" rx="0.4" fill="#5a3a18" opacity="0.9"/>
+      <rect x="3" y="0" width="2.8" height="2.8" rx="0.4" fill="#4a2e12" opacity="0.85"/>
+      <rect x="0" y="3" width="2.8" height="2.8" rx="0.4" fill="#6a4420" opacity="0.8"/>
+      <rect x="3" y="3" width="2.8" height="2.8" rx="0.4" fill="#3a2210" opacity="0.9"/>
+    </pattern>
+    <pattern id="tesseraeLight" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#2a1a0c"/>
+      <rect x="0" y="0" width="2.8" height="2.8" rx="0.4" fill="#e8c878" opacity="0.9"/>
+      <rect x="3" y="0" width="2.8" height="2.8" rx="0.4" fill="#d4b060" opacity="0.85"/>
+      <rect x="0" y="3" width="2.8" height="2.8" rx="0.4" fill="#c8a050" opacity="0.8"/>
+      <rect x="3" y="3" width="2.8" height="2.8" rx="0.4" fill="#e0c070" opacity="0.9"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="smoke">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <clipPath id="mosaicClip">
+      <rect x="10" y="10" width="300" height="160" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景深色底 -->
+  <rect width="320" height="180" fill="#1a0e06"/>
+
+  <!-- 马赛克边框 -->
+  <rect x="10" y="10" width="300" height="160" rx="4" fill="none" stroke="#8a5a08" stroke-width="3"/>
+  <rect x="13" y="13" width="294" height="154" rx="3" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- 主画面区域（马赛克底） -->
+  <g clip-path="url(#mosaicClip)">
+    <rect x="10" y="10" width="300" height="160" fill="url(#sky)"/>
+
+    <!-- 维苏威火山 -->
+    <polygon points="160,30 195,80 125,80" fill="#3d2b1a" stroke="#8a5a08" stroke-width="1.5"/>
+    <polygon points="160,38 190,80 130,80" fill="#5a3a18" opacity="0.7"/>
+    <rect x="155" y="28" width="10" height="8" fill="#8a5a08" opacity="0.8"/>
+
+    <!-- 火山口熔岩光 -->
+    <ellipse cx="160" cy="32" rx="8" ry="4" fill="#ff6b1a" filter="url(#glow)" opacity="0.9"/>
+    <ellipse cx="160" cy="32" rx="4" ry="2" fill="#ffaa40" opacity="0.8"/>
+
+    <!-- 烟雾 -->
+    <ellipse cx="160" cy="22" rx="14" ry="8" fill="#5a4a3a" opacity="0.5" filter="url(#smoke)"/>
+    <ellipse cx="168" cy="16" rx="10" ry="6" fill="#6a5a4a" opacity="0.4" filter="url(#smoke)"/>
+    <ellipse cx="152" cy="18" rx="8" ry="5" fill="#4a3a2a" opacity="0.45" filter="url(#smoke)"/>
+
+    <!-- 火星飞溅 -->
+    <circle cx="148" cy="24" r="1.5" fill="#ffaa40" opacity="0.9"/>
+    <circle cx="172" cy="20" r="1" fill="#ffcc60" opacity="0.8"/>
+    <circle cx="180" cy="26" r="1.2" fill="#ff8830" opacity="0.7"/>
+    <circle cx="140" cy="28" r="0.8" fill="#ffcc60" opacity="0.6"/>
+
+    <!-- 庞贝城市建筑剪影 -->
+    <!-- 左侧神庙 -->
+    <rect x="30" y="95" width="40" height="70" fill="#4a2e12" opacity="0.8"/>
+    <polygon points="30,95 50,70 70,95" fill="#5a3a18" opacity="0.85"/>
+    <rect x="45" y="85" width="10" height="10" fill="#2a1a0c" opacity="0.7"/>
+    <!-- 神庙柱子 -->
+    <rect x="35" y="100" width="4" height="65" fill="#8a5a08" opacity="0.5"/>
+    <rect x="61" y="100" width="4" height="65" fill="#8a5a08" opacity="0.5"/>
+
+    <!-- 中间建筑 -->
+    <rect x="85" y="110" width="35" height="55" fill="#3d2b1a" opacity="0.8"/>
+    <rect x="90" y="115" width="8" height="8" fill="#2a1a0c" opacity="0.7"/>
+    <rect x="105" y="115" width="8" height="8" fill="#2a1a0c" opacity="0.7"/>
+    <rect x="85" y="108" width="35" height="4" fill="#6a4420" opacity="0.6"/>
+
+    <!-- 右侧建筑 -->
+    <rect x="230" y="100" width="45" height="65" fill="#4a2e12" opacity="0.8"/>
+    <rect x="235" y="105" width="10" height="10" fill="#2a1a0c" opacity="0.7"/>
+    <rect x="255" y="105" width="10" height="10" fill="#2a1a0c" opacity="0.7"/>
+    <rect x="230" y="96" width="45" height="5" fill="#6a4420" opacity="0.6"/>
+
+    <!-- 地面/道路 -->
+    <rect x="10" y="155" width="300" height="15" fill="#2a1a0c" opacity="0.9"/>
+    <rect x="10" y="158" width="300" height="12" fill="#1a0e06" opacity="0.8"/>
+
+    <!-- 马赛克纹理覆盖（石头效果） -->
+    <rect x="10" y="10" width="300" height="160" fill="url(#tesserae)" opacity="0.55"/>
+    <rect x="10" y="10" width="300" height="80" fill="url(#tesseraeLight)" opacity="0.25"/>
+    <rect x="10" y="130" width="300" height="40" fill="url(#tesseraeDark)" opacity="0.4"/>
+
+    <!-- 金色马赛克点缀 -->
+    <rect x="20" y="15" width="8" height="8" fill="url(#mosaicGold)" rx="1" opacity="0.8"/>
+    <rect x="290" y="15" width="8" height="8" fill="url(#mosaicGold)" rx="1" opacity="0.8"/>
+    <rect x="20" y="155" width="8" height="8" fill="url(#mosaicGold)" rx="1" opacity="0.7"/>
+    <rect x="290" y="155" width="8" height="8" fill="url(#mosaicGold)" rx="1" opacity="0.7"/>
+  </g>
+
+  <!-- 动态波浪边框（顺时针流动感） -->
+  <rect x="10" y="10" width="300" height="160" rx="4" fill="none" stroke="#d4a017" stroke-width="2" stroke-dasharray="12 8" opacity="0.8">
+    <animate attributeName="stroke-dashoffset" from="0" to="40" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="10" y="10" width="300" height="160" rx="4" fill="none" stroke="#ffcc60" stroke-width="1" stroke-dasharray="6 14" opacity="0.5">
+    <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="10" y="130" width="100" height="40" rx="3" fill="url(#lava)" opacity="0.15"/>
+  <rect x="10" y="130" width="100" height="40" rx="3" fill="#1a0e06" opacity="0.3"/>
+</svg>

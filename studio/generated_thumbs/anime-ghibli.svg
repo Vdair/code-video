@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8ea"/>
+      <stop offset="45%" stop-color="#d4eaf7"/>
+      <stop offset="100%" stop-color="#fdf6e3"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a8a3c"/>
+      <stop offset="100%" stop-color="#2D5016"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ba05b"/>
+      <stop offset="100%" stop-color="#3d6b2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#fde68a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a6e2a"/>
+      <stop offset="100%" stop-color="#1B4332"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5c3a1e"/>
+      <stop offset="100%" stop-color="#3e2612"/>
+    </linearGradient>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="cloudBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 太阳光晕 -->
+  <circle cx="250" cy="48" r="38" fill="url(#glow)" filter="url(#softBlur)"/>
+  <circle cx="250" cy="48" r="14" fill="#fffbe8" opacity="0.85"/>
+
+  <!-- 云朵 -->
+  <g filter="url(#cloudBlur)" opacity="0.9">
+    <ellipse cx="80" cy="40" rx="45" ry="16" fill="#ffffff" opacity="0.85"/>
+    <ellipse cx="105" cy="32" rx="30" ry="14" fill="#ffffff" opacity="0.8"/>
+    <ellipse cx="60" cy="35" rx="25" ry="12" fill="#ffffff" opacity="0.75"/>
+    <ellipse cx="180" cy="55" rx="35" ry="12" fill="#ffffff" opacity="0.7"/>
+    <ellipse cx="200" cy="48" rx="22" ry="10" fill="#ffffff" opacity="0.65"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 110 Q40 70 80 100 Q120 60 160 95 Q200 55 240 90 Q280 65 320 100 L320 130 L0 130Z" fill="#8fb573" opacity="0.55"/>
+  <path d="M0 120 Q50 85 100 110 Q140 75 180 105 Q220 70 260 100 Q290 80 320 108 L320 140 L0 140Z" fill="#6d9e50" opacity="0.6"/>
+
+  <!-- 近处草坡 -->
+  <path d="M0 130 Q60 105 120 118 Q180 95 240 112 Q280 100 320 115 L320 180 L0 180Z" fill="url(#grass)"/>
+  <path d="M0 145 Q70 120 140 132 Q200 108 270 125 Q300 115 320 122 L320 180 L0 180Z" fill="url(#hill)" opacity="0.9"/>
+
+  <!-- 大树 -->
+  <g>
+    <path d="M195 120 L190 80 L185 120Z" fill="url(#trunk)"/>
+    <ellipse cx="190" cy="70" rx="38" ry="32" fill="url(#treeGrad)"/>
+    <ellipse cx="175" cy="62" rx="25" ry="22" fill="#4a7c30" opacity="0.85"/>
+    <ellipse cx="205" cy="58" rx="22" ry="20" fill="#3a6e2a" opacity="0.9"/>
+    <ellipse cx="190" cy="50" rx="18" ry="16" fill="#5a8a3c" opacity="0.8"/>
+    <!-- 月牙形阴影 -->
+    <path d="M170 75 Q185 85 200 78 Q190 92 170 75Z" fill="#1B4332" opacity="0.5"/>
+  </g>
+
+  <!-- 小树 -->
+  <g>
+    <path d="M55 125 L52 100 L49 125Z" fill="#4a3020"/>
+    <ellipse cx="52" cy="92" rx="18" ry="15" fill="#4a7c30"/>
+    <ellipse cx="48" cy="86" rx="12" ry="10" fill="#5a8a3c" opacity="0.8"/>
+    <path d="M45 95 Q52 102 58 96 Q52 107 45 95Z" fill="#1B4332" opacity="0.45"/>
+  </g>
+
+  <!-- 草丛 -->
+  <g fill="#3d6b2e" opacity="0.7">
+    <path d="M100 140 Q103 128 106 140 Q109 126 112 140Z"/>
+    <path d="M140 135 Q143 122 146 135 Q149 120 152 135Z"/>
+    <path d="M230 130 Q233 118 236 130 Q239 116 242 130Z"/>
+    <path d="M270 128 Q273 116 276 128 Q279 114 282 128Z"/>
+    <path d="M160 138 Q163 126 166 138 Q169 124 172 138Z"/>
+  </g>
+
+  <!-- 小野花点缀 -->
+  <g>
+    <circle cx="130" cy="140" r="2.5" fill="#f2c6de" opacity="0.9"/>
+    <circle cx="155" cy="137" r="2" fill="#fdf6e3" opacity="0.9"/>
+    <circle cx="245" cy="128" r="2.5" fill="#f2c6de" opacity="0.85"/>
+    <circle cx="210" cy="132" r="2" fill="#e8b4d0" opacity="0.8"/>
+    <circle cx="118" cy="143" r="1.8" fill="#fff8dc" opacity="0.9"/>
+  </g>
+
+  <!-- 小精灵光点 -->
+  <g filter="url(#softBlur)">
+    <circle cx="160" cy="105" r="3" fill="#fef9c3" opacity="0.8"/>
+    <circle cx="145" cy="115" r="2" fill="#fef9c3" opacity="0.6"/>
+    <circle cx="175" cy="98" r="2.5" fill="#fef9c3" opacity="0.7"/>
+    <circle cx="120" cy="100" r="2" fill="#fef9c3" opacity="0.5"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="200" y="120" width="120" height="60" fill="url(#shade)" opacity="0.25" rx="8"/>
+
+</svg>

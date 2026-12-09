@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <!-- 纸张纹理 -->
+    <filter id="paperTexture" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" seed="3"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+      <feComponentTransfer in="textured">
+        <feFuncA type="linear" slope="1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- 轻微褶皱阴影 -->
+    <filter id="wrinkle" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="3" seed="7" result="wrinkleNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="wrinkleNoise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 蜡笔笔触纹理 -->
+    <filter id="crayonStroke" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 0.08" numOctaves="3" seed="12" result="strokeNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="strokeNoise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.85"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- 蜡笔颗粒感 -->
+    <filter id="crayonGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="5" result="grain"/>
+      <feColorMatrix type="saturate" values="0" in="grain" result="grayGrain"/>
+      <feBlend in="SourceGraphic" in2="grayGrain" mode="multiply"/>
+    </filter>
+    <!-- 纸张微黄底色 -->
+    <linearGradient id="paperBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefefc"/>
+      <stop offset="30%" stop-color="#fdfdf9"/>
+      <stop offset="60%" stop-color="#fefefb"/>
+      <stop offset="100%" stop-color="#fcfcf7"/>
+    </linearGradient>
+    <!-- 阴影渐变 -->
+    <linearGradient id="shadowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 纸张背景 -->
+  <rect width="320" height="180" fill="url(#paperBase)" filter="url(#paperTexture)"/>
+  
+  <!-- 纸张褶皱暗影 -->
+  <rect width="320" height="180" fill="url(#shadowGrad)" opacity="0.5"/>
+  <ellipse cx="160" cy="90" rx="155" ry="85" fill="none" stroke="#d4d0c8" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- 蜡笔画主体：太阳 -->
+  <g filter="url(#crayonStroke)">
+    <circle cx="260" cy="40" r="22" fill="#FFD700" opacity="0.75"/>
+    <circle cx="260" cy="40" r="22" fill="none" stroke="#FFA500" stroke-width="3" opacity="0.6"/>
+    <!-- 太阳光芒（稀疏蜡笔短线） -->
+    <line x1="260" y1="12" x2="260" y2="5" stroke="#FFA500" stroke-width="2.5" opacity="0.55"/>
+    <line x1="260" y1="68" x2="260" y2="75" stroke="#FFA500" stroke-width="2.5" opacity="0.55"/>
+    <line x1="232" y1="40" x2="225" y2="40" stroke="#FFA500" stroke-width="2.5" opacity="0.55"/>
+    <line x1="288" y1="40" x2="295" y2="40" stroke="#FFA500" stroke-width="2.5" opacity="0.55"/>
+    <line x1="240" y1="20" x2="235" y2="15" stroke="#FFA500" stroke-width="2" opacity="0.5"/>
+    <line x1="280" y1="20" x2="285" y2="15" stroke="#FFA500" stroke-width="2" opacity="0.5"/>
+    <line x1="240" y1="60" x2="235" y2="65" stroke="#FFA500" stroke-width="2" opacity="0.5"/>
+    <line x1="280" y1="60" x2="285" y2="65" stroke="#FFA500" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- 房子 -->
+  <g filter="url(#crayonStroke)">
+    <!-- 房身 -->
+    <rect x="55" y="75" width="70" height="55" fill="#E85D3A" opacity="0.7"/>
+    <!-- 屋顶 -->
+    <polygon points="45,75 90,35 135,75" fill="#4A90D9" opacity="0.7"/>
+    <!-- 门 -->
+    <rect x="78" y="100" width="22" height="30" fill="#8B4513" opacity="0.65"/>
+    <!-- 窗户 -->
+    <rect x="62" y="85" width="14" height="14" fill="#87CEEB" opacity="0.6"/>
+    <rect x="104" y="85" width="14" height="14" fill="#87CEEB" opacity="0.6"/>
+    <!-- 烟囱 -->
+    <rect x="110" y="42" width="12" height="20" fill="#8B4513" opacity="0.6"/>
+    <!-- 烟 -->
+    <circle cx="116" cy="35" r="4" fill="#999" opacity="0.35"/>
+    <circle cx="120" cy="28" r="3.5" fill="#999" opacity="0.3"/>
+    <circle cx="118" cy="22" r="3" fill="#999" opacity="0.25"/>
+  </g>
+
+  <!-- 树 -->
+  <g filter="url(#crayonStroke)">
+    <!-- 树干 -->
+    <rect x="185" y="85" width="10" height="45" fill="#8B4513" opacity="0.65"/>
+    <!-- 树冠（稀疏蜡笔团块） -->
+    <circle cx="190" cy="70" r="22" fill="#4CAF50" opacity="0.6"/>
+    <circle cx="178" cy="78" r="16" fill="#66BB6A" opacity="0.55"/>
+    <circle cx="202" cy="78" r="16" fill="#43A047" opacity="0.55"/>
+    <circle cx="190" cy="58" r="14" fill="#81C784" opacity="0.5"/>
+  </g>
+
+  <!-- 草地 -->
+  <g filter="url(#crayonStroke)">
+    <path d="M0,130 Q40,120 80,130 Q120,125 160,130 Q200,122 240,130 Q280,125 320,130 L320,180 L0,180 Z" fill="#4CAF50" opacity="0.55"/>
+    <!-- 草叶短线 -->
+    <line x1="30" y1="128" x2="28" y2="118" stroke="#388E3C" stroke-width="2" opacity="0.5"/>
+    <line x1="70" y1="126" x2="72" y2="116" stroke="#388E3C" stroke-width="2" opacity="0.5"/>
+    <line x1="130" y1="127" x2="128" y2="117" stroke="#388E3C" stroke-width="2" opacity="0.5"/>
+    <line x1="200" y1="125" x2="202" y2="115" stroke="#388E3C" stroke-width="2" opacity="0.5"/>
+    <line x1="270" y1="126" x2="268" y2="116" stroke="#388E3C" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- 花朵 -->
+  <g filter="url(#crayonStroke)">
+    <circle cx="50" cy="120" r="5" fill="#FF69B4" opacity="0.65"/>
+    <circle cx="50" cy="120" r="2" fill="#FFD700" opacity="0.7"/>
+    <circle cx="140" cy="118" r="4.5" fill="#FF69B4" opacity="0.6"/>
+    <circle cx="140" cy="118" r="2" fill="#FFD700" opacity="0.65"/>
+    <circle cx="240" cy="119" r="5" fill="#FF69B4" opacity="0.6"/>
+    <circle cx="240" cy="119" r="2" fill="#FFD700" opacity="0.65"/>
+  </g>
+
+  <!-- 云朵 -->
+  <g filter="url(#crayonStroke)">
+    <circle cx="100" cy="30" r="12" fill="#B0BEC5" opacity="0.45"/>
+    <circle cx="115" cy="28" r="14" fill="#B0BEC5" opacity="0.4"/>
+    <circle cx="130" cy="32" r="11" fill="#B0BEC5" opacity="0.45"/>
+    <circle cx="40" cy="50" r="9" fill="#B0BEC5" opacity="0.35"/>
+    <circle cx="52" cy="48" r="10" fill="#B0BEC5" opacity="0.35"/>
+  </g>
+
+  <!-- 人物（小孩） -->
+  <g filter="url(#crayonStroke)">
+    <!-- 头 -->
+    <circle cx="290" cy="105" r="10" fill="#FFCC80" opacity="0.7"/>
+    <!-- 身体 -->
+    <rect x="283" y="115" width="14" height="20" fill="#E53935" opacity="0.65"/>
+    <!-- 腿 -->
+    <line x1="286" y1="135" x2="283" y2="155" stroke="#1565C0" stroke-width="4" opacity="0.6"/>
+    <line x1="294" y1="135" x2="297" y2="155" stroke="#1565C0" stroke-width="4" opacity="0.6"/>
+    <!-- 手臂 -->
+    <line x1="283" y1="120" x2="272" y2="130" stroke="#FFCC80" stroke-width="3" opacity="0.6"/>
+    <line x1="297" y1="120" x2="308" y2="130" stroke="#FFCC80" stroke-width="3" opacity="0.6"/>
+    <!-- 头发 -->
+    <path d="M280,102 Q290,95 300,102" fill="none" stroke="#5D4037" stroke-width="3" opacity="0.6"/>
+  </g>
+
+  <!-- 蜡笔签名（儿童笔迹） -->
+  <g filter="url(#crayonStroke)">
+    <text x="15" y="170" font-family="Comic Sans MS, cursive, sans-serif" font-size="11" fill="#333" opacity="0.5" transform="rotate(-3, 15, 170)">Sunny day!</text>
+  </g>
+
+  <!-- 纸张边缘微阴影（模拟拍照） -->
+  <rect width="320" height="180" fill="none" stroke="#c8c4bc" stroke-width="1.5" opacity="0.4"/>
+  <rect x="1" y="1" width="318" height="178" fill="none" stroke="#e8e4dc" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- 右下角暗角遮罩（极克制） -->
+  <radialGradient id="vignette" cx="0.85" cy="0.85" r="0.7">
+    <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.08"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <rect width="320" height="180" fill="white"/>
+
+  <!-- 歪扭的身体轮廓 - 故意不对称 -->
+  <path d="M140 60 L155 48 L175 52 L185 70 L178 95 L190 130 L175 145 L160 138 L150 150 L138 140 L145 120 L135 95 L130 78 Z" fill="#e8a020" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none" opacity="0.9"/>
+
+  <!-- 头部 - 明显不圆，多边形感 -->
+  <path d="M150 38 L165 30 L182 36 L190 52 L184 68 L168 75 L152 70 L143 55 Z" fill="#f0c070" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- 乱糟糟的头发 -->
+  <path d="M145 40 L138 25 L150 32 L160 18 L172 28 L185 22 L188 38 L180 30 L170 36 L155 30 Z" fill="#5a3a10" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- 左眼 - 大小不一 -->
+  <circle cx="160" cy="50" r="6" fill="white" stroke="#000" stroke-width="2.5"/>
+  <circle cx="162" cy="51" r="3" fill="#000"/>
+
+  <!-- 右眼 - 比左眼大很多 -->
+  <ellipse cx="178" cy="48" rx="8" ry="9" fill="white" stroke="#000" stroke-width="2.5"/>
+  <circle cx="180" cy="49" r="4" fill="#000"/>
+
+  <!-- 歪嘴 -->
+  <path d="M158 62 Q168 70 182 58" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 左手臂 - 极细且断线 -->
+  <path d="M138 75 L120 90 L105 85" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  <path d="M105 85 L95 100" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 4"/>
+
+  <!-- 右手臂 - 粗壮不协调 -->
+  <path d="M185 78 L205 70 L220 82 L230 80" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- 手指 - 像香肠一样 -->
+  <circle cx="230" cy="78" r="5" fill="#f0c070" stroke="#000" stroke-width="2"/>
+  <circle cx="236" cy="84" r="4" fill="#f0c070" stroke="#000" stroke-width="2"/>
+  <circle cx="226" cy="88" r="4" fill="#f0c070" stroke="#000" stroke-width="2"/>
+
+  <!-- 腿部 - 一条粗一条细 -->
+  <path d="M150 145 L145 165 L138 178" stroke="#000" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M170 142 L178 160 L175 178" stroke="#000" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="6 3"/>
+
+  <!-- 鞋子 - 大小差异巨大 -->
+  <ellipse cx="132" cy="178" rx="14" ry="6" fill="#333" stroke="#000" stroke-width="2.5"/>
+  <ellipse cx="180" cy="178" rx="7" ry="4" fill="#555" stroke="#000" stroke-width="2"/>
+
+  <!-- 衣服上的粗糙补丁 -->
+  <rect x="148" y="95" width="28" height="18" fill="#c03030" stroke="#000" stroke-width="2" transform="rotate(-8 162 104)"/>
+  <path d="M150 98 L158 92 L166 100 L160 108 Z" fill="#d04040" stroke="#000" stroke-width="1.5"/>
+
+  <!-- 像素锯齿边缘效果 -->
+  <path d="M140 62 L145 58 L150 63 L155 57 L160 62 L165 56 L170 61 L175 55 L180 60 L185 58" fill="none" stroke="#000" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 涂出边界的色块 -->
+  <path d="M132 82 L128 76 L136 80 L130 72 L140 78" fill="#e8a020" stroke="none" opacity="0.6"/>
+  <path d="M188 130 L195 125 L190 135 L198 128" fill="#e8a020" stroke="none" opacity="0.5"/>
+
+  <!-- 底部粗糙地面线 -->
+  <path d="M20 178 L60 172 L100 176 L140 170 L180 175 L220 168 L260 174 L300 170" fill="none" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 180 L70 177 L110 180 L150 175 L190 178 L230 176 L270 180 L310 177" fill="none" stroke="#aaa" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 角落暗色渐变遮罩 -->
+  <linearGradient id="cornerShade" x1="1" y1="1" x2="0.5" y2="0.5">
+    <stop offset="0%" stop-color="#000" stop-opacity="0.4"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+  <rect x="240" y="140" width="80" height="40" fill="url(#cornerShade)"/>
+
+  <!-- 歪扭的文字气泡 -->
+  <path d="M55 30 L100 22 L130 35 L120 55 L80 62 L50 52 Z" fill="white" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M75 60 L72 75 L88 62" fill="white" stroke="#000" stroke-width="2"/>
+  <text x="68" y="48" font-family="Comic Sans MS, cursive, sans-serif" font-size="14" fill="#000" transform="rotate(-5 85 45)">WOW!</text>
+</svg>

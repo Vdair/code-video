@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="blurM">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <filter id="blurL">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blurS">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+    </filter>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#efe6d0"/>
+      <circle cx="2" cy="3" r="0.6" fill="#d8cba8" opacity="0.35"/>
+      <circle cx="8" cy="7" r="0.5" fill="#e2d5b5" opacity="0.3"/>
+      <circle cx="5" cy="10" r="0.4" fill="#cbbd98" opacity="0.25"/>
+      <circle cx="11" cy="1" r="0.7" fill="#d4c6a2" opacity="0.3"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3a3225" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a3225" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mountainFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a42" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a4a42" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 宣纸底 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 淡墨远山 -->
+  <g filter="url(#blurL)" opacity="0.4">
+    <path d="M0 90 Q60 40 110 78 Q150 50 200 82 Q250 58 320 85 L320 180 L0 180Z" fill="url(#mountainFade)"/>
+    <path d="M0 105 Q70 65 140 95 Q190 70 250 96 Q290 80 320 94 L320 180 L0 180Z" fill="#5a5548" opacity="0.35"/>
+  </g>
+
+  <!-- 朱日 -->
+  <circle cx="255" cy="52" r="14" fill="#c23a2a" opacity="0.75" filter="url(#blurS)"/>
+  <circle cx="255" cy="52" r="9" fill="#d94f3d" opacity="0.6"/>
+
+  <!-- 雾带 -->
+  <ellipse cx="160" cy="118" rx="200" ry="16" fill="#efe6d0" opacity="0.5" filter="url(#blurM)"/>
+
+  <!-- 小鸟掠过 -->
+  <g stroke="#2a2a26" stroke-width="1.4" fill="none" opacity="0.7" filter="url(#rough)">
+    <path d="M60 40 Q63 35 67 37 Q70 33 74 36 Q77 32 80 35"/>
+    <path d="M58 42 Q62 38 66 40"/>
+  </g>
+
+  <!-- 竹枝与个字叶 -->
+  <g filter="url(#rough)">
+    <path d="M275 165 Q272 130 278 95 Q280 75 276 55" stroke="#2b2b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M276 105 Q268 95 262 88" stroke="#3a3a30" stroke-width="1.6" fill="none"/>
+    <path d="M277 95 Q285 86 290 78" stroke="#3a3a30" stroke-width="1.6" fill="none"/>
+    <path d="M276 80 Q270 70 265 64" stroke="#3a3a30" stroke-width="1.5" fill="none"/>
+    <path d="M277 72 Q284 63 288 56" stroke="#3a3a30" stroke-width="1.5" fill="none"/>
+    <!-- 个字叶组 -->
+    <path d="M262 88 L256 80 L259 90 L254 86 Z" fill="#2b2b24" opacity="0.8"/>
+    <path d="M290 78 L296 70 L293 80 L298 76 Z" fill="#2b2b24" opacity="0.8"/>
+    <path d="M265 64 L259 56 L262 66 L257 62 Z" fill="#2b2b24" opacity="0.8"/>
+    <path d="M288 56 L294 48 L291 58 L296 54 Z" fill="#2b2b24" opacity="0.8"/>
+  </g>
+
+  <!-- 齐白石虾（挂轴中） -->
+  <g transform="translate(195,90) rotate(-8)" filter="url(#rough)">
+    <!-- 虾身 -->
+    <path d="M0 0 Q8 -6 18 -3 Q26 -1 32 -5 Q38 -8 44 -4" stroke="#1f1f1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M8 -2 Q14 -8 22 -6" stroke="#1f1f1a" stroke-width="1.8" fill="none" opacity="0.7"/>
+    <path d="M18 -1 Q24 -7 30 -4" stroke="#1f1f1a" stroke-width="1.8" fill="none" opacity="0.7"/>
+    <!-- 虾须 -->
+    <path d="M0 0 Q-8 -8 -14 -6" stroke="#1f1f1a" stroke-width="0.9" fill="none"/>
+    <path d="M0 0 Q-7 -2 -12 2" stroke="#1f1f1a" stroke-width="0.9" fill="none"/>
+    <path d="M0 0 Q-5 4 -9 8" stroke="#1f1f1a" stroke-width="0.8" fill="none"/>
+    <!-- 虾眼 -->
+    <circle cx="-2" cy="-1" r="1.2" fill="#1f1f1a"/>
+    <!-- 尾 -->
+    <path d="M44 -4 Q48 -8 52 -5 Q50 -2 46 -4" stroke="#1f1f1a" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- 猫（赭石晕染+焦墨） -->
+  <g filter="url(#blurS)" opacity="0.65">
+    <ellipse cx="95" cy="128" rx="24" ry="14" fill="#a0522d"/>
+    <circle cx="82" cy="112" r="11" fill="#a0522d"/>
+  </g>
+  <g filter="url(#rough)">
+    <path d="M82 112 Q80 100 85 98 Q90 96 92 100 Q94 104 91 108" stroke="#1f1f1a" stroke-width="1.8" fill="none"/>
+    <path d="M76 108 Q72 106 70 110 Q72 114 76 112" stroke="#1f1f1a" stroke-width="1.5" fill="none"/>
+    <path d="M88 108 Q92 106 94 110 Q92 114 88 112" stroke="#1f1f1a" stroke-width="1.5" fill="none"/>
+    <circle cx="80" cy="105" r="1.2" fill="#1f1f1a"/>
+    <circle cx="86" cy="105" r="1.2" fill="#1f1f1a"/>
+    <path d="M83 108 L83 110" stroke="#1f1f1a" stroke-width="0.8"/>
+    <path d="M95 128 Q110 120 118 124 Q125 128 120 135" stroke="#1f1f1a" stroke-width="2" fill="none"/>
+    <path d="M70 128 Q60 125 55 130" stroke="#1f1f1a" stroke-width="1.6" fill="none"/>
+  </g>
+
+  <!-- 少女（花青晕染+白描） -->
+  <g filter="url(#blurS)" opacity="0.55">
+    <ellipse cx="145" cy="138" rx="18" ry="10" fill="#3a5f7a"/>
+    <circle cx="145" cy="118" r="8" fill="#3a5f7a"/>
+  </g>
+  <g filter="url(#rough)">
+    <path d="M145 118 Q143 108 146 104 Q150 108 149 114" stroke="#1f1f1a" stroke-width="1.5" fill="none"/>
+    <path d="M138 122 Q133 118 130 122 Q133 126 138 124" stroke="#1f1f1a" stroke-width="1.3" fill="none"/>
+    <path d="M152 122 Q157 118 160 122 Q157 126 152 124" stroke="#1f1f1a" stroke-width="1.3" fill="none"/>
+    <circle cx="142" cy="116" r="0.9" fill="#1f1f1a"/>
+    <circle cx="148" cy="116" r="0.9" fill="#1f1f1a"/>
+    <path d="M145 120 L145 122" stroke="#1f1f1a" stroke-width="0.7"/>
+    <path d="M145 126 Q140 134 135 142 Q145 148 155 142 Q150 134 145 126" stroke="#1f1f1a" stroke-width="1.6" fill="none"/>
+    <path d="M135 142 Q128 140 125 146" stroke="#1f1f1a" stroke-width="1.2" fill="none"/>
+    <path d="M155 142 Q162 140 165 146" stroke="#1f1f1a" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- 热气游丝 -->
+  <g stroke="#5a5548" stroke-width="0.8" fill="none" opacity="0.45" filter="url(#blurS)">
+    <path d="M120 100 Q118 92 122 84 Q120 76 124 68"/>
+    <path d="M128 102 Q126 94 130 86 Q128 78 132 70"/>
+    <path d="M136 101 Q134 93 138 85 Q136 77 140 69"/>
+  </g>
+
+  <!-- 钤印 -->
+  <g filter="url(#rough)">
+    <rect x="28" y="145" width="12" height="12" rx="1" fill="#c23a2a" opacity="0.85"/>
+    <rect x="30.5" y="147.5" width="7" height="7" rx="0.5" fill="none" stroke="#efe6d0" stroke-width="0.7" opacity="0.6"/>
+    <path d="M32 152 L34 150 L36 152 L34 154Z" fill="#efe6d0" opacity="0.5"/>
+  </g>
+
+  <!-- 左下暗色渐变遮罩 -->
+  <rect width="320" height="180" fill="url(#fade)" opacity="0.28"/>
+</svg>

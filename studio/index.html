@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenMontage · 代码视频创作台</title>
+    <style>
+      :root {
+        --rail-bg: #111215;
+        --rail-hover: #1a1c21;
+        --rail-active: #22252c;
+        --hairline: rgba(255, 255, 255, 0.09);
+        --ink: #f3f1ec;
+        --muted: #9ca3af;
+        --accent: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif;
+        background: #0d0e11;
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 348px 1fr;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      /* ============ LEFT STYLE RAIL ============ */
+      .rail {
+        background: var(--rail-bg);
+        border-right: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .rail-head {
+        padding: 20px 18px 14px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .brand-title {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .cat-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .cat-pill {
+        cursor: pointer;
+        border: 1px solid var(--hairline);
+        background: transparent;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        transition: all 0.15s ease;
+      }
+      .cat-pill:hover {
+        color: var(--ink);
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+      .cat-pill.active {
+        background: var(--ink);
+        color: #111215;
+        border-color: var(--ink);
+      }
+      .style-search-wrap {
+        padding: 10px 14px 4px;
+      }
+      .style-search {
+        width: 100%;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        color: var(--ink);
+        font-size: 12.5px;
+        padding: 7px 10px;
+        outline: none;
+      }
+      .style-search:focus {
+        border-color: rgba(245, 158, 11, 0.65);
+      }
+      .style-spec-box {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 12px 14px;
+        margin: 10px 0 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .spec-thumb {
+        width: 120px;
+        height: 68px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: block;
+      }
+      .spec-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .spec-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .spec-tag {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+      }
+      .spec-tag.blue {
+        background: rgba(96, 165, 250, 0.2);
+        color: #93c5fd;
+      }
+      .wizard-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 12px 0 16px;
+      }
+      .wizard-step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #9ca3af;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .wizard-step.active {
+        color: #fff;
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(245, 158, 11, 0.55);
+      }
+      .wizard-step.done {
+        color: #6ee7b7;
+        border-color: rgba(110, 231, 183, 0.35);
+      }
+      .wizard-panel {
+        display: none;
+      }
+      .wizard-panel.active {
+        display: block;
+      }
+      .dark-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 180px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: #0d0e12;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #f3f4f6;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12.5px;
+        line-height: 1.6;
+        resize: vertical;
+        outline: none;
+      }
+      .dark-textarea:focus {
+        border-color: rgba(245, 158, 11, 0.65);
+      }
+      .recipe-context-bar {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(96, 165, 250, 0.1);
+        border: 1px solid rgba(96, 165, 250, 0.25);
+        font-size: 12px;
+        color: #dbeafe;
+        margin-bottom: 12px;
+        line-height: 1.5;
+      }
+      .beat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .beat-card {
+        padding: 9px 11px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .config-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .config-card {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .config-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #f3f4f6;
+      }
+      .style-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .style-item {
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        transition: background 0.15s ease, border-color 0.15s ease;
+        align-items: center;
+      }
+      .style-item:hover {
+        background: var(--rail-hover);
+      }
+      .style-item.active {
+        background: var(--rail-active);
+        border-color: rgba(245, 158, 11, 0.55);
+      }
+      .thumb-box {
+        width: 76px;
+        height: 48px;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .thumb-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .swatch-preview {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        padding: 5px;
+        gap: 3px;
+      }
+      .swatch-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .style-meta {
+        min-width: 0;
+      }
+      .style-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .style-desc {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 3px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.4;
+      }
+      .rail-foot {
+        padding: 12px 16px;
+        border-top: 1px solid var(--hairline);
+      }
+      .skeleton-btn {
+        width: 100%;
+        cursor: pointer;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--hairline);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .skeleton-btn:hover {
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      /* ============ RIGHT LIVING STAGE ============ */
+      .stage {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #backdrop-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+      .stage-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(10, 12, 16, 0.22) 0%, rgba(10, 12, 16, 0.68) 100%);
+        z-index: 1;
+        pointer-events: none;
+        transition: background 0.35s ease;
+      }
+      .stage-scrim.light-mode {
+        background: radial-gradient(circle at 50% 45%, rgba(250, 248, 243, 0.35) 0%, rgba(235, 230, 220, 0.62) 100%);
+      }
+
+      /* Top Main Pipeline Ribbon */
+      .pipeline-bar {
+        position: relative;
+        z-index: 2;
+        margin: 20px 28px 0;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: rgba(17, 18, 21, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .chain-steps {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12.5px;
+        color: #e5e7eb;
+      }
+      .chain-node {
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 600;
+      }
+      .chain-node.highlight {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+      .chain-sep {
+        color: #6b7280;
+      }
+      .preview-btn {
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+      .preview-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .preview-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Center Composer Workspace */
+      .workspace-center {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .composer-card {
+        background: rgba(17, 18, 21, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 18px;
+        padding: 26px 28px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      }
+      .active-style-heading {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+      .active-style-sub {
+        font-size: 13.5px;
+        color: #cbd5e1;
+        margin-top: 6px;
+        margin-bottom: 18px;
+      }
+      textarea#prompt-input {
+        width: 100%;
+        min-height: 104px;
+        resize: vertical;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(9, 10, 13, 0.72);
+        color: #fff;
+        font-family: inherit;
+        font-size: 14.5px;
+        line-height: 1.55;
+        padding: 14px 16px;
+        outline: none;
+      }
+      textarea#prompt-input:focus {
+        border-color: var(--accent);
+      }
+      .composer-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .select-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      select.mini-select {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        outline: none;
+      }
+      .submit-btn {
+        cursor: pointer;
+        border: none;
+        background: #f59e0b;
+        color: #111215;
+        font-size: 13.5px;
+        font-weight: 800;
+        padding: 10px 20px;
+        border-radius: 10px;
+        transition: transform 0.12s ease, background 0.15s ease;
+      }
+      .submit-btn:hover {
+        background: #fbbf24;
+      }
+      .result-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        display: none;
+      }
+      .result-cmd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #d1fae5;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin-top: 8px;
+        word-break: break-all;
+      }
+
+      /* Bottom Stage Hint */
+      .stage-foot {
+        position: relative;
+        z-index: 2;
+        padding: 0 28px 18px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* ============ MODAL & DRAWER ============ */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(8px);
+        z-index: 50;
+        display: none;
+        place-items: center;
+        padding: 24px;
+      }
+      .modal-backdrop.open {
+        display: grid;
+      }
+      .modal-box {
+        width: 100%;
+        max-width: 920px;
+        max-height: 88vh;
+        background: #14161b;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-head {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--hairline);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .close-btn {
+        cursor: pointer;
+        border: 1px solid var(--hairline);
+        background: transparent;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .drawer-body {
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .mini-card {
+        padding: 12px;
+        border-radius: 10px;
+        background: #1b1e25;
+        border: 1px solid var(--hairline);
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- LEFT: STYLES DIRECTORY -->
+      <aside class="rail">
+        <div class="rail-head">
+          <div class="brand-title">OpenMontage Studio</div>
+          <div class="brand-sub">纯代码视频生产 · 全量风格与主链路工作台</div>
+        </div>
+        <div class="style-search-wrap">
+          <input id="style-search" class="style-search" type="search" placeholder="搜索 100+ 风格 / 擅长内容 / 材质..." />
+        </div>
+        <div class="cat-bar" id="cat-bar"></div>
+        <div class="style-scroll" id="style-list"></div>
+        <div class="rail-foot">
+          <button class="skeleton-btn" id="open-skeleton-btn">
+            <span>查看底层骨架（链路 & 124 镜头卡）</span>
+            <span>→</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- RIGHT: LIVING STYLE BACKDROP + PROMPT WORKSPACE -->
+      <main class="stage">
+        <canvas id="backdrop-canvas"></canvas>
+        <div class="stage-scrim" id="stage-scrim"></div>
+
+        <div class="pipeline-bar">
+          <div class="chain-steps" id="chain-steps"></div>
+          <button class="preview-btn" id="preview-video-btn">▶ 播放该风格样片</button>
+        </div>
+
+        <div class="workspace-center">
+          <div class="composer-card">
+            <div class="active-style-heading" id="active-style-name">加载中...</div>
+            <div class="style-spec-box" id="style-spec-box">
+              <img class="spec-thumb" id="active-style-thumb" src="" alt="" />
+              <div class="spec-rows">
+                <div class="spec-row"><span class="spec-tag">擅长内容</span><span id="active-style-best"></span></div>
+                <div class="spec-row"><span class="spec-tag blue">展示样式</span><span id="active-style-visual"></span></div>
+              </div>
+            </div>
+
+            <div class="wizard-steps" id="wizard-steps">
+              <div class="wizard-step active" data-step="1">1. 命题输入</div>
+              <div class="wizard-step" data-step="2">2. 分镜脚本确认</div>
+              <div class="wizard-step" data-step="3">3. 字幕与声音</div>
+              <div class="wizard-step" data-step="4">4. 下发生产</div>
+            </div>
+
+            <!-- STEP 1: PROMPT -->
+            <div class="wizard-panel active" id="step-panel-1">
+              <textarea
+                id="prompt-input"
+                placeholder="输入你想制作的视频命题（例如：为什么英伟达黄仁勋在公司最危机时选择不做 CEO 式的微操，而去一线听工程师吐槽）..."
+              ></textarea>
+              <div class="composer-controls">
+                <div class="select-group">
+                  <select id="aspect-select" class="mini-select">
+                    <option value="16:9">16:9 横屏</option>
+                    <option value="9:16">9:16 竖屏</option>
+                  </select>
+                  <select id="duration-select" class="mini-select">
+                    <option value="auto" selected>自动定长（按脚本/配音）</option>
+                    <option value="15">15 秒</option>
+                    <option value="30">30 秒</option>
+                    <option value="45">45 秒</option>
+                    <option value="60">60 秒</option>
+                    <option value="90">90 秒</option>
+                    <option value="120">120 秒</option>
+                    <option value="180">180 秒</option>
+                    <option value="custom">自定义秒数...</option>
+                  </select>
+                  <input
+                    id="custom-duration-input"
+                    class="mini-select"
+                    type="number"
+                    min="3"
+                    max="1800"
+                    placeholder="输入秒数"
+                    style="display:none;width:96px;"
+                  />
+                </div>
+                <button class="submit-btn" id="refine-script-btn" type="button">✨ 结合风格配方扩充脚本 →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: REFINED SCRIPT -->
+            <div class="wizard-panel" id="step-panel-2">
+              <div class="recipe-context-bar" id="recipe-context-bar"></div>
+              <div class="beat-grid" id="beat-grid"></div>
+              <textarea id="script-editor" class="dark-textarea" placeholder="分镜脚本内容..."></textarea>
+              <div class="composer-controls">
+                <button class="preview-btn" id="back-to-1-btn" type="button">← 返回改命题</button>
+                <button class="submit-btn" id="go-step-3-btn" type="button">确认脚本，配置字幕与声音 →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: SUBTITLE & VOICE -->
+            <div class="wizard-panel" id="step-panel-3">
+              <div class="config-grid">
+                <div class="config-card">
+                  <div class="config-label">字幕皮肤（默认跟随当前主题，支持自由切换）</div>
+                  <select id="caption-style-select" class="mini-select" style="width:100%;">
+                    <option value="vox-cutout">vox-cutout · 剪纸/荧光高亮块</option>
+                    <option value="scifi-hud">scifi-hud · 科技感发光 HUD</option>
+                    <option value="editorial-negative">editorial-negative · 杂志极简反色</option>
+                    <option value="museum-serif">museum-serif · 美术馆衬线胶囊</option>
+                    <option value="ink-mono-bar">ink-mono-bar · 纸墨底部等宽细条</option>
+                  </select>
+                  <div class="config-label" style="margin-top:4px;">字幕动态效果</div>
+                  <select id="caption-motion-select" class="mini-select" style="width:100%;">
+                    <option value="karaoke" selected>karaoke · 卡拉OK逐字高亮</option>
+                    <option value="word_by_word">word_by_word · 逐词弹出</option>
+                    <option value="none">none · 整句淡入淡出</option>
+                  </select>
+                </div>
+
+                <div class="config-card">
+                  <div class="config-label">配音音色（微软神经语音，免费本地合成）</div>
+                  <div style="display:flex;gap:8px;">
+                    <select id="voice-select" class="mini-select" style="flex:1;">
+                      <option value="zh-CN-YunxiNeural">云希 · 明快男声（科技/科普）</option>
+                      <option value="zh-CN-XiaoxiaoNeural">晓晓 · 温暖女声（艺术/故事）</option>
+                      <option value="zh-CN-YunjianNeural">云健 · 沉稳男声（历史/商业）</option>
+                      <option value="zh-CN-XiaoyiNeural">晓伊 · 活泼女声（手绘/定格）</option>
+                    </select>
+                    <button class="preview-btn" id="audition-voice-btn" type="button">▶ 试听</button>
+                  </div>
+                  <audio id="voice-audio" style="display:none;"></audio>
+                  <div class="config-label" style="margin-top:4px;">BGM 氛围预设</div>
+                  <select id="audio-preset-select" class="mini-select" style="width:100%;">
+                    <option value="editorial-vox">editorial-vox · 编辑部轻快节拍</option>
+                    <option value="tech-kinetic">tech-kinetic · 科技脉冲律动</option>
+                    <option value="art-warm">art-warm · 温暖人文弦乐氛围</option>
+                    <option value="history-pentatonic">history-pentatonic · 东方五声音阶</option>
+                  </select>
+                </div>
+              </div>
+              <div class="composer-controls">
+                <button class="preview-btn" id="back-to-2-btn" type="button">← 返回改脚本</button>
+                <button class="submit-btn" id="dispatch-btn" type="button">确认配置，生成生产任务 →</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: DISPATCHED -->
+            <div class="wizard-panel" id="step-panel-4">
+              <div class="result-box" id="result-box" style="display:block;margin-top:0;">
+                <div style="font-size:13.5px;font-weight:700;color:#6ee7b7;" id="result-title">任务规格已写入本地队列</div>
+                <div id="result-summary" style="font-size:12px;color:#d1d5db;margin-top:6px;"></div>
+                <div class="result-cmd" id="result-cmd"></div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <button class="submit-btn" id="copy-cmd-btn" type="button">复制指令发给 Agent 执行</button>
+                  <button class="preview-btn" id="restart-wizard-btn" type="button">新建下一条</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span id="foot-extra">动态背景已随当前选中风格实时切换</span>
+          <span>Pure Code Engine · Zero Video AI Models</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- VIDEO PREVIEW MODAL -->
+    <div class="modal-backdrop" id="video-modal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <strong id="video-modal-title">代表样片预览</strong>
+          <button class="close-btn" id="close-video-modal">关闭</button>
+        </div>
+        <video id="modal-video" controls style="width:100%;max-height:74vh;background:#000;"></video>
+      </div>
+    </div>
+
+    <!-- SKELETON DRAWER MODAL (PIPELINES + 124 SHOTS) -->
+    <div class="modal-backdrop" id="skeleton-modal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <strong>底层骨架：生产流水线与 Shotcraft 124 镜头配方</strong>
+          <button class="close-btn" id="close-skeleton-modal">关闭</button>
+        </div>
+        <div class="drawer-body">
+          <div>
+            <h3 style="font-size:15px;margin-bottom:10px;">生产流水线（pipeline_defs/）</h3>
+            <div class="shot-grid" id="drawer-pipelines"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;">
+              <h3 style="font-size:15px;">Shotcraft 镜头配方库（124 张）</h3>
+              <input id="drawer-shot-search" placeholder="搜索镜头卡（如 3D、遮罩、图表）..." style="padding:6px 10px;border-radius:6px;border:1px solid var(--hairline);background:#0d0e11;color:#fff;font-size:12.5px;width:260px;" />
+            </div>
+            <div class="shot-grid" id="drawer-shots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let catalog = { styles: [], pipelines: [], shots: [], extra: {} };
+      let currentCat = "全部";
+      let activeStyle = null;
+      let animTime = 0;
+
+      // ============ LIVING STYLE BACKDROP ENGINE ============
+      const canvas = document.getElementById("backdrop-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      // Pre-rendered offscreen dot patterns to avoid 1000+ draw calls/frame
+      function makeDotPattern(bgColor, dotColor, step, radius) {
+        const off = document.createElement("canvas");
+        off.width = step;
+        off.height = step;
+        const octx = off.getContext("2d");
+        octx.fillStyle = bgColor;
+        octx.fillRect(0, 0, step, step);
+        octx.fillStyle = dotColor;
+        octx.beginPath();
+        octx.arc(step / 2, step / 2, radius, 0, Math.PI * 2);
+        octx.fill();
+        return ctx.createPattern(off, "repeat");
+      }
+      const voxPattern = makeDotPattern("#F4F1EA", "rgba(24, 24, 27, 0.11)", 32, 2);
+      const wbPattern = makeDotPattern("#FDFBF7", "rgba(30, 41, 59, 0.12)", 36, 1.8);
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      // Deterministic particles for live backdrops (90 batched strokes = 60fps)
+      const motes = Array.from({ length: 90 }, (_, i) => ({
+        x: (i * 97) % 1000 / 1000,
+        y: (i * 53) % 1000 / 1000,
+        len: 18 + (i % 24),
+        speed: 0.4 + (i % 7) * 0.15,
+        angle: (i * 0.618) % (Math.PI * 2),
+      }));
+
+      function drawBackdrop(t) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const mode = activeStyle ? activeStyle.backdrop : "kinetic";
+
+        if (mode === "vangogh") {
+          ctx.fillStyle = "#09152B";
+          ctx.fillRect(0, 0, w, h);
+          const palette = ["#1D4ED8", "#3B82F6", "#60A5FA", "#FBBF24", "#FEF3C7"];
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = "round";
+          for (let c = 0; c < palette.length; c++) {
+            ctx.strokeStyle = palette[c];
+            ctx.beginPath();
+            for (let i = c; i < motes.length; i += palette.length) {
+              const m = motes[i];
+              const px = ((m.x * w + t * 22 * Math.cos(m.angle)) % w + w) % w;
+              const py = ((m.y * h + t * 14 * Math.sin(m.angle)) % h + h) % h;
+              const flow = Math.sin(px * 0.004 + t * 0.6) + Math.cos(py * 0.004);
+              ctx.moveTo(px, py);
+              ctx.lineTo(px + Math.cos(flow) * m.len * 1.4, py + Math.sin(flow) * m.len * 1.4);
+            }
+            ctx.stroke();
+          }
+        } else if (mode === "ink-press") {
+          ctx.fillStyle = "#F2EEE6";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(19, 17, 15, 0.08)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (let i = 0; i < 12; i++) {
+            const y = ((i * 95 + t * 12) % (h + 100)) - 50;
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+          }
+          ctx.stroke();
+          ctx.fillStyle = "rgba(149, 89, 5, 0.14)";
+          ctx.beginPath();
+          ctx.arc(w * 0.82, h * 0.25 + Math.sin(t * 0.7) * 18, 90, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (mode === "vox") {
+          ctx.fillStyle = voxPattern || "#F4F1EA";
+          ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.translate(w * 0.16, h * 0.25 + Math.sin(t) * 14);
+          ctx.rotate(-0.12 + Math.sin(t * 0.5) * 0.05);
+          ctx.fillStyle = "#E63946";
+          ctx.fillRect(-45, -24, 90, 48);
+          ctx.restore();
+          ctx.save();
+          ctx.translate(w * 0.85, h * 0.72 + Math.cos(t * 0.8) * 16);
+          ctx.rotate(0.15);
+          ctx.fillStyle = "#2A9D8F";
+          ctx.fillRect(-50, -50, 100, 100);
+          ctx.restore();
+        } else if (mode === "whiteboard") {
+          ctx.fillStyle = wbPattern || "#FDFBF7";
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.26)";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(w * 0.82, h * 0.26, 75, 0, ((t * 0.9) % 1) * Math.PI * 2);
+          ctx.stroke();
+        } else if (mode === "papercraft") {
+          ctx.fillStyle = "#EDE4D5";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(61, 122, 90, 0.35)";
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.78);
+          ctx.lineTo(w * 0.3, h * 0.52 + Math.sin(t * 0.6) * 8);
+          ctx.lineTo(w * 0.65, h * 0.72);
+          ctx.lineTo(w, h * 0.48 + Math.cos(t * 0.5) * 8);
+          ctx.lineTo(w, h);
+          ctx.lineTo(0, h);
+          ctx.fill();
+        } else if (mode === "stopmotion") {
+          ctx.fillStyle = "#F4EFE6";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(224, 122, 95, 0.35)";
+          ctx.beginPath();
+          ctx.arc(w * 0.2, h * 0.7 + Math.sin(t * 1.4) * 18, 48, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(129, 178, 154, 0.4)";
+          ctx.beginPath();
+          ctx.arc(w * 0.82, h * 0.3 + Math.cos(t * 1.2) * 20, 64, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "#060A14";
+          ctx.fillRect(0, 0, w, h);
+          const cx = w / 2;
+          const cy = h / 2;
+          ctx.lineWidth = 2;
+          for (let c = 0; c < 2; c++) {
+            ctx.strokeStyle = c === 0 ? "rgba(0, 229, 255, 0.28)" : "rgba(118, 185, 0, 0.28)";
+            ctx.beginPath();
+            for (let i = c; i < 60; i += 2) {
+              const m = motes[i];
+              const r1 = (t * 140 * m.speed + i * 31) % (w * 0.65);
+              const r2 = r1 + m.len * 1.8;
+              ctx.moveTo(cx + Math.cos(m.angle) * r1, cy + Math.sin(m.angle) * r1);
+              ctx.lineTo(cx + Math.cos(m.angle) * r2, cy + Math.sin(m.angle) * r2);
+            }
+            ctx.stroke();
+          }
+        }
+      }
+
+      let lastFrameTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        animTime += dt;
+        drawBackdrop(animTime);
+        requestAnimationFrame(tick);
+      }
+
+      // ============ RENDER UI ============
+      let styleSearchQuery = "";
+      document.getElementById("style-search").addEventListener("input", (e) => {
+        styleSearchQuery = e.target.value.trim().toLowerCase();
+        renderStyleList();
+      });
+
+      function renderCategories() {
+        const counts = {};
+        catalog.styles.forEach((s) => {
+          counts[s.category] = (counts[s.category] || 0) + 1;
+        });
+        const cats = ["全部", ...new Set(catalog.styles.map((s) => s.category))];
+        const bar = document.getElementById("cat-bar");
+        bar.innerHTML = cats
+          .map((c) => {
+            const cnt = c === "全部" ? catalog.styles.length : (counts[c] || 0);
+            return `<button class="cat-pill ${c === currentCat ? "active" : ""}" data-cat="${c}">${c} (${cnt})</button>`;
+          })
+          .join("");
+        bar.querySelectorAll(".cat-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentCat = btn.dataset.cat;
+            renderCategories();
+            renderStyleList();
+          });
+        });
+      }
+
+      function renderStyleList() {
+        const list = catalog.styles.filter((s) => {
+          if (currentCat !== "全部" && s.category !== currentCat) return false;
+          if (!styleSearchQuery) return true;
+          const hay = `${s.id} ${s.name} ${s.category} ${s.best_for || ""} ${s.visual_style || ""} ${s.source_skill || ""}`.toLowerCase();
+          return hay.includes(styleSearchQuery);
+        });
+        const container = document.getElementById("style-list");
+        container.innerHTML = list
+          .map((s) => {
+            const isActive = activeStyle && activeStyle.id === s.id;
+            const thumb = `<img loading="lazy" src="${s.preview_img}" alt="${s.name}" />`;
+            return `
+              <div class="style-item ${isActive ? "active" : ""}" data-id="${s.id}">
+                <div class="thumb-box">${thumb}</div>
+                <div class="style-meta">
+                  <div class="style-name">${s.name}</div>
+                  <div class="style-desc">${s.best_for || s.short_desc}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".style-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const found = catalog.styles.find((s) => s.id === el.dataset.id);
+            if (found) selectStyle(found);
+          });
+        });
+      }
+
+      function selectStyle(style) {
+        activeStyle = style;
+        renderStyleList();
+
+        const isLight = ["ink-press", "vox", "whiteboard", "papercraft", "stopmotion", "minimal-light"].includes(style.backdrop);
+        document.getElementById("stage-scrim").classList.toggle("light-mode", isLight);
+
+        document.getElementById("active-style-name").textContent = `${style.name} · ${style.category}`;
+        document.getElementById("active-style-thumb").src = style.preview_img;
+        document.getElementById("active-style-thumb").alt = style.name;
+        document.getElementById("active-style-best").textContent = style.best_for || style.short_desc;
+        document.getElementById("active-style-visual").textContent = style.visual_style || style.short_desc;
+
+        document.getElementById("chain-steps").innerHTML = `
+          <span class="chain-node highlight">${style.id}</span>
+          <span class="chain-sep">→</span>
+          <span class="chain-node">链路: ${style.pipeline}</span>
+          <span class="chain-sep">→</span>
+          <span class="chain-node">配音: ${style.audio_preset}</span>
+          <span class="chain-sep">→</span>
+          <span class="chain-node">字幕: ${style.caption_style}</span>
+        `;
+
+        const pBtn = document.getElementById("preview-video-btn");
+        pBtn.disabled = !style.preview_video;
+        pBtn.textContent = style.preview_video ? "▶ 播放该风格代表样片" : "暂无本地样片（可直接生成）";
+      }
+
+      function renderDrawer(shotQuery = "") {
+        document.getElementById("drawer-pipelines").innerHTML = catalog.pipelines
+          .map(
+            (p) => `
+            <div class="mini-card">
+              <div style="font-weight:700;color:#fff;">${p.id}</div>
+              <div style="color:#9ca3af;margin-top:4px;font-size:11.5px;">${p.stages.join(" → ")}</div>
+            </div>`
+          )
+          .join("");
+
+        const q = shotQuery.trim().toLowerCase();
+        const filteredShots = catalog.shots
+          .filter((c) => !q || (c.name + " " + c.summary + " " + c.category).toLowerCase().includes(q))
+          .slice(0, 48);
+        document.getElementById("drawer-shots").innerHTML = filteredShots
+          .map(
+            (c) => `
+            <div class="mini-card">
+              <div style="display:flex;justify-content:space-between;">
+                <strong style="color:#93c5fd;">${c.name}</strong>
+                <span style="color:#9ca3af;font-size:11px;">${c.category}</span>
+              </div>
+              <div style="color:#cbd5e1;margin-top:4px;font-size:11.5px;">${c.summary}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      // ============ EVENTS ============
+      document.getElementById("preview-video-btn").addEventListener("click", () => {
+        if (!activeStyle || !activeStyle.preview_video) return;
+        document.getElementById("video-modal-title").textContent = `${activeStyle.name} · 代表样片`;
+        const vid = document.getElementById("modal-video");
+        vid.src = activeStyle.preview_video;
+        document.getElementById("video-modal").classList.add("open");
+        vid.play().catch(() => {});
+      });
+
+      document.getElementById("close-video-modal").addEventListener("click", () => {
+        const vid = document.getElementById("modal-video");
+        vid.pause();
+        vid.src = "";
+        document.getElementById("video-modal").classList.remove("open");
+      });
+
+      document.getElementById("open-skeleton-btn").addEventListener("click", () => {
+        renderDrawer();
+        document.getElementById("skeleton-modal").classList.add("open");
+      });
+      document.getElementById("close-skeleton-modal").addEventListener("click", () => {
+        document.getElementById("skeleton-modal").classList.remove("open");
+      });
+      document.getElementById("drawer-shot-search").addEventListener("input", (e) => {
+        renderDrawer(e.target.value);
+      });
+
+      function goWizardStep(stepNum) {
+        document.querySelectorAll(".wizard-panel").forEach((p, idx) => {
+          p.classList.toggle("active", idx + 1 === stepNum);
+        });
+        document.querySelectorAll(".wizard-step").forEach((s, idx) => {
+          s.classList.toggle("active", idx + 1 === stepNum);
+          s.classList.toggle("done", idx + 1 < stepNum);
+        });
+      }
+
+      document.querySelectorAll(".wizard-step").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = Number(el.dataset.step);
+          if (target === 1 || (target === 2 && document.getElementById("script-editor").value.trim()) || target === 3) {
+            goWizardStep(target);
+          }
+        });
+      });
+
+      function getSelectedDurationSec() {
+        const mode = document.getElementById("duration-select").value;
+        if (mode === "auto") return null;
+        if (mode === "custom") {
+          const val = parseInt(document.getElementById("custom-duration-input").value, 10);
+          return Number.isFinite(val) && val > 0 ? val : null;
+        }
+        return Number(mode);
+      }
+
+      document.getElementById("duration-select").addEventListener("change", (e) => {
+        const customInput = document.getElementById("custom-duration-input");
+        customInput.style.display = e.target.value === "custom" ? "inline-block" : "none";
+        if (e.target.value === "custom") customInput.focus();
+      });
+
+      document.getElementById("refine-script-btn").addEventListener("click", async () => {
+        if (!activeStyle) return;
+        const prompt = document.getElementById("prompt-input").value.trim();
+        if (!prompt) {
+          alert("请先在输入框输入你想制作的视频命题");
+          return;
+        }
+        const btn = document.getElementById("refine-script-btn");
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "⏳ deepseek-v4-pro 正在结合风格配方创作分镜...";
+        try {
+          const res = await fetch("/api/refine-script", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              style_id: activeStyle.id,
+              prompt,
+              duration_sec: getSelectedDurationSec(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            alert(data.detail || "脚本生成失败");
+            return;
+          }
+          const ctx = data.style_context || {};
+          const engineBadge = data.script_engine === "fallback-template"
+            ? `<span style="color:#fca5a5;">模板兜底 (${data.llm_error || "API 未响应"})</span>`
+            : `<span style="color:#6ee7b7;">🤖 ${data.script_engine}（独立 API · 0 Agent 额度）</span>`;
+          document.getElementById("recipe-context-bar").innerHTML = `
+            <div><strong>编剧引擎：</strong>${engineBadge} ｜ <strong>风格配方：</strong>${ctx.recipe_source || activeStyle.id}</div>
+            <div><strong>创作铁律：</strong>${ctx.scene_craft_rules || ""}</div>
+          `;
+          document.getElementById("beat-grid").innerHTML = (data.beats || [])
+            .map(
+              (b) => `
+            <div class="beat-card">
+              <div style="font-weight:700;color:#fbbf24;">[${b.time_range}] ${b.label}</div>
+              <div style="color:#d1d5db;margin-top:3px;"><strong>画面：</strong>${b.visual}</div>
+              <div style="color:#93c5fd;margin-top:2px;"><strong>旁白：</strong>${b.narration}</div>
+            </div>`
+            )
+            .join("");
+          document.getElementById("script-editor").value = data.script_text;
+
+          // Pre-select matching subtitle & audio preset for this style
+          const capSel = document.getElementById("caption-style-select");
+          if ([...capSel.options].some((o) => o.value === activeStyle.caption_style)) {
+            capSel.value = activeStyle.caption_style;
+          }
+          const audSel = document.getElementById("audio-preset-select");
+          if ([...audSel.options].some((o) => o.value === activeStyle.audio_preset)) {
+            audSel.value = activeStyle.audio_preset;
+          }
+          goWizardStep(2);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      });
+
+      document.getElementById("back-to-1-btn").addEventListener("click", () => goWizardStep(1));
+      document.getElementById("go-step-3-btn").addEventListener("click", () => goWizardStep(3));
+      document.getElementById("back-to-2-btn").addEventListener("click", () => goWizardStep(2));
+
+      document.getElementById("audition-voice-btn").addEventListener("click", () => {
+        const voice = document.getElementById("voice-select").value;
+        const audio = document.getElementById("voice-audio");
+        audio.src = `/api/voice-preview?voice=${encodeURIComponent(voice)}`;
+        audio.play().catch(() => {});
+      });
+
+      document.getElementById("dispatch-btn").addEventListener("click", async () => {
+        if (!activeStyle) return;
+        const prompt = document.getElementById("prompt-input").value.trim();
+        if (!prompt) {
+          alert("请先输入命题");
+          goWizardStep(1);
+          return;
+        }
+        const refined = document.getElementById("script-editor").value.trim();
+        const res = await fetch("/api/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            style_id: activeStyle.id,
+            prompt,
+            aspect_ratio: document.getElementById("aspect-select").value,
+            duration_sec: getSelectedDurationSec(),
+            refined_script: refined || null,
+            caption_style: document.getElementById("caption-style-select").value,
+            caption_motion: document.getElementById("caption-motion-select").value,
+            audio_preset: document.getElementById("audio-preset-select").value,
+            voice: document.getElementById("voice-select").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.detail || "提交失败");
+          return;
+        }
+        document.getElementById("result-title").textContent = `已生成规格单：${data.brief_path.split("/").pop()}`;
+        document.getElementById("result-summary").textContent =
+          `风格：${data.brief.style_name} ｜ 字幕：${data.brief.caption_style} (${data.brief.caption_motion}) ｜ 配音：${data.brief.voice}`;
+        document.getElementById("result-cmd").textContent = data.agent_command;
+        goWizardStep(4);
+      });
+
+      document.getElementById("restart-wizard-btn").addEventListener("click", () => {
+        goWizardStep(1);
+      });
+
+      document.getElementById("copy-cmd-btn").addEventListener("click", () => {
+        const txt = document.getElementById("result-cmd").textContent;
+        navigator.clipboard.writeText(txt);
+        document.getElementById("copy-cmd-btn").textContent = "已复制！可直接发给 Agent";
+        setTimeout(() => {
+          document.getElementById("copy-cmd-btn").textContent = "复制指令发给 Agent 执行";
+        }, 1800);
+      });
+
+      async function init() {
+        const res = await fetch("/api/catalog");
+        catalog = await res.json();
+        renderCategories();
+        if (catalog.styles.length > 0) {
+          selectStyle(catalog.styles[0]);
+        }
+        document.getElementById("foot-extra").textContent =
+          `已加载 ${catalog.styles.length} 套风格 · ${catalog.pipelines.length} 条流水线 · ${catalog.shots.length} 镜头卡 · ${catalog.extra.art_motion_styles_count || 0} 艺术画风 · ${(catalog.extra.lemo_materials || []).length} 定格材质`;
+        tick();
+      }
+      init();
+    </script>
+  </body>
+</html>

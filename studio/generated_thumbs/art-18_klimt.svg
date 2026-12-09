@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="goldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8a84e"/>
+      <stop offset="30%" stop-color="#e8d48b"/>
+      <stop offset="50%" stop-color="#b8942e"/>
+      <stop offset="70%" stop-color="#d4b860"/>
+      <stop offset="100%" stop-color="#a07820"/>
+    </linearGradient>
+    <linearGradient id="goldShimmer" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#f5e6a0" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#f5e6a0" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#f5e6a0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f5e6a0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5d5b8"/>
+      <stop offset="100%" stop-color="#e8b88a"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a2010"/>
+      <stop offset="100%" stop-color="#2a1008"/>
+    </linearGradient>
+    <pattern id="spiralPattern" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="#8b6914" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="#6b4e10" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="1.5" fill="#8b6914" opacity="0.8"/>
+    </pattern>
+    <pattern id="eyePattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <ellipse cx="10" cy="10" rx="6" ry="3.5" fill="none" stroke="#6b4e10" stroke-width="1" opacity="0.7"/>
+      <circle cx="10" cy="10" r="2" fill="#3a2008" opacity="0.8"/>
+      <circle cx="10" cy="10" r="0.8" fill="#f5e6a0" opacity="0.9"/>
+    </pattern>
+    <pattern id="checkerPattern" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="6" height="6" fill="#1a1a1a" opacity="0.85"/>
+      <rect x="6" y="6" width="6" height="6" fill="#1a1a1a" opacity="0.85"/>
+      <rect x="6" y="0" width="6" height="6" fill="#f0e8d0" opacity="0.85"/>
+      <rect x="0" y="6" width="6" height="6" fill="#f0e8d0" opacity="0.85"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="robeClip">
+      <path d="M120,60 Q140,55 160,58 Q180,55 200,60 L210,170 L110,170 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 金箔背景墙 -->
+  <rect width="320" height="180" fill="url(#goldBg)"/>
+  <rect width="320" height="180" fill="url(#goldShimmer)" opacity="0.5"/>
+
+  <!-- 金粉四角星闪烁 -->
+  <g filter="url(#glow)" opacity="0.7">
+    <polygon points="40,30 42,38 50,40 42,42 40,50 38,42 30,40 38,38" fill="#f5e6a0"/>
+    <polygon points="280,25 282,33 290,35 282,37 280,45 278,37 270,35 278,33" fill="#f5e6a0"/>
+    <polygon points="30,140 32,148 40,150 32,152 30,160 28,152 20,150 28,148" fill="#f5e6a0"/>
+    <polygon points="290,145 292,153 300,155 292,157 290,165 288,157 280,155 288,153" fill="#f5e6a0"/>
+    <polygon points="155,15 157,23 165,25 157,27 155,35 153,27 145,25 153,23" fill="#f5e6a0"/>
+  </g>
+
+  <!-- 窗《白桦林》点彩 -->
+  <rect x="230" y="15" width="70" height="55" rx="2" fill="#2a3a20" stroke="#8b6914" stroke-width="2"/>
+  <g opacity="0.8">
+    <circle cx="240" cy="25" r="1.5" fill="#5a8a3a"/><circle cx="245" cy="28" r="1" fill="#7aaa50"/>
+    <circle cx="250" cy="22" r="1.5" fill="#4a7a2a"/><circle cx="255" cy="30" r="1" fill="#6a9a40"/>
+    <circle cx="260" cy="25" r="1.5" fill="#5a8a3a"/><circle cx="265" cy="28" r="1" fill="#7aaa50"/>
+    <circle cx="270" cy="22" r="1.5" fill="#4a7a2a"/><circle cx="275" cy="30" r="1" fill="#6a9a40"/>
+    <circle cx="280" cy="25" r="1.5" fill="#5a8a3a"/><circle cx="285" cy="28" r="1" fill="#7aaa50"/>
+    <circle cx="290" cy="22" r="1.5" fill="#4a7a2a"/><circle cx="295" cy="30" r="1" fill="#6a9a40"/>
+    <rect x="240" y="35" width="3" height="12" fill="#d4c8a0" opacity="0.6"/>
+    <rect x="255" y="38" width="3" height="10" fill="#d4c8a0" opacity="0.6"/>
+    <rect x="270" y="35" width="3" height="12" fill="#d4c8a0" opacity="0.6"/>
+    <rect x="285" y="38" width="3" height="10" fill="#d4c8a0" opacity="0.6"/>
+  </g>
+
+  <!-- 黑白方格金框 -->
+  <rect x="225" y="10" width="80" height="65" fill="none" stroke="#c8a84e" stroke-width="3"/>
+  <rect x="228" y="13" width="74" height="59" fill="none" stroke="#8b6914" stroke-width="1"/>
+
+  <!-- 花毯地 -->
+  <rect x="0" y="140" width="320" height="40" fill="#3a2010"/>
+  <g opacity="0.5">
+    <circle cx="30" cy="155" r="6" fill="none" stroke="#c8a84e" stroke-width="1"/>
+    <circle cx="80" cy="160" r="5" fill="none" stroke="#d4b860" stroke-width="1"/>
+    <circle cx="130" cy="152" r="7" fill="none" stroke="#c8a84e" stroke-width="1"/>
+    <circle cx="180" cy="158" r="5" fill="none" stroke="#d4b860" stroke-width="1"/>
+    <circle cx="230" cy="155" r="6" fill="none" stroke="#c8a84e" stroke-width="1"/>
+    <circle cx="280" cy="160" r="5" fill="none" stroke="#d4b860" stroke-width="1"/>
+  </g>
+
+  <!-- 霍夫曼黑白方格桌 -->
+  <rect x="90" y="120" width="140" height="8" fill="url(#checkerPattern)" stroke="#8b6914" stroke-width="1.5"/>
+
+  <!-- 斜向流光 -->
+  <rect x="-50" y="30" width="420" height="3" fill="#f5e6a0" opacity="0.3" transform="rotate(-25, 160, 90)"/>
+  <rect x="-50" y="60" width="420" height="2" fill="#f5e6a0" opacity="0.2" transform="rotate(-25, 160, 90)"/>
+
+  <!-- 猫 -->
+  <g transform="translate(70, 115)">
+    <ellipse cx="0" cy="8" rx="10" ry="7" fill="#1a1008"/>
+    <circle cx="-6" cy="2" r="5" fill="#1a1008"/>
+    <polygon points="-10,-2 -14,-8 -7,-4" fill="#1a1008"/>
+    <polygon points="-2,-2 2,-8 -1,-4" fill="#1a1008"/>
+    <circle cx="-8" cy="1" r="1.2" fill="#c8a84e"/>
+    <circle cx="-4" cy="1" r="1.2" fill="#c8a84e"/>
+    <ellipse cx="0" cy="12" rx="3" ry="1.5" fill="#3a2010"/>
+  </g>
+
+  <!-- 少女金袍（纹样层） -->
+  <g clip-path="url(#robeClip)">
+    <rect x="110" y="55" width="100" height="120" fill="#c8a84e"/>
+    <rect x="110" y="55" width="100" height="120" fill="url(#spiralPattern)"/>
+    <rect x="110" y="55" width="100" height="120" fill="url(#eyePattern)" opacity="0.6"/>
+    <!-- 袍上眼形纹样（部分会眨） -->
+    <g opacity="0.8">
+      <ellipse cx="135" cy="80" rx="7" ry="4" fill="none" stroke="#6b4e10" stroke-width="1.2"/>
+      <circle cx="135" cy="80" r="2.5" fill="#3a2008"/>
+      <circle cx="135" cy="80" r="1" fill="#f5e6a0"/>
+      <ellipse cx="170" cy="95" rx="7" ry="4" fill="none" stroke="#6b4e10" stroke-width="1.2"/>
+      <circle cx="170" cy="95" r="2.5" fill="#3a2008"/>
+      <circle cx="170" cy="95" r="1" fill="#f5e6a0"/>
+      <ellipse cx="150" cy="120" rx="7" ry="4" fill="none" stroke="#6b4e10" stroke-width="1.2"/>
+      <circle cx="150" cy="120" r="2.5" fill="#3a2008"/>
+      <circle cx="150" cy="120" r="1" fill="#f5e6a0"/>
+      <ellipse cx="180" cy="130" rx="7" ry="4" fill="none" stroke="#6b4e10" stroke-width="1.2"/>
+      <circle cx="180" cy="130" r="2.5" fill="#3a2008"/>
+      <circle cx="180" cy="130" r="1" fill="#f5e6a0"/>
+    </g>
+  </g>
+
+  <!-- 写实的脸与手 -->
+  <ellipse cx="160" cy="48" rx="14" ry="17" fill="url(#skinGrad)"/>
+  <ellipse cx="160" cy="52" rx="10" ry="12" fill="#f0c8a0" opacity="0.5"/>
+  <!-- 眼睛 -->
+  <ellipse cx="154" cy="46" rx="3" ry="2" fill="#2a1008"/>
+  <ellipse cx="166" cy="46" rx="3" ry="2" fill="#2a1008"/>
+  <circle cx="154" cy="46" r="1.2" fill="#4a2010"/>
+  <circle cx="166" cy="46" r="1.2" fill="#4a2010"/>
+  <circle cx="154" cy="45.5" r="0.5" fill="white" opacity="0.8"/>
+  <circle cx="166" cy="45.5" r="0.5" fill="white" opacity="0.8"/>
+  <!-- 眉毛 -->
+  <path d="M150,42 Q154,40 158,42" fill="none" stroke="#2a1008" stroke-width="1"/>
+  <path d="M162,42 Q166,40 170,42" fill="none" stroke="#2a1008" stroke-width="1"/>
+  <!-- 鼻子 -->
+  <path d="M160,47 Q158,52 160,54" fill="none" stroke="#d4a080" stroke-width="0.8"/>
+  <!-- 嘴唇 -->
+  <path d="M155,57 Q160,60 165,57" fill="none" stroke="#c08060" stroke-width="1.2"/>
+  <path d="M155,57 Q160,55 165,57" fill="#d49070" opacity="0.6"/>
+  <!-- 手 -->
+  <ellipse cx="140" cy="100" rx="8" ry="5" fill="url(#skinGrad)" transform="rotate(-15, 140, 100)"/>
+  <ellipse cx="180" cy="105" rx="8" ry="5" fill="url(#skinGrad)" transform="rotate(10, 180, 105)"/>
+
+  <!-- 花冠 -->
+  <g transform="translate(160, 32)">
+    <circle cx="-8" cy="-3" r="4" fill="#d4a040"/>
+    <circle cx="-3" cy="-6" r="3.5" fill="#e8c860"/>
+    <circle cx="3" cy="-6" r="3.5" fill="#d4a040"/>
+    <circle cx="8" cy="-3" r="4" fill="#e8c860"/>
+    <circle cx="-5" cy="-1" r="2.5" fill="#c08030"/>
+    <circle cx="5" cy="-1" r="2.5" fill="#c08030"/>
+    <circle cx="0" cy="-4" r="2" fill="#f0d870"/>
+  </g>
+
+  <!-- 金袖 -->
+  <ellipse cx="135" cy="85" rx="12" ry="18" fill="#c8a84e" opacity="0.8" transform="rotate(-20, 135, 85)"/>
+  <ellipse cx="185" cy="90" rx="12" ry="18" fill="#c8a84e" opacity="0.8" transform="rotate(15, 185, 90)"/>
+
+  <!-- 金杯 -->
+  <g transform="translate(195, 110)">
+    <path d="M-6,0 L-5,-12 L5,-12 L6,0 Z" fill="#c8a84e" stroke="#8b6914" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-12" rx="5" ry="2" fill="#e8d48b" stroke="#8b6914" stroke-width="0.8"/>
+    <rect x="-2" y="0" width="4" height="3" fill="#8b6914"/>
+    <ellipse cx="0" cy="3" rx="5" ry="1.5" fill="#8b6914"/>
+  </g>
+
+  <!-- 金色热气 -->
+  <g opacity="0.3">
+    <path d="M140,30 Q145,20 140,10" fill="none" stroke="#f5e6a0" stroke-width="1.5"/>
+    <path d="M160,28 Q165,18 160,8" fill="none" stroke="#f5e6a0" stroke-width="1.5"/>
+    <path d="M180,30 Q185,20 180,10" fill="none" stroke="#f5e6a0" stroke-width="1.5"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="140" width="80" height="40" fill="url(#goldBg)" opacity="0.4"/>
+  <rect x="260" y="150" width="60" height="30" fill="#1a1008" opacity="0.3"/>
+</svg>

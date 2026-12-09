@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8c4c9"/>
+      <stop offset="45%" stop-color="#d9d2c0"/>
+      <stop offset="100%" stop-color="#c9b99a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9aa8a5"/>
+      <stop offset="40%" stop-color="#7d8f8c"/>
+      <stop offset="100%" stop-color="#5d6e6b"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8d2c0"/>
+      <stop offset="60%" stop-color="#b8b0a0"/>
+      <stop offset="100%" stop-color="#8a8272"/>
+    </linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4b8a4"/>
+      <stop offset="50%" stop-color="#d8cbb5"/>
+      <stop offset="100%" stop-color="#a89880"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <filter id="softer">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <pattern id="brush1" width="3" height="3" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#e8e0d0" opacity="0.5"/>
+    </pattern>
+    <pattern id="brush2" width="5" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="2" height="1.5" fill="#c0b8a8" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 碎光云层 -->
+  <g filter="url(#softer)" opacity="0.7">
+    <ellipse cx="70" cy="35" rx="55" ry="12" fill="#e8e2d2"/>
+    <ellipse cx="180" cy="28" rx="70" ry="14" fill="#efe8d8" opacity="0.8"/>
+    <ellipse cx="270" cy="40" rx="50" ry="10" fill="#ddd5c4"/>
+  </g>
+  <g filter="url(#soft)" opacity="0.6">
+    <ellipse cx="120" cy="30" rx="35" ry="8" fill="#f5efe2"/>
+    <ellipse cx="230" cy="22" rx="40" ry="9" fill="#f2ecdc"/>
+  </g>
+
+  <!-- 远景建筑群 -->
+  <g opacity="0.55" filter="url(#soft)">
+    <rect x="10" y="70" width="28" height="55" fill="#a8a090"/>
+    <rect x="38" y="60" width="20" height="65" fill="#b0a898"/>
+    <rect x="58" y="75" width="30" height="50" fill="#9a9284"/>
+    <rect x="88" y="55" width="22" height="70" fill="#a49c8c"/>
+    <rect x="220" y="65" width="25" height="60" fill="#a09888"/>
+    <rect x="245" y="58" width="18" height="67" fill="#b8b0a0"/>
+    <rect x="263" y="72" width="35" height="53" fill="#a8a090"/>
+  </g>
+
+  <!-- 中景穹顶建筑 -->
+  <g>
+    <rect x="105" y="62" width="55" height="58" fill="url(#facade)"/>
+    <rect x="112" y="68" width="12" height="18" fill="#7a7262" opacity="0.7"/>
+    <rect x="130" y="68" width="12" height="18" fill="#7a7262" opacity="0.7"/>
+    <rect x="148" y="68" width="8" height="18" fill="#7a7262" opacity="0.6"/>
+    <path d="M105 62 Q132 20 160 62 Z" fill="url(#dome)"/>
+    <circle cx="132" cy="38" r="4" fill="#d8d0bc" opacity="0.8"/>
+    <rect x="130" y="30" width="4" height="10" fill="#c8c0ac"/>
+    <circle cx="132" cy="28" r="2" fill="#e8e0cc"/>
+  </g>
+
+  <!-- 右侧钟楼 -->
+  <g>
+    <rect x="195" y="48" width="18" height="72" fill="#c0b8a4"/>
+    <rect x="193" y="42" width="22" height="8" fill="#b0a890"/>
+    <rect x="200" y="34" width="8" height="10" fill="#c8c0ac"/>
+    <path d="M196 34 L204 24 L212 34 Z" fill="#b8b0a0"/>
+    <rect x="198" y="52" width="12" height="10" fill="#8a8272" opacity="0.7"/>
+  </g>
+
+  <!-- 水面 -->
+  <rect x="0" y="118" width="320" height="62" fill="url(#water)"/>
+
+  <!-- 水面碎光 -->
+  <g filter="url(#soft)" opacity="0.65">
+    <line x1="30" y1="125" x2="55" y2="125" stroke="#d8d0bc" stroke-width="1.5"/>
+    <line x1="80" y1="132" x2="110" y2="132" stroke="#c8c0ac" stroke-width="1"/>
+    <line x1="140" y1="128" x2="175" y2="128" stroke="#ddd5c0" stroke-width="1.8"/>
+    <line x1="200" y1="135" x2="230" y2="135" stroke="#c0b8a4" stroke-width="1"/>
+    <line x1="250" y1="126" x2="290" y2="126" stroke="#d0c8b4" stroke-width="1.5"/>
+    <line x1="50" y1="140" x2="80" y2="140" stroke="#b8b0a0" stroke-width="0.8"/>
+    <line x1="160" y1="142" x2="200" y2="142" stroke="#c8c0ac" stroke-width="1"/>
+    <line x1="15" y1="150" x2="45" y2="150" stroke="#a8a090" stroke-width="0.7"/>
+    <line x1="220" y1="148" x2="260" y2="148" stroke="#b0a898" stroke-width="0.9"/>
+  </g>
+
+  <!-- 水面建筑倒影 -->
+  <g opacity="0.3" filter="url(#softer)">
+    <rect x="105" y="122" width="55" height="30" fill="#8a8272"/>
+    <rect x="195" y="122" width="18" height="28" fill="#8a8272"/>
+    <path d="M105 122 Q132 100 160 122 Z" fill="#9a9284"/>
+  </g>
+
+  <!-- 贡多拉剪影 -->
+  <g>
+    <path d="M55 128 Q75 118 115 128 Q100 136 70 136 Q58 132 55 128 Z" fill="#3a3430"/>
+    <path d="M75 118 Q78 112 80 118" fill="none" stroke="#3a3430" stroke-width="1.5"/>
+    <circle cx="80" cy="111" r="2" fill="#3a3430"/>
+    <path d="M95 126 Q98 122 100 126" fill="none" stroke="#3a3430" stroke-width="1.2"/>
+  </g>
+  <g>
+    <path d="M230 134 Q250 126 285 134 Q270 140 245 140 Q235 138 230 134 Z" fill="#2e2a26"/>
+    <path d="M250 126 Q253 121 255 126" fill="none" stroke="#2e2a26" stroke-width="1.2"/>
+    <circle cx="255" cy="120" r="1.5" fill="#2e2a26"/>
+  </g>
+
+  <!-- 小人物剪影 -->
+  <g fill="#3a3430" opacity="0.8">
+    <circle cx="45" cy="126" r="2"/>
+    <rect x="43" y="128" width="4" height="7" rx="1"/>
+    <circle cx="270" cy="132" r="1.8"/>
+    <rect x="268.2" y="134" width="3.6" height="6" rx="0.8"/>
+  </g>
+
+  <!-- 笔触纹理层 -->
+  <rect width="320" height="180" fill="url(#brush1)" opacity="0.4"/>
+  <rect width="320" height="180" fill="url(#brush2)" opacity="0.3"/>
+
+  <!-- 暗角遮罩 -->
+  <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.7">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#2a2520" stop-opacity="0.25"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+</svg>

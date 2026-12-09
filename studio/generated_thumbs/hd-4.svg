@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="paper" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#faf6ee"/>
+      <circle cx="1" cy="1" r="0.4" fill="#e8e0d0" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸张背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+  <rect width="320" height="180" fill="#f7f2e9" opacity="0.7"/>
+
+  <!-- 竖向分格线 - 手绘风格 -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round">
+    <line x1="40" y1="0" x2="40" y2="180" opacity="0.25"/>
+    <line x1="280" y1="0" x2="280" y2="180" opacity="0.25"/>
+    <line x1="40" y1="60" x2="280" y2="60" opacity="0.3" stroke-dasharray="4 3"/>
+    <line x1="40" y1="120" x2="280" y2="120" opacity="0.3" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- 第1格：豆人站立 -->
+  <g transform="translate(160, 28)" filter="url(#rough)">
+    <ellipse cx="0" cy="0" rx="14" ry="16" fill="#1a1a1a"/>
+    <circle cx="-5" cy="-4" r="2.2" fill="white"/>
+    <circle cx="5" cy="-4" r="2.2" fill="white"/>
+    <path d="M-4,4 Q0,8 4,4" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <line x1="-8" y1="14" x2="-14" y2="24" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="8" y1="14" x2="14" y2="24" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-6" y1="-12" x2="-12" y2="-20" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="6" y1="-12" x2="12" y2="-20" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第1格箭头与关键物 -->
+  <g filter="url(#rough)">
+    <path d="M195,35 L225,20" stroke="#e8641b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <polygon points="225,18 218,22 224,26" fill="#e8641b"/>
+    <rect x="228" y="12" width="18" height="14" rx="2" fill="none" stroke="#e8641b" stroke-width="2.5" transform="rotate(5 237 19)"/>
+    <text x="237" y="23" font-family="Comic Sans MS, cursive" font-size="9" fill="#e8641b" text-anchor="middle" font-weight="bold" transform="rotate(5 237 19)">★</text>
+  </g>
+
+  <!-- 第2格：豆人伸手 -->
+  <g transform="translate(160, 88)" filter="url(#rough)">
+    <ellipse cx="0" cy="0" rx="13" ry="15" fill="#1a1a1a"/>
+    <circle cx="-4.5" cy="-4" r="2" fill="white"/>
+    <circle cx="4.5" cy="-4" r="2" fill="white"/>
+    <path d="M-3,5 Q0,8.5 3,5" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <line x1="-7" y1="13" x2="-13" y2="22" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="7" y1="13" x2="13" y2="22" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M6,-10 Q16,-18 22,-24" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <line x1="-6" y1="-11" x2="-11" y2="-18" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第2格箭头与关键物 -->
+  <g filter="url(#rough)">
+    <path d="M125,80 L100,70" stroke="#e8641b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <polygon points="100,68 108,70 102,74" fill="#e8641b"/>
+    <circle cx="88" cy="68" r="10" fill="none" stroke="#e8641b" stroke-width="2.5"/>
+    <text x="88" y="72" font-family="Comic Sans MS, cursive" font-size="10" fill="#e8641b" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- 第3格：豆人欢呼 -->
+  <g transform="translate(160, 148)" filter="url(#rough)">
+    <ellipse cx="0" cy="0" rx="13" ry="15" fill="#1a1a1a"/>
+    <circle cx="-4.5" cy="-5" r="2.2" fill="white"/>
+    <circle cx="4.5" cy="-5" r="2.2" fill="white"/>
+    <path d="M-4,3 Q0,8 4,3" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <line x1="-6" y1="14" x2="-12" y2="24" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="6" y1="14" x2="12" y2="24" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-5,-13 Q-14,-24 -8,-28" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M5,-13 Q14,-24 8,-28" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 第3格箭头与关键物 -->
+  <g filter="url(#rough)">
+    <path d="M195,142 L225,130" stroke="#e8641b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <polygon points="225,128 218,132 224,136" fill="#e8641b"/>
+    <polygon points="238,126 244,118 250,126 246,134" fill="none" stroke="#e8641b" stroke-width="2.5"/>
+    <path d="M241,124 L247,130" stroke="#e8641b" stroke-width="1.5"/>
+  </g>
+
+  <!-- 底部短箭头标注 -->
+  <g filter="url(#rough)" stroke="#e8641b" stroke-width="2" fill="none">
+    <path d="M50,170 L65,170" stroke-linecap="round"/>
+    <polygon points="65,168 58,170 65,172" fill="#e8641b"/>
+    <text x="70" y="174" font-family="Comic Sans MS, cursive" font-size="9" fill="#2a2a2a">步骤1</text>
+    
+    <path d="M130,170 L145,170" stroke-linecap="round"/>
+    <polygon points="145,168 138,170 145,172" fill="#e8641b"/>
+    <text x="150" y="174" font-family="Comic Sans MS, cursive" font-size="9" fill="#2a2a2a">步骤2</text>
+    
+    <path d="M215,170 L230,170" stroke-linecap="round"/>
+    <polygon points="230,168 223,170 230,172" fill="#e8641b"/>
+    <text x="235" y="174" font-family="Comic Sans MS, cursive" font-size="9" fill="#2a2a2a">步骤3</text>
+  </g>
+
+  <!-- 暗角遮罩 -->
+  <rect width="320" height="180" fill="url(#vignette)" opacity="0.15"/>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </radialGradient>
+  </defs>
+</svg>

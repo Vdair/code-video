@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ad4e8"/>
+      <stop offset="55%" stop-color="#cdeaf2"/>
+      <stop offset="100%" stop-color="#f7e8c8"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b3a2a"/>
+      <stop offset="100%" stop-color="#c96b3f"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e88a3a"/>
+      <stop offset="100%" stop-color="#d95f2b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#ffd96b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffc94b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBrush" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="n" mode="multiply" result="g"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="normal"/>
+    </filter>
+  </defs>
+
+  <!-- 天空背景 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 阳光光晕 -->
+  <circle cx="250" cy="35" r="70" fill="url(#sunGlow)"/>
+  <circle cx="250" cy="35" r="18" fill="#fff3c4" opacity="0.9"/>
+
+  <!-- 远处山丘 - 干刷笔触感 -->
+  <path d="M0 125 Q40 95 80 110 Q120 80 160 100 Q200 75 240 95 Q280 78 320 100 L320 180 L0 180Z" fill="#7fb069" opacity="0.45"/>
+  <path d="M0 140 Q60 115 120 130 Q180 108 240 125 Q280 115 320 130 L320 180 L0 180Z" fill="#5d8f4e" opacity="0.55"/>
+
+  <!-- 草地前景 -->
+  <path d="M0 152 Q50 142 100 148 Q150 140 200 147 Q260 138 320 148 L320 180 L0 180Z" fill="#6da35c" opacity="0.7"/>
+  <path d="M0 162 Q70 154 140 158 Q210 152 270 157 Q300 154 320 158 L320 180 L0 180Z" fill="#4d7d3f" opacity="0.8"/>
+
+  <!-- 干刷草叶笔触 -->
+  <g stroke="#3d6b2e" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M30 158 Q28 148 32 140"/>
+    <path d="M55 155 Q53 145 57 137"/>
+    <path d="M120 154 Q118 144 122 136"/>
+    <path d="M190 153 Q188 143 192 135"/>
+    <path d="M260 155 Q258 145 262 137"/>
+    <path d="M290 157 Q288 147 292 139"/>
+  </g>
+
+  <!-- 角色 - 暖光童画半身像 -->
+  <g filter="url(#softBrush)">
+    <!-- 蓬松发团 -->
+    <ellipse cx="160" cy="68" rx="52" ry="48" fill="url(#hairGrad)"/>
+    <ellipse cx="130" cy="50" rx="30" ry="25" fill="#a84a30"/>
+    <ellipse cx="190" cy="48" rx="32" ry="28" fill="#b85a38"/>
+    <ellipse cx="160" cy="38" rx="28" ry="22" fill="#c9633d"/>
+    <!-- 飞丝发梢 -->
+    <path d="M108 66 Q95 55 88 62 Q96 48 105 52" fill="#8b3a2a" opacity="0.7"/>
+    <path d="M212 62 Q225 50 232 58 Q224 44 215 48" fill="#8b3a2a" opacity="0.7"/>
+    <path d="M125 40 Q115 28 118 20" stroke="#c96b3f" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M195 36 Q205 24 202 16" stroke="#c96b3f" stroke-width="2" fill="none" opacity="0.6"/>
+
+    <!-- 脸部 -->
+    <ellipse cx="160" cy="75" rx="34" ry="38" fill="#fce8d0"/>
+    <!-- 腮红 -->
+    <ellipse cx="140" cy="88" rx="9" ry="6" fill="#f5a88a" opacity="0.5"/>
+    <ellipse cx="180" cy="88" rx="9" ry="6" fill="#f5a88a" opacity="0.5"/>
+
+    <!-- 大虹膜眼睛 -->
+    <ellipse cx="146" cy="74" rx="10" ry="12" fill="#ffffff"/>
+    <ellipse cx="174" cy="74" rx="10" ry="12" fill="#ffffff"/>
+    <circle cx="148" cy="73" r="7.5" fill="#3a6ea5"/>
+    <circle cx="176" cy="73" r="7.5" fill="#3a6ea5"/>
+    <circle cx="149" cy="72" r="5" fill="#1e3d5e"/>
+    <circle cx="177" cy="72" r="5" fill="#1e3d5e"/>
+    <!-- 高光点 -->
+    <circle cx="151" cy="69" r="2.5" fill="#ffffff"/>
+    <circle cx="179" cy="69" r="2.5" fill="#ffffff"/>
+    <circle cx="145" cy="76" r="1.2" fill="#ffffff" opacity="0.7"/>
+    <circle cx="173" cy="76" r="1.2" fill="#ffffff" opacity="0.7"/>
+
+    <!-- 眉毛 -->
+    <path d="M137 62 Q143 58 150 60" stroke="#7a4a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M170 60 Q177 58 183 62" stroke="#7a4a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- 鼻子 -->
+    <path d="M160 78 Q158 82 161 83" stroke="#e8b890" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- 微笑嘴巴 -->
+    <path d="M151 92 Q160 100 169 92" stroke="#c45a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+    <!-- 身体/连衣裙 -->
+    <path d="M125 110 Q130 100 160 98 Q190 100 195 110 L210 155 Q200 165 160 167 Q120 165 110 155Z" fill="url(#dressGrad)"/>
+    <!-- 衣领 -->
+    <path d="M145 100 Q160 108 175 100" stroke="#f7c97b" stroke-width="2.5" fill="none"/>
+    <!-- 袖子 -->
+    <path d="M125 110 Q115 115 112 125 Q118 130 128 125" fill="#e07a2f"/>
+    <path d="M195 110 Q205 115 208 125 Q202 130 192 125" fill="#e07a2f"/>
+    <!-- 手 -->
+    <circle cx="117" cy="127" r="6" fill="#fce8d0"/>
+    <circle cx="203" cy="127" r="6" fill="#fce8d0"/>
+  </g>
+
+  <!-- 方向性水粉笔触 - 背景补色 -->
+  <g opacity="0.25" filter="url(#softBrush)">
+    <path d="M20 40 Q40 30 55 38" stroke="#e8a040" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M280 70 Q300 58 310 68" stroke="#e8a040" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M40 100 Q55 90 65 98" stroke="#c96b3f" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M270 110 Q285 100 295 108" stroke="#7fb069" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 留白纸边效果 - 左上角 -->
+  <rect x="0" y="0" width="320" height="180" fill="none" stroke="#f5f0e0" stroke-width="4" opacity="0.3"/>
+
+  <!-- 暗角遮罩 -->
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+    <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#2a1a0a" stop-opacity="0.25"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+
+  <!-- 颗粒质感 -->
+  <rect width="320" height="180" filter="url(#grain)" opacity="0.3"/>
+</svg>

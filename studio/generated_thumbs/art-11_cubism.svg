@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f0e8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#8b7355" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3d2b1f" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8dcc8" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#6b5b4a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2a1a0e" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4c4a8" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#9e8b6e" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#4a3520" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#c8b896" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#7a6a50" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#352415" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="g5" x1="30%" y1="70%" x2="70%" y2="30%">
+      <stop offset="0%" stop-color="#e0d0b0" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#8c7a5e" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#3e2a18" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="g6" x1="80%" y1="20%" x2="20%" y2="80%">
+      <stop offset="0%" stop-color="#f0e4d0" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#a09070" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2d1c0c" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="g7" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#dcc8a0" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#7d6b4e" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#4b3320" stop-opacity="0.36"/>
+    </linearGradient>
+    <linearGradient id="g8" x1="60%" y1="40%" x2="40%" y2="60%">
+      <stop offset="0%" stop-color="#c0a880" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#8e7a5c" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#3a2515" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="gDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a1008" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a0502" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 背景底色 -->
+  <rect width="320" height="180" fill="#e8dcc8"/>
+
+  <!-- 大结构面：桌面与背景分割 -->
+  <polygon points="0,90 320,80 320,180 0,180" fill="url(#g1)" filter="url(#rough)"/>
+  <polygon points="0,0 320,0 320,95 0,85" fill="url(#g2)" filter="url(#rough)"/>
+
+  <!-- 桌面放射扇面（自右下角发出） -->
+  <polygon points="280,170 320,180 320,140" fill="url(#g3)" opacity="0.7"/>
+  <polygon points="280,170 320,140 260,120" fill="url(#g4)" opacity="0.55"/>
+  <polygon points="280,170 260,120 200,100" fill="url(#g5)" opacity="0.5"/>
+  <polygon points="280,170 200,100 140,90" fill="url(#g6)" opacity="0.45"/>
+  <polygon points="280,170 140,90 80,95" fill="url(#g7)" opacity="0.4"/>
+  <polygon points="280,170 80,95 20,110" fill="url(#g8)" opacity="0.35"/>
+
+  <!-- 毕加索式双视角脸：正面与侧面叠合 -->
+  <g transform="translate(130, 55)">
+    <!-- 侧面轮廓 -->
+    <polygon points="0,0 -30,-20 -50,-10 -55,15 -40,40 -20,50 0,45" fill="url(#g1)" opacity="0.6" filter="url(#rough)"/>
+    <!-- 正面脸 -->
+    <ellipse cx="5" cy="20" rx="35" ry="45" fill="url(#g2)" opacity="0.55" filter="url(#rough)"/>
+    <!-- 正面眼 -->
+    <polygon points="-10,10 5,5 15,12 0,18" fill="url(#g3)" opacity="0.7"/>
+    <!-- 侧面眼 -->
+    <polygon points="-35,0 -25,-5 -20,5 -30,8" fill="url(#g4)" opacity="0.65"/>
+    <!-- 鼻子切面 -->
+    <polygon points="5,15 20,25 15,35 0,30" fill="url(#g5)" opacity="0.6"/>
+    <!-- 嘴切面 -->
+    <polygon points="-5,38 10,35 15,42 0,45" fill="url(#g6)" opacity="0.55"/>
+  </g>
+
+  <!-- 窗格碎面（左上） -->
+  <polygon points="20,10 60,5 65,40 25,45" fill="url(#g3)" opacity="0.5" filter="url(#rough)"/>
+  <polygon points="60,5 100,8 95,42 65,40" fill="url(#g4)" opacity="0.45" filter="url(#rough)"/>
+  <polygon points="20,45 65,40 60,75 25,70" fill="url(#g5)" opacity="0.4" filter="url(#rough)"/>
+  <polygon points="65,40 95,42 90,72 60,75" fill="url(#g6)" opacity="0.38" filter="url(#rough)"/>
+
+  <!-- 报纸/文字碎片 -->
+  <polygon points="200,100 240,95 245,115 205,118" fill="url(#g7)" opacity="0.5" filter="url(#rough)"/>
+  <polygon points="240,95 270,98 268,112 245,115" fill="url(#g8)" opacity="0.45" filter="url(#rough)"/>
+  <text x="208" y="112" font-family="serif" font-size="8" fill="#3d2b1f" opacity="0.7" transform="rotate(-3, 220, 108)">CAFÉ</text>
+
+  <!-- 随机三角切面（散布） -->
+  <polygon points="50,130 80,125 65,150" fill="url(#g1)" opacity="0.4"/>
+  <polygon points="160,140 190,135 175,155" fill="url(#g2)" opacity="0.38"/>
+  <polygon points="100,60 130,55 115,75" fill="url(#g3)" opacity="0.35"/>
+  <polygon points="250,50 280,45 265,65" fill="url(#g4)" opacity="0.33"/>
+  <polygon points="180,30 210,25 195,45" fill="url(#g5)" opacity="0.36"/>
+  <polygon points="30,80 55,75 42,95" fill="url(#g6)" opacity="0.34"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="120" width="80" height="60" fill="url(#gDark)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f3ee"/>
+      <stop offset="100%" stop-color="#ece7df"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="160" cy="158" rx="105" ry="8" fill="#00000010"/>
+
+  <!-- 人物：大圆头 + 极细四肢 + 珊瑚红焦点，倾斜失衡姿态 —— 单脚踮起抓气球 -->
+  <g filter="url(#rough)">
+    <!-- 左腿（细石墨，向后蹬） -->
+    <path d="M148 145 L118 152 L108 158" stroke="#3a3a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- 右腿（细石墨，踮脚支点） -->
+    <path d="M155 146 L168 156 L170 162" stroke="#3a3a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <!-- 左臂（细石墨，向后摆平衡） -->
+    <path d="M145 120 L112 132 L96 128" stroke="#3a3a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- 右臂（细石墨，向上抓气球） -->
+    <path d="M158 118 L190 96 L208 80" stroke="#3a3a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- 身体（细石墨躯干，微微倾斜） -->
+    <path d="M148 142 L152 118" stroke="#3a3a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+
+    <!-- 大圆头 -->
+    <circle cx="152" cy="104" r="26" fill="#f5f0e8" stroke="#3a3a3a" stroke-width="1.8"/>
+
+    <!-- 两道竖眼（极简石墨） -->
+    <line x1="145" y1="100" x2="145" y2="112" stroke="#3a3a3a" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="159" y1="100" x2="159" y2="112" stroke="#3a3a3a" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 珊瑚红焦点：气球 -->
+    <ellipse cx="212" cy="72" rx="16" ry="20" fill="#e85d45" stroke="#c94430" stroke-width="1.2"/>
+    <path d="M211 92 L208 80" stroke="#3a3a3a" stroke-width="0.8" fill="none"/>
+    <!-- 气球高光 -->
+    <ellipse cx="206" cy="64" rx="4" ry="6" fill="#ffffff" opacity="0.45" transform="rotate(-20 206 64)"/>
+  </g>
+
+  <!-- 第二个人物：远处小圆头，坐姿后仰 -->
+  <g filter="url(#rough)" opacity="0.7">
+    <circle cx="72" cy="128" r="14" fill="#f5f0e8" stroke="#3a3a3a" stroke-width="1.4"/>
+    <line x1="67" y1="125" x2="67" y2="133" stroke="#3a3a3a" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="76" y1="125" x2="76" y2="133" stroke="#3a3a3a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M72 142 L72 150" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
+    <path d="M72 150 L62 156" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
+    <path d="M72 150 L82 156" stroke="#3a3a3a" stroke-width="1.2" fill="none"/>
+    <!-- 小红点 -->
+    <circle cx="58" cy="122" r="3" fill="#e85d45" opacity="0.8"/>
+  </g>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect width="120" height="70" x="0" y="110" fill="url(#shade)"/>
+</svg>

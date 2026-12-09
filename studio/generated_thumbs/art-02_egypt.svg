@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4b98c"/>
+      <stop offset="40%" stop-color="#c8a86e"/>
+      <stop offset="100%" stop-color="#b8945a"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5" gradientUnits="objectBoundingBox" spreadMethod="pad">
+      <stop offset="0%" stop-color="#e8a020"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="goldChair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a017"/>
+      <stop offset="100%" stop-color="#a07c10"/>
+    </linearGradient>
+    <pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.4" fill="#000" opacity="0.08"/>
+      <circle cx="2.5" cy="2" r="0.3" fill="#fff" opacity="0.05"/>
+    </pattern>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="blended"/>
+      <feComponentTransfer in="blended">
+        <feFuncA type="linear" slope="0.95"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- 灰泥墙背景 -->
+  <rect width="320" height="180" fill="url(#wall)"/>
+
+  <!-- 顶部彩块边框 -->
+  <rect x="0" y="0" width="320" height="8" fill="#1a6b5a"/>
+  <rect x="0" y="8" width="320" height="3" fill="#e8a020"/>
+  <rect x="0" y="11" width="320" height="3" fill="#c0392b"/>
+
+  <!-- 底部多层饰带 -->
+  <rect x="0" y="160" width="320" height="12" fill="#1a6b5a"/>
+  <rect x="0" y="172" width="320" height="4" fill="#e8a020"/>
+  <rect x="0" y="176" width="320" height="4" fill="#c0392b"/>
+
+  <!-- 左侧象形文字栏 -->
+  <rect x="8" y="20" width="28" height="138" fill="#e8dcc0" opacity="0.5" rx="2"/>
+  <g fill="#5a3a1a" opacity="0.7">
+    <path d="M14 30l4-4h6l4 4h6l-4 4h-6z"/>
+    <circle cx="20" cy="42" r="3" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
+    <path d="M14 52h12v4h-8v6h8v4h-12z"/>
+    <path d="M16 70l3-3 3 3-3 3z"/>
+    <path d="M14 82h10v2h-10zM14 86h8v2h-8zM14 90h10v2h-10z"/>
+    <path d="M18 100c-2-2-2-5 0-7 2 2 2 5 0 7z"/>
+    <path d="M14 112l5-6 5 6-5 6z"/>
+    <path d="M14 126h12v3h-12zM14 131h8v3h-8z"/>
+    <path d="M16 140l3-3 3 3-3 3z"/>
+    <path d="M14 152h10v2h-10zM14 156h6v2h-6z"/>
+  </g>
+
+  <!-- 右侧象形文字栏 -->
+  <rect x="284" y="20" width="28" height="138" fill="#e8dcc0" opacity="0.5" rx="2"/>
+  <g fill="#5a3a1a" opacity="0.7">
+    <path d="M290 30l4-4h6l4 4h6l-4 4h-6z"/>
+    <circle cx="296" cy="42" r="3" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
+    <path d="M290 52h12v4h-8v6h8v4h-12z"/>
+    <path d="M292 70l3-3 3 3-3 3z"/>
+    <path d="M290 82h10v2h-10zM290 86h8v2h-8zM290 90h10v2h-10z"/>
+    <path d="M294 100c-2-2-2-5 0-7 2 2 2 5 0 7z"/>
+    <path d="M290 112l5-6 5 6-5 6z"/>
+    <path d="M290 126h12v3h-12zM290 131h8v3h-8z"/>
+    <path d="M292 140l3-3 3 3-3 3z"/>
+    <path d="M290 152h10v2h-10zM290 156h6v2h-6z"/>
+  </g>
+
+  <!-- 窗框（阿顿日盘） -->
+  <rect x="120" y="18" width="80" height="50" fill="#8b5a2b" stroke="#5a3a1a" stroke-width="2"/>
+  <rect x="124" y="22" width="72" height="42" fill="#f5edd8" stroke="#c8a86e" stroke-width="1.5"/>
+  <circle cx="160" cy="43" r="10" fill="url(#sunGlow)" stroke="#c0392b" stroke-width="1.5"/>
+  <!-- 圣蛇 -->
+  <path d="M160 33c-2-4 2-6 0-10" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <circle cx="160" cy="22" r="1.5" fill="#c0392b"/>
+
+  <!-- 阿顿光线与小手 -->
+  <g stroke="#e8a020" stroke-width="1.2" fill="none">
+    <line x1="145" y1="48" x2="135" y2="65"/>
+    <line x1="175" y1="48" x2="185" y2="65"/>
+    <line x1="160" y1="53" x2="160" y2="72"/>
+    <line x1="150" y1="50" x2="142" y2="75"/>
+    <line x1="170" y1="50" x2="178" y2="75"/>
+  </g>
+  <!-- 光线末端小手 -->
+  <g fill="#e8a020">
+    <path d="M133 63l-3-1-1 3 4-2z"/>
+    <path d="M187 63l3-1 1 3-4-2z"/>
+    <path d="M158 70l-2-1-1 2 3-1z"/>
+    <path d="M140 73l-3-1-1 3 4-2z"/>
+    <path d="M180 73l3-1 1 3-4-2z"/>
+  </g>
+
+  <!-- 供桌 -->
+  <rect x="100" y="140" width="120" height="6" fill="#8b5a2b" stroke="#5a3a1a" stroke-width="1.5"/>
+  <rect x="108" y="146" width="6" height="14" fill="#8b5a2b"/>
+  <rect x="206" y="146" width="6" height="14" fill="#8b5a2b"/>
+
+  <!-- 供品：面包、鱼、水果 -->
+  <ellipse cx="130" cy="136" rx="10" ry="4" fill="#e8dcc0" stroke="#5a3a1a" stroke-width="1"/>
+  <path d="M125 134l2-3 2 3" fill="none" stroke="#5a3a1a" stroke-width="0.8"/>
+  <ellipse cx="160" cy="137" rx="8" ry="3" fill="#7a9c6a" stroke="#5a3a1a" stroke-width="1"/>
+  <circle cx="185" cy="136" r="4" fill="#c0392b"/>
+  <circle cx="193" cy="137" r="3" fill="#e8a020"/>
+
+  <!-- 陶罐×3 -->
+  <g>
+    <path d="M80 130c0-8 10-8 10 0v14h-10z" fill="#c0392b" stroke="#5a3a1a" stroke-width="1.2"/>
+    <path d="M82 130h6" stroke="#5a3a1a" stroke-width="1.5"/>
+    <path d="M92 128c0-6 8-6 8 0v12h-8z" fill="#1a6b5a" stroke="#5a3a1a" stroke-width="1.2"/>
+    <path d="M94 128h4" stroke="#5a3a1a" stroke-width="1.5"/>
+    <path d="M104 131c0-7 9-7 9 0v13h-9z" fill="#d4a017" stroke="#5a3a1a" stroke-width="1.2"/>
+    <path d="M106 131h5" stroke="#5a3a1a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 金椅 -->
+  <g>
+    <rect x="220" y="120" width="40" height="5" fill="url(#goldChair)" stroke="#5a3a1a" stroke-width="1.5"/>
+    <rect x="225" y="125" width="30" height="15" fill="url(#goldChair)" stroke="#5a3a1a" stroke-width="1.2"/>
+    <rect x="218" y="125" width="5" height="20" fill="#a07c10" stroke="#5a3a1a" stroke-width="1"/>
+    <rect x="257" y="125" width="5" height="20" fill="#a07c10" stroke="#5a3a1a" stroke-width="1"/>
+    <rect x="222" y="118" width="36" height="4" fill="#d4a017" stroke="#5a3a1a" stroke-width="1"/>
+    <path d="M222 118l18-8 18 8" fill="none" stroke="#5a3a1a" stroke-width="1.2"/>
+  </g>
+
+  <!-- 蓝碗 -->
+  <path d="M240 148c0-4 12-4 12 0v4h-12z" fill="#2a6b8a" stroke="#5a3a1a" stroke-width="1.2"/>
+
+  <!-- 圣甲虫推日球 -->
+  <g transform="translate(60,115)">
+    <circle cx="30" cy="-8" r="8" fill="#e8a020" stroke="#c0392b" stroke-width="1.5"/>
+    <ellipse cx="8" cy="0" rx="8" ry="5" fill="#1a1a1a" stroke="#5a3a1a" stroke-width="1"/>
+    <ellipse cx="2" cy="-2" rx="3" ry="2" fill="#1a1a1a"/>
+    <path d="M14-2l3-3 3 3" fill="none" stroke="#5a3a1a" stroke-width="0.8"/>
+    <line x1="0" y1="0" x2="-5" y2="2" stroke="#1a1a1a" stroke-width="1.5"/>
+    <line x1="0" y1="2" x2="-5" y2="4" stroke="#1a1a1a" stroke-width="1.5"/>
+    <line x1="16" y1="0" x2="21" y2="2" stroke="#1a1a1a" stroke-width="1.5"/>
+    <line x1="16" y1="2" x2="21" y2="4" stroke="#1a1a1a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 水纹象形字 -->
+  <g fill="none" stroke="#1a6b5a" stroke-width="1.2" opacity="0.8">
+    <path d="M44 154h6M54 154h6M64 154h6"/>
+    <path d="M44 158h4M50 158h4M56 158h4"/>
+  </g>
+
+  <!-- 埃及程式人物：侧脸正面眼 -->
+  <g transform="translate(108,72)">
+    <!-- 身体（侧身） -->
+    <path d="M18 0c-6 0-10 5-10 12v14c0 5 4 8 9 8h4c5 0 9-3 9-8V12c0-7-4-12-10-12z" fill="#d4a017" stroke="#5a3a1a" stroke-width="1.5"/>
+    <!-- 头（侧脸） -->
+    <path d="M14-14c0-8 6-14 14-14s14 6 14 14v4c0 4-3 7-7 7h-14c-4 0-7-3-7-7z" fill="#e8c89a" stroke="#5a3a1a" stroke-width="1.5"/>
+    <!-- 正面眼睛 -->
+    <path d="M22-8l4-3 4 3-4 3z" fill="#fff" stroke="#5a3a1a" stroke-width="0.8"/>
+    <circle cx="26" cy="-6" r="1.5" fill="#1a1a1a"/>
+    <!-- 眉毛 -->
+    <path d="M20-11c2-2 6-2 8 0" fill="none" stroke="#5a3a1a" stroke-width="1"/>
+    <!-- 头饰 -->
+    <path d="M14-14h28v-4c0-3-2-5-5-5h-18c-3 0-5 2-5 5z" fill="#c0392b" stroke="#5a3a1a" stroke-width="1"/>
+    <rect x="12" y="-26" width="32" height="4" fill="#e8a020" stroke="#5a3a1a" stroke-width="0.8"/>
+    <!-- 项圈 -->
+    <path d="M14 2h28l-3 5h-22z" fill="#1a6b5a" stroke="#5a3a1a" stroke-width="0.8"/>
+    <!-- 手臂（前伸持安卡） -->
+    <path d="M28 6c8-2 16-2 20 4" fill="none" stroke="#e8c89a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 6c8-2 16-2 20 4" fill="none" stroke="#5a3a1a" stroke-width="1" stroke-dasharray="2 2"/>
+    <!-- 安卡 -->
+    <g transform="translate(48,10)">
+      <circle cx="0" cy="-4" r="3" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+      <line x1="0" y1="-1" x2="0" y2="8" stroke="#d4a017" stroke-width="1.5"/>
+      <line x1="-4" y1="4" x2="4" y2="4" stroke="#d4a017" stroke-width="1.5"/>
+    </g>
+    <!-- 腿部 -->
+    <path d="M16 34v14M28 34v14" stroke="#e8c89a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 34v14M28 34v14" stroke="#5a3a1a" stroke-width="0.8" stroke-dasharray="2 2"/>
+    <!-- 脚 -->
+    <path d="M12 48h8M24 48h8" stroke="#e8c89a" stroke-width="3"/>
+  </g>
+
+  <!-- 猫（埃及猫神风格） -->
+  <g transform="translate(220,105)">
+    <path d="M0 0c-4-6-2-12 3-14 4-2 9 0 11 4 2-4 7-6 11-4 5 2 7 8 3 14v8H0z" fill="#1a1a1a" stroke="#5a3a1a" stroke-width="1.2"/>
+    <path d="M3-12l-4-6M25-12l4-6" stroke="#1a1a1a" stroke-width="1.5"/>
+    <circle cx="10" cy="-6" r="2" fill="#e8a020"/>
+    <circle cx="18" cy="-6" r="2" fill="#e8a020"/>
+    <path d="M8-2c2 2 4 2 6 0M14-2c2 2 4 2 6 0" stroke="#e8a020" stroke-width="0.8" fill="none"/>
+    <path d="M10 8h8" stroke="#e8a020" stroke-width="1.2"/>
+  </g>
+
+  <!-- 斑驳表面 -->
+  <rect width="320" height="180" fill="url(#grain)" filter="url(#rough)" opacity="0.6"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#3a2010" stop-opacity="0.35"/>
+  </linearGradient>
+  <rect x="0" y="100" width="320" height="80" fill="url(#vignette)"/>
+</svg>

@@ -752,6 +752,7 @@ Before writing any scene code, classify the user's scenario using this table and
 | **技术架构 / 数学公式 / 边画边讲白板** | `animation` | `excalidraw-whiteboard` / `minimalist-diagram` + `simon-skills/whiteboard-video` | 铅笔跟随笔尖逐笔画框/箭头/圆圈 + 贴纸擦出 |
 | **商业调查长片 / 消费拆解 / 账目对比** | `investigation-longform` | `vox-editorial` + `simon-skills/investigation-video` | 事实台账、公告逐句刷绿、账目拆解 MG + 多平台封面文案 |
 | **立体折纸 / 微距微缩世界 / 3D 绘本弹出** | `animation` | `popup-papercraft` + `papercraft` (`paperkit-3d.js`) | Three.js 哑光卡纸、地面铰链立起、柔和彩色投影、移轴微距运镜 |
+| **定格动画短片（黏土/毛毡/木偶/钩针/铁皮/拼布）** | `stop-motion` | `stop-motion-clay` + `lemo-animi`（8 大材质包） | 生图出动作序列帧 + 代码一拍二定格切片驱动 + 接触投影 |
 | **企业汇报 / 投资人路演 / 正式宣传** | `animated-explainer` | `clean-professional` / `premium-minimalist` | 干净留白、结构化图表与克制推进动效 |
 | **热点快评 / 短视频强情绪钩子 (9:16/16:9)** | `animation` | `flat-motion-graphics` | 2秒微节拍、连续相机推拉、大字快闪 + 节拍音效 |
 

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4a574"/>
+      <stop offset="45%" stop-color="#c98d5f"/>
+      <stop offset="100%" stop-color="#8b5e3c"/>
+    </linearGradient>
+    <linearGradient id="skinWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c8a0"/>
+      <stop offset="60%" stop-color="#e8b88a"/>
+      <stop offset="100%" stop-color="#d9a070"/>
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6b8a"/>
+      <stop offset="50%" stop-color="#3d5a75"/>
+      <stop offset="100%" stop-color="#2c4358"/>
+    </linearGradient>
+    <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d4a0"/>
+      <stop offset="100%" stop-color="#c9a86a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.6" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffe8c0" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#e8b878" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8b5e3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="brushTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="dappled" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="10" r="4" fill="#e8c080" opacity="0.25"/>
+      <circle cx="22" cy="18" r="3" fill="#f0d8a8" opacity="0.18"/>
+      <circle cx="15" cy="5" r="2.5" fill="#d4a060" opacity="0.2"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+  <rect width="320" height="180" fill="url(#glow)"/>
+  <rect width="320" height="180" fill="url(#dappled)"/>
+
+  <!-- 远景树丛 -->
+  <g filter="url(#softBlur)" opacity="0.7">
+    <ellipse cx="40" cy="95" rx="45" ry="40" fill="#6b7a3a"/>
+    <ellipse cx="90" cy="88" rx="50" ry="45" fill="#7a8a45"/>
+    <ellipse cx="250" cy="92" rx="55" ry="42" fill="#5e6e35"/>
+    <ellipse cx="300" cy="100" rx="40" ry="38" fill="#6b7a3a"/>
+    <ellipse cx="160" cy="80" rx="70" ry="40" fill="#7a8a45" opacity="0.5"/>
+  </g>
+
+  <!-- 远景光斑 -->
+  <g filter="url(#softBlur)" opacity="0.5">
+    <circle cx="200" cy="70" r="18" fill="#f0d8a0"/>
+    <circle cx="120" cy="60" r="12" fill="#e8c880"/>
+    <circle cx="260" cy="75" r="10" fill="#f0d8a0"/>
+  </g>
+
+  <!-- 人物组：母亲与孩子 -->
+  <g filter="url(#brushTexture)">
+    <!-- 母亲身体/裙摆 -->
+    <path d="M130,180 Q125,135 140,110 Q155,95 170,100 Q185,108 190,130 Q195,155 190,180 Z" fill="url(#dressGrad)"/>
+    <!-- 裙摆褶皱笔触 -->
+    <path d="M138,155 Q155,148 175,152 Q185,155 188,165" stroke="#4a6580" stroke-width="2" fill="none" opacity="0.5"/>
+    <path d="M135,170 Q160,162 185,168" stroke="#3d5470" stroke-width="1.8" fill="none" opacity="0.45"/>
+    <path d="M142,140 Q162,133 182,138" stroke="#5a7895" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+    <!-- 母亲上衣 -->
+    <path d="M140,110 Q142,95 155,88 Q168,82 178,88 Q188,95 190,110 Q185,118 170,120 Q155,118 140,110 Z" fill="#e8d4b0"/>
+    <path d="M145,108 Q155,100 170,98 Q182,100 188,108" stroke="#d4b890" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+    <!-- 母亲头部 -->
+    <ellipse cx="165" cy="78" rx="15" ry="16" fill="url(#skinWarm)"/>
+    <!-- 头发 -->
+    <path d="M150,72 Q155,60 168,58 Q180,60 182,70 Q178,64 168,63 Q158,64 150,72 Z" fill="#6b4a2a"/>
+    <path d="M150,72 Q148,78 152,82" stroke="#6b4a2a" stroke-width="2.5" fill="none"/>
+    <path d="M180,70 Q184,76 182,82" stroke="#6b4a2a" stroke-width="2.5" fill="none"/>
+    <!-- 帽子 -->
+    <ellipse cx="165" cy="60" rx="24" ry="6" fill="url(#hatGrad)"/>
+    <path d="M142,58 Q145,48 165,46 Q185,48 188,58" fill="#d4b878"/>
+    <path d="M142,58 Q165,52 188,58" stroke="#b89858" stroke-width="1.5" fill="none"/>
+    <!-- 帽带 -->
+    <path d="M146,58 Q150,66 155,70" stroke="#8b5a30" stroke-width="1.8" fill="none"/>
+    <path d="M184,58 Q180,66 176,70" stroke="#8b5a30" stroke-width="1.8" fill="none"/>
+
+    <!-- 母亲脸部特征（柔和笔触） -->
+    <ellipse cx="160" cy="76" rx="2" ry="1.5" fill="#5a3a20" opacity="0.6"/>
+    <ellipse cx="171" cy="76" rx="2" ry="1.5" fill="#5a3a20" opacity="0.6"/>
+    <path d="M162,82 Q166,84 170,82" stroke="#c07050" stroke-width="1.2" fill="none" opacity="0.7"/>
+
+    <!-- 母亲手臂 -->
+    <path d="M142,105 Q130,115 125,125 Q120,135 122,140" stroke="url(#skinWarm)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M188,105 Q195,112 198,120 Q200,128 198,135" stroke="url(#skinWarm)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+    <!-- 孩子 -->
+    <!-- 孩子身体 -->
+    <path d="M200,180 Q205,150 210,135 Q215,125 225,125 Q235,128 238,140 Q240,158 238,180 Z" fill="#c9a86a"/>
+    <path d="M205,155 Q218,148 232,152" stroke="#b89058" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+    <!-- 孩子头部 -->
+    <ellipse cx="222" cy="112" rx="11" ry="12" fill="url(#skinWarm)"/>
+    <!-- 孩子头发 -->
+    <path d="M211,108 Q215,98 224,96 Q232,98 234,106 Q228,100 222,100 Q214,100 211,108 Z" fill="#8b5a30"/>
+
+    <!-- 孩子脸部 -->
+    <ellipse cx="219" cy="111" rx="1.5" ry="1.2" fill="#5a3a20" opacity="0.5"/>
+    <ellipse cx="226" cy="111" rx="1.5" ry="1.2" fill="#5a3a20" opacity="0.5"/>
+    <path d="M220,117 Q223,119 226,117" stroke="#d08060" stroke-width="1" fill="none" opacity="0.6"/>
+
+    <!-- 孩子手臂 -->
+    <path d="M210,130 Q200,138 195,145" stroke="url(#skinWarm)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 前景光影斑点 -->
+  <g filter="url(#softBlur)" opacity="0.35">
+    <circle cx="80" cy="150" r="22" fill="#f0d8a0"/>
+    <circle cx="230" cy="160" r="18" fill="#e8c080"/>
+    <circle cx="150" cy="140" r="10" fill="#f8e8c0"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#bgGrad)" opacity="0.4"/>
+  <rect x="0" y="160" width="320" height="20" fill="#5a3a20" opacity="0.3"/>
+</svg>
