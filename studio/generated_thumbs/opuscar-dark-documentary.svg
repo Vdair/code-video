@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020403"/>
+      <stop offset="1" stop-color="#0a0f0c"/>
+    </linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a3a2a"/>
+      <stop offset="0.5" stop-color="#2d5a3d"/>
+      <stop offset="1" stop-color="#0d2015"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5affb0" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#5affb0" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#5affb0" stop-opacity="0.8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5affb0" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#5affb0" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#5affb0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="scanline">
+      <feTurbulence type="fractalNoise" baseFrequency="0 0.9" numOctaves="2" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feBlend in="SourceGraphic" in2="mono" mode="screen" result="blend"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.6"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1a3a2a" stroke-width="0.3" opacity="0.5"/>
+    </pattern>
+    <pattern id="rangeRings" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="14" fill="none" stroke="#2d5a3d" stroke-width="0.4" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#grid)" opacity="0.3"/>
+
+  <!-- 风暴云层轮廓 -->
+  <path d="M0 40 Q40 20 80 38 Q100 15 130 35 Q160 10 200 30 Q240 5 280 28 Q300 18 320 35 L320 0 L0 0Z" fill="#050a07" stroke="#1a3a2a" stroke-width="0.5" opacity="0.7"/>
+  <path d="M0 55 Q30 42 60 52 Q90 30 120 48 Q150 28 190 45 Q220 25 260 42 Q290 30 320 45 L320 0 L0 0Z" fill="#030604" stroke="#0d2015" stroke-width="0.4"/>
+
+  <!-- 地面 -->
+  <path d="M0 155 Q80 140 160 148 Q240 138 320 150 L320 180 L0 180Z" fill="#060b08" stroke="#1a3a2a" stroke-width="0.5"/>
+
+  <!-- 帕克斯天线 - 倾斜放倒姿态 -->
+  <g transform="translate(160,140) rotate(-28)">
+    <!-- 支撑塔架 -->
+    <line x1="0" y1="0" x2="0" y2="-55" stroke="#1a3a2a" stroke-width="1.5"/>
+    <line x1="-15" y1="0" x2="0" y2="-55" stroke="#0d2015" stroke-width="0.8"/>
+    <line x1="15" y1="0" x2="0" y2="-55" stroke="#0d2015" stroke-width="0.8"/>
+    <!-- 交叉支撑 -->
+    <line x1="-12" y1="-15" x2="12" y2="-15" stroke="#1a3a2a" stroke-width="0.4"/>
+    <line x1="-10" y1="-30" x2="10" y2="-30" stroke="#1a3a2a" stroke-width="0.4"/>
+    <line x1="-8" y1="-45" x2="8" y2="-45" stroke="#1a3a2a" stroke-width="0.4"/>
+
+    <!-- 64米抛物面天线轮廓 -->
+    <ellipse cx="0" cy="-60" rx="38" ry="22" fill="url(#dish)" stroke="#3d7a52" stroke-width="1.2" opacity="0.9"/>
+    <!-- 天线内部结构线 -->
+    <path d="M-30 -60 Q-15 -70 0 -72 Q15 -70 30 -60" fill="none" stroke="#3d7a52" stroke-width="0.5" opacity="0.6"/>
+    <path d="M-20 -60 Q-10 -66 0 -68 Q10 -66 20 -60" fill="none" stroke="#2d5a3d" stroke-width="0.4" opacity="0.5"/>
+    <!-- 馈源支撑 -->
+    <line x1="0" y1="-60" x2="0" y2="-85" stroke="#3d7a52" stroke-width="1"/>
+    <line x1="-15" y1="-65" x2="0" y2="-85" stroke="#2d5a3d" stroke-width="0.6"/>
+    <line x1="15" y1="-65" x2="0" y2="-85" stroke="#2d5a3d" stroke-width="0.6"/>
+    <!-- 馈源喇叭 -->
+    <circle cx="0" cy="-86" r="4" fill="#0d2015" stroke="#5affb0" stroke-width="1" opacity="0.8"/>
+  </g>
+
+  <!-- 雷达扫描光束 -->
+  <g filter="url(#scanline)">
+    <path d="M160 140 L120 -20 L200 -20 Z" fill="url(#beam)" opacity="0.5"/>
+  </g>
+  <!-- 扫描线 -->
+  <line x1="160" y1="140" x2="130" y2="-15" stroke="#5affb0" stroke-width="1.5" opacity="0.9"/>
+  <line x1="160" y1="140" x2="175" y2="-10" stroke="#5affb0" stroke-width="0.8" opacity="0.6"/>
+
+  <!-- 扫描波前光晕 -->
+  <circle cx="140" cy="10" r="18" fill="url(#glow)" opacity="0.6"/>
+
+  <!-- 范围环 -->
+  <circle cx="160" cy="140" r="40" fill="none" stroke="#2d5a3d" stroke-width="0.5" opacity="0.5"/>
+  <circle cx="160" cy="140" r="70" fill="none" stroke="#2d5a3d" stroke-width="0.4" opacity="0.4"/>
+  <circle cx="160" cy="140" r="100" fill="none" stroke="#1a3a2a" stroke-width="0.3" opacity="0.3"/>
+
+  <!-- 等高线地形 -->
+  <path d="M0 158 Q20 152 40 155 Q60 148 80 154 Q100 146 120 152 Q140 145 160 150 Q180 143 200 148 Q220 142 240 147 Q260 140 280 145 Q300 139 320 144" fill="none" stroke="#1a3a2a" stroke-width="0.6" opacity="0.6"/>
+  <path d="M0 165 Q30 158 60 162 Q90 155 120 160 Q150 153 180 158 Q210 151 240 156 Q270 150 300 155 Q310 152 320 154" fill="none" stroke="#0d2015" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- 仪器读数 -->
+  <text x="12" y="22" font-family="monospace" font-size="5" fill="#5affb0" opacity="0.7">PKS 64M DISH</text>
+  <text x="12" y="30" font-family="monospace" font-size="4" fill="#3d7a52" opacity="0.6">AZ: 271.4° EL: -28.0°</text>
+  <text x="12" y="37" font-family="monospace" font-size="4" fill="#3d7a52" opacity="0.5">WIND: 110 KM/H GUST</text>
+
+  <text x="250" y="20" font-family="monospace" font-size="5" fill="#5affb0" opacity="0.7">APOLLO 11</text>
+  <text x="250" y="28" font-family="monospace" font-size="4" fill="#3d7a52" opacity="0.6">SIGNAL LOCK</text>
+  <text x="250" y="35" font-family="monospace" font-size="4" fill="#3d7a52" opacity="0.5">20-JUL-1969 20:17 UTC</text>
+
+  <!-- 时间线 -->
+  <line x1="20" y1="170" x2="300" y2="170" stroke="#1a3a2a" stroke-width="0.5"/>
+  <line x1="20" y1="168" x2="20" y2="172" stroke="#3d7a52" stroke-width="0.8"/>
+  <line x1="90" y1="168" x2="90" y2="172" stroke="#3d7a52" stroke-width="0.8"/>
+  <line x1="160" y1="168" x2="160" y2="172" stroke="#5affb0" stroke-width="1"/>
+  <line x1="230" y1="168" x2="230" y2="172" stroke="#3d7a52" stroke-width="0.8"/>
+  <line x1="290" y1="168" x2="290" y2="172" stroke="#3d7a52" stroke-width="0.8"/>
+  <text x="18" y="165" font-family="monospace" font-size="3.5" fill="#3d7a52" opacity="0.6">18:00</text>
+  <text x="155" y="165" font-family="monospace" font-size="3.5" fill="#5affb0" opacity="0.8">20:17</text>
+  <text x="283" y="165" font-family="monospace" font-size="3.5" fill="#3d7a52" opacity="0.6">22:00</text>
+
+  <!-- 暗角遮罩 -->
+  <rect width="320" height="180" fill="url(#bg)" opacity="0.15"/>
+  <path d="M0 0 L320 0 L320 180 L0 180Z" fill="none" stroke="#000" stroke-width="2" opacity="0.8"/>
+</svg>

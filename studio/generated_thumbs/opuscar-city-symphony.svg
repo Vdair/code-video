@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="35%" stop-color="#1a1a3a"/>
+      <stop offset="65%" stop-color="#2a1a2a"/>
+      <stop offset="100%" stop-color="#1a0a0a"/>
+    </linearGradient>
+    <linearGradient id="lightTrail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="50%" stop-color="#ffcc44" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+    <linearGradient id="lightTrail2" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="50%" stop-color="#ff6644" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8844" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none"/>
+      <rect width="1" height="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <pattern id="sixteenth" width="16" height="4" patternUnits="userSpaceOnUse">
+      <rect width="16" height="4" fill="none"/>
+      <rect x="0" y="0" width="2" height="4" fill="#ffcc44" fill-opacity="0.15"/>
+      <rect x="4" y="0" width="2" height="4" fill="#ffcc44" fill-opacity="0.1"/>
+      <rect x="8" y="0" width="2" height="4" fill="#ffcc44" fill-opacity="0.15"/>
+      <rect x="12" y="0" width="2" height="4" fill="#ffcc44" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 日落光晕 -->
+  <rect width="320" height="180" fill="url(#sunset)"/>
+
+  <!-- 十六分音符网格 -->
+  <rect width="320" height="180" fill="url(#sixteenth)"/>
+
+  <!-- 城市天际线 - 1899 年（左侧，深色剪影） -->
+  <g fill="#0d0d1a" opacity="0.9">
+    <rect x="10" y="100" width="18" height="80"/>
+    <rect x="30" y="85" width="12" height="95"/>
+    <rect x="44" y="95" width="16" height="85"/>
+    <rect x="62" y="75" width="10" height="105"/>
+    <rect x="74" y="90" width="14" height="90"/>
+    <polygon points="88,90 95,60 102,90"/>
+    <rect x="104" y="95" width="12" height="85"/>
+    <rect x="118" y="80" width="16" height="100"/>
+    <rect x="136" y="88" width="10" height="92"/>
+    <rect x="148" y="70" width="14" height="110"/>
+  </g>
+
+  <!-- 城市天际线 - 现代（右侧，发光剪影） -->
+  <g fill="#1a1a3a" opacity="0.85">
+    <rect x="170" y="60" width="20" height="120"/>
+    <rect x="192" y="45" width="14" height="135"/>
+    <rect x="208" y="55" width="18" height="125"/>
+    <rect x="228" y="35" width="12" height="145"/>
+    <rect x="242" y="50" width="16" height="130"/>
+    <rect x="260" y="40" width="14" height="140"/>
+    <rect x="276" y="55" width="18" height="125"/>
+    <rect x="296" y="65" width="14" height="115"/>
+  </g>
+
+  <!-- 现代建筑窗户光点 -->
+  <g fill="#ffcc44" opacity="0.6" filter="url(#glow)">
+    <rect x="175" y="70" width="2" height="2"/>
+    <rect x="180" y="75" width="2" height="2"/>
+    <rect x="175" y="85" width="2" height="2"/>
+    <rect x="182" y="90" width="2" height="2"/>
+    <rect x="196" y="55" width="2" height="2"/>
+    <rect x="200" y="65" width="2" height="2"/>
+    <rect x="196" y="80" width="2" height="2"/>
+    <rect x="212" y="65" width="2" height="2"/>
+    <rect x="216" y="75" width="2" height="2"/>
+    <rect x="212" y="90" width="2" height="2"/>
+    <rect x="232" y="45" width="2" height="2"/>
+    <rect x="236" y="55" width="2" height="2"/>
+    <rect x="232" y="70" width="2" height="2"/>
+    <rect x="246" y="60" width="2" height="2"/>
+    <rect x="250" y="75" width="2" height="2"/>
+    <rect x="264" y="50" width="2" height="2"/>
+    <rect x="268" y="65" width="2" height="2"/>
+    <rect x="264" y="85" width="2" height="2"/>
+    <rect x="280" y="65" width="2" height="2"/>
+    <rect x="284" y="80" width="2" height="2"/>
+    <rect x="300" y="75" width="2" height="2"/>
+    <rect x="304" y="90" width="2" height="2"/>
+  </g>
+
+  <!-- 光流轨迹 - 车流延时光河 -->
+  <g filter="url(#glow)">
+    <line x1="0" y1="130" x2="320" y2="130" stroke="url(#lightTrail)" stroke-width="2.5" opacity="0.7"/>
+    <line x1="0" y1="140" x2="320" y2="140" stroke="url(#lightTrail2)" stroke-width="2" opacity="0.6"/>
+    <line x1="0" y1="120" x2="320" y2="120" stroke="url(#lightTrail)" stroke-width="1.5" opacity="0.5"/>
+    <line x1="0" y1="150" x2="320" y2="150" stroke="url(#lightTrail2)" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- 光流上的音符脉冲 -->
+  <g fill="#ffcc44" opacity="0.8" filter="url(#glow)">
+    <circle cx="40" cy="130" r="1.5"/>
+    <circle cx="80" cy="130" r="1.5"/>
+    <circle cx="120" cy="130" r="1.5"/>
+    <circle cx="160" cy="130" r="1.5"/>
+    <circle cx="200" cy="130" r="1.5"/>
+    <circle cx="240" cy="130" r="1.5"/>
+    <circle cx="280" cy="130" r="1.5"/>
+    <circle cx="60" cy="140" r="1.2"/>
+    <circle cx="100" cy="140" r="1.2"/>
+    <circle cx="140" cy="140" r="1.2"/>
+    <circle cx="180" cy="140" r="1.2"/>
+    <circle cx="220" cy="140" r="1.2"/>
+    <circle cx="260" cy="140" r="1.2"/>
+    <circle cx="300" cy="140" r="1.2"/>
+  </g>
+
+  <!-- 云朵 - 延时流动 -->
+  <g fill="#ffffff" opacity="0.08" filter="url(#softGlow)">
+    <ellipse cx="50" cy="30" rx="40" ry="8"/>
+    <ellipse cx="150" cy="25" rx="50" ry="10"/>
+    <ellipse cx="260" cy="35" rx="35" ry="7"/>
+  </g>
+
+  <!-- 慢动作元素 - 几乎静止的飞鸟 -->
+  <g fill="#ffcc44" opacity="0.5" filter="url(#glow)">
+    <path d="M155,55 Q160,50 165,55 Q160,52 155,55" fill="none" stroke="#ffcc44" stroke-width="0.8"/>
+    <path d="M158,58 Q163,53 168,58 Q163,55 158,58" fill="none" stroke="#ffcc44" stroke-width="0.8"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="160" width="320" height="20" fill="url(#sky)" opacity="0.9"/>
+
+  <!-- 极简网格线 -->
+  <rect width="320" height="180" fill="url(#grid)"/>
+</svg>

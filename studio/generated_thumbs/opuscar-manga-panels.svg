@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="tone" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#fff"/>
+      <circle cx="2" cy="2" r="0.7" fill="#111"/>
+    </pattern>
+    <pattern id="tone2" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="#fff"/>
+      <circle cx="1.5" cy="1.5" r="0.5" fill="#333"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- 背景纸色 -->
+  <rect width="320" height="180" fill="#f5f2ea"/>
+
+  <!-- 页面边框 -->
+  <rect x="6" y="6" width="308" height="168" fill="none" stroke="#111" stroke-width="2"/>
+
+  <!-- 分格线：主格与次格 -->
+  <line x1="6" y1="90" x2="320" y2="90" stroke="#111" stroke-width="2.5"/>
+  <line x1="160" y1="90" x2="160" y2="174" stroke="#111" stroke-width="2.5"/>
+  <line x1="6" y1="130" x2="160" y2="130" stroke="#111" stroke-width="2"/>
+
+  <!-- 左上格：摄影师剪影与跑动的光 -->
+  <g>
+    <!-- 速度线 -->
+    <g stroke="#111" stroke-width="1" opacity="0.6">
+      <line x1="20" y1="30" x2="80" y2="30"/>
+      <line x1="15" y1="45" x2="90" y2="45"/>
+      <line x1="25" y1="60" x2="85" y2="60"/>
+      <line x1="18" y1="75" x2="95" y2="75"/>
+    </g>
+    <!-- 跑动的光：一束带尾迹的亮斑 -->
+    <ellipse cx="105" cy="52" rx="6" ry="4" fill="#e63946" filter="url(#rough)"/>
+    <path d="M105 52 Q90 52 70 50 Q50 48 35 55" stroke="#e63946" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="105" cy="52" r="2.5" fill="#fff" stroke="#e63946" stroke-width="1"/>
+    <!-- 摄影师剪影 -->
+    <g fill="#111">
+      <circle cx="140" cy="40" r="8"/>
+      <path d="M140 48 L135 78 L145 78 Z"/>
+      <rect x="130" y="56" width="20" height="6" rx="2"/>
+      <rect x="138" y="34" width="14" height="10" rx="2" fill="#111"/>
+      <rect x="140" y="30" width="10" height="6" rx="1" fill="#111"/>
+    </g>
+    <!-- 网屏网点 -->
+    <rect x="70" y="60" width="40" height="20" fill="url(#tone)" opacity="0.5"/>
+    <!-- 拟声词 -->
+    <text x="25" y="85" font-family="Impact, sans-serif" font-size="14" fill="#111" font-weight="bold" letter-spacing="1">タッ</text>
+  </g>
+
+  <!-- 右上格：鸽群腾起 -->
+  <g>
+    <!-- 焦点线 -->
+    <g stroke="#111" stroke-width="0.8" opacity="0.5">
+      <line x1="240" y1="20" x2="170" y2="55"/>
+      <line x1="250" y1="15" x2="175" y2="55"/>
+      <line x1="260" y1="20" x2="180" y2="55"/>
+      <line x1="270" y1="30" x2="185" y2="55"/>
+      <line x1="280" y1="40" x2="190" y2="55"/>
+      <line x1="290" y1="50" x2="195" y2="55"/>
+      <line x1="300" y1="60" x2="200" y2="55"/>
+      <line x1="310" y1="70" x2="205" y2="55"/>
+    </g>
+    <!-- 鸽群 -->
+    <g fill="#111">
+      <path d="M200 55 Q195 45 190 50 Q195 48 200 55Z"/>
+      <path d="M220 45 Q215 35 210 40 Q215 38 220 45Z"/>
+      <path d="M240 38 Q235 28 230 33 Q235 31 240 38Z"/>
+      <path d="M260 35 Q255 25 250 30 Q255 28 260 35Z"/>
+      <path d="M280 40 Q275 30 270 35 Q275 33 280 40Z"/>
+      <path d="M300 48 Q295 38 290 43 Q295 41 300 48Z"/>
+      <path d="M210 60 Q205 50 200 55 Q205 53 210 60Z"/>
+      <path d="M230 52 Q225 42 220 47 Q225 45 230 52Z"/>
+      <path d="M250 48 Q245 38 240 43 Q245 41 250 48Z"/>
+      <path d="M270 45 Q265 35 260 40 Q265 38 270 45Z"/>
+    </g>
+    <!-- 网点阴影 -->
+    <rect x="185" y="60" width="50" height="25" fill="url(#tone2)" opacity="0.4"/>
+    <!-- 拟声词 -->
+    <text x="270" y="82" font-family="Impact, sans-serif" font-size="16" fill="#111" font-weight="bold" transform="rotate(-5,270,82)" letter-spacing="2">バサバサ</text>
+  </g>
+
+  <!-- 左下格：口袋相机与三十格分镜 -->
+  <g>
+    <!-- 相机主体 -->
+    <rect x="30" y="105" width="45" height="30" rx="4" fill="#111"/>
+    <rect x="38" y="112" width="28" height="16" rx="2" fill="#f5f2ea" stroke="#111" stroke-width="1.5"/>
+    <circle cx="52" cy="120" r="5" fill="#111"/>
+    <circle cx="52" cy="120" r="2" fill="#fff"/>
+    <rect x="28" y="110" width="6" height="10" rx="2" fill="#111"/>
+    <!-- 三十格小分镜 -->
+    <g fill="none" stroke="#111" stroke-width="0.8">
+      <rect x="85" y="100" width="12" height="8"/>
+      <rect x="99" y="100" width="12" height="8"/>
+      <rect x="113" y="100" width="12" height="8"/>
+      <rect x="127" y="100" width="12" height="8"/>
+      <rect x="85" y="110" width="12" height="8"/>
+      <rect x="99" y="110" width="12" height="8"/>
+      <rect x="113" y="110" width="12" height="8"/>
+      <rect x="127" y="110" width="12" height="8"/>
+      <rect x="85" y="120" width="12" height="8"/>
+      <rect x="99" y="120" width="12" height="8"/>
+      <rect x="113" y="120" width="12" height="8"/>
+      <rect x="127" y="120" width="12" height="8"/>
+    </g>
+    <!-- 格中鸽子简影 -->
+    <g fill="#111" opacity="0.8">
+      <path d="M90 104 Q88 102 86 104 Q88 103 90 104Z"/>
+      <path d="M104 104 Q102 102 100 104 Q102 103 104 104Z"/>
+      <path d="M118 104 Q116 102 114 104 Q116 103 118 104Z"/>
+      <path d="M132 104 Q130 102 128 104 Q130 103 132 104Z"/>
+      <path d="M90 114 Q88 112 86 114 Q88 113 90 114Z"/>
+      <path d="M104 114 Q102 112 100 114 Q102 113 104 114Z"/>
+      <path d="M118 114 Q116 112 114 114 Q116 113 118 114Z"/>
+      <path d="M132 114 Q130 112 128 114 Q130 113 132 114Z"/>
+    </g>
+  </g>
+
+  <!-- 右下格：一束光穿过格缝 -->
+  <g>
+    <!-- 格缝光带 -->
+    <path d="M165 95 L165 174" stroke="#e63946" stroke-width="3" opacity="0.8" stroke-dasharray="4 3"/>
+    <path d="M170 95 Q180 130 170 174" stroke="#e63946" stroke-width="1.5" opacity="0.5" fill="none"/>
+    <!-- 地面反射光 -->
+    <ellipse cx="220" cy="160" rx="35" ry="6" fill="#e63946" opacity="0.15"/>
+    <!-- 光点 -->
+    <circle cx="210" cy="145" r="4" fill="#e63946" opacity="0.8"/>
+    <circle cx="230" cy="150" r="2.5" fill="#e63946" opacity="0.6"/>
+    <!-- 拟声词 -->
+    <text x="185" y="168" font-family="Impact, sans-serif" font-size="11" fill="#e63946" font-weight="bold" letter-spacing="3">ピカー</text>
+    <!-- 网点 -->
+    <rect x="240" y="140" width="50" height="30" fill="url(#tone)" opacity="0.35"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="6" y="150" width="308" height="24" fill="url(#fade)" opacity="0.3"/>
+</svg>

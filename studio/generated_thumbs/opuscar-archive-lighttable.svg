@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="tableGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="40%" stop-color="#16213e"/>
+      <stop offset="100%" stop-color="#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="loupeGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(200,220,255,0.25)"/>
+      <stop offset="50%" stop-color="rgba(180,200,240,0.15)"/>
+      <stop offset="100%" stop-color="rgba(160,190,230,0.3)"/>
+    </linearGradient>
+    <linearGradient id="loupeRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a4a5a"/>
+      <stop offset="50%" stop-color="#2a2a3a"/>
+      <stop offset="100%" stop-color="#1a1a2a"/>
+    </linearGradient>
+    <linearGradient id="negGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2a1a"/>
+      <stop offset="100%" stop-color="#1a0a00"/>
+    </linearGradient>
+    <linearGradient id="posGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d5b0"/>
+      <stop offset="100%" stop-color="#c4a060"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="tableEdge">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none"/>
+      <path d="M0 0h8v8H0z" stroke="rgba(255,255,255,0.03)" stroke-width="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- 暗色灯台背景 -->
+  <rect width="320" height="180" fill="url(#tableGlow)"/>
+  <rect width="320" height="180" fill="url(#grid)"/>
+
+  <!-- 灯台表面微光 -->
+  <ellipse cx="160" cy="140" rx="200" ry="60" fill="rgba(40,60,100,0.15)" filter="url(#tableEdge)"/>
+
+  <!-- 档案物件1：玻璃底片（左） -->
+  <g transform="translate(45, 55) rotate(-6)">
+    <rect x="0" y="0" width="70" height="55" rx="2" fill="rgba(20,20,35,0.7)" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+    <rect x="3" y="3" width="64" height="49" fill="url(#negGlow)" opacity="0.8"/>
+    <!-- 底片上的飞机剪影 -->
+    <path d="M15 35 L25 18 L35 35 L30 35 L28 28 L22 28 L20 35 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+    <path d="M25 18 L35 8 L38 10 L32 20" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+    <!-- 底片边缘标记 -->
+    <text x="5" y="12" font-size="3.5" fill="rgba(255,255,255,0.3)" font-family="monospace">NEG-1903-12-17</text>
+    <text x="5" y="48" font-size="3" fill="rgba(255,255,255,0.2)" font-family="monospace">KITTY HAWK</text>
+  </g>
+
+  <!-- 档案物件2：电报（中右） -->
+  <g transform="translate(175, 40) rotate(3)">
+    <rect x="0" y="0" width="65" height="50" rx="1" fill="#f4e8c8" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
+    <rect x="2" y="2" width="61" height="46" fill="#faf3e0"/>
+    <!-- 电报文字 -->
+    <text x="5" y="12" font-size="3.5" fill="#2a1a0a" font-family="monospace" font-weight="bold">WESTERN UNION</text>
+    <line x1="5" y1="14" x2="60" y2="14" stroke="#8a7a6a" stroke-width="0.3"/>
+    <text x="5" y="20" font-size="3" fill="#3a2a1a" font-family="monospace">SUCCESS FOUR FLIGHTS</text>
+    <text x="5" y="25" font-size="3" fill="#3a2a1a" font-family="monospace">THURSDAY MORNING</text>
+    <text x="5" y="30" font-size="3" fill="#3a2a1a" font-family="monospace">ALL AGAINST 21 MILE</text>
+    <text x="5" y="35" font-size="3" fill="#3a2a1a" font-family="monospace">WIND STARTED FROM</text>
+    <text x="5" y="40" font-size="3" fill="#3a2a1a" font-family="monospace">LEVEL WITH ENGINE</text>
+    <text x="5" y="45" font-size="3" fill="#3a2a1a" font-family="monospace">POWER ALONE</text>
+    <!-- 电报上的数字高亮 -->
+    <text x="40" y="45" font-size="4" fill="#c04020" font-family="monospace" font-weight="bold">57</text>
+    <text x="48" y="45" font-size="2.5" fill="#c04020" font-family="monospace">SEC</text>
+  </g>
+
+  <!-- 档案物件3：剪报（左下） -->
+  <g transform="translate(30, 115) rotate(2)">
+    <rect x="0" y="0" width="55" height="40" rx="1" fill="#e8e0d0" stroke="rgba(0,0,0,0.15)" stroke-width="0.4"/>
+    <text x="4" y="8" font-size="3.5" fill="#1a1a1a" font-family="serif" font-weight="bold">DAILY NEWS</text>
+    <line x1="4" y1="10" x2="50" y2="10" stroke="#999" stroke-width="0.3"/>
+    <text x="4" y="16" font-size="2.8" fill="#333" font-family="serif">Flyer Soars</text>
+    <text x="4" y="21" font-size="2.8" fill="#333" font-family="serif">59 Seconds</text>
+    <text x="4" y="26" font-size="2.5" fill="#555" font-family="serif">Record Flight</text>
+    <text x="4" y="31" font-size="2.5" fill="#555" font-family="serif">at Kitty Hawk</text>
+    <text x="4" y="36" font-size="2.2" fill="#777" font-family="serif">Dec 17, 1903</text>
+  </g>
+
+  <!-- 档案物件4：手绘图纸（右下） -->
+  <g transform="translate(210, 110) rotate(-4)">
+    <rect x="0" y="0" width="60" height="45" rx="1" fill="#d8d0c0" stroke="rgba(0,0,0,0.12)" stroke-width="0.4"/>
+    <rect x="2" y="2" width="56" height="41" fill="#e8e0d0"/>
+    <!-- 飞机三视图简笔 -->
+    <path d="M8 15 L20 8 L32 15 L28 15 L26 12 L14 12 L12 15 Z" fill="none" stroke="#4a3a2a" stroke-width="0.6"/>
+    <path d="M20 8 L28 4 L30 5 L26 10" fill="none" stroke="#4a3a2a" stroke-width="0.5"/>
+    <path d="M8 25 L20 22 L32 25" fill="none" stroke="#4a3a2a" stroke-width="0.5"/>
+    <text x="5" y="38" font-size="2.5" fill="#6a5a4a" font-family="monospace">WRIGHT 1903</text>
+  </g>
+
+  <!-- 放大镜主体 -->
+  <g transform="translate(155, 85)">
+    <!-- 放大镜手柄 -->
+    <rect x="42" y="8" width="28" height="6" rx="3" fill="url(#loupeRim)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+    <rect x="42" y="8" width="28" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+
+    <!-- 放大镜镜框 -->
+    <circle cx="20" cy="10" r="22" fill="none" stroke="url(#loupeRim)" stroke-width="4"/>
+    <circle cx="20" cy="10" r="22" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+
+    <!-- 放大镜玻璃 -->
+    <circle cx="20" cy="10" r="20" fill="url(#loupeGlass)"/>
+
+    <!-- 镜片内：底片变正片，数字亮起 -->
+    <g clip-path="url(#loupeClip)">
+      <clipPath id="loupeClip">
+        <circle cx="20" cy="10" r="19"/>
+      </clipPath>
+      <!-- 正片效果 -->
+      <rect x="2" y="-2" width="36" height="24" fill="url(#posGlow)" opacity="0.9"/>
+      <!-- 飞机正像 -->
+      <path d="M8 18 L18 4 L28 18 L24 18 L22 12 L14 12 L12 18 Z" fill="rgba(60,30,10,0.7)" stroke="rgba(60,30,10,0.9)" stroke-width="0.6"/>
+      <path d="M18 4 L26 -2 L28 0 L24 8" fill="none" stroke="rgba(60,30,10,0.7)" stroke-width="0.5"/>
+      <!-- 亮起的数字 59 -->
+      <text x="10" y="20" font-size="7" fill="#c04020" font-family="monospace" font-weight="bold" filter="url(#softGlow)">59</text>
+      <text x="24" y="20" font-size="3.5" fill="#c04020" font-family="monospace">SEC</text>
+    </g>
+
+    <!-- 镜片高光 -->
+    <ellipse cx="12" cy="4" rx="6" ry="3" fill="rgba(255,255,255,0.2)" transform="rotate(-30 12 4)"/>
+  </g>
+
+  <!-- 目录编号标签 -->
+  <g transform="translate(260, 155)">
+    <rect x="0" y="0" width="55" height="18" rx="1" fill="rgba(0,0,0,0.6)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+    <text x="4" y="7" font-size="3" fill="rgba(255,255,255,0.5)" font-family="monospace">CAT. NO.</text>
+    <text x="4" y="14" font-size="4" fill="rgba(255,255,255,0.8)" font-family="monospace" font-weight="bold">WR-1903-059</text>
+  </g>
+
+  <!-- 日期标签 -->
+  <g transform="translate(10, 160)">
+    <rect x="0" y="0" width="45" height="14" rx="1" fill="rgba(0,0,0,0.5)" stroke="rgba(255,255,255,0.08)" stroke-width="0.4"/>
+    <text x="3" y="6" font-size="2.8" fill="rgba(255,255,255,0.4)" font-family="monospace">ARCHIVE</text>
+    <text x="3" y="12" font-size="3.2" fill="rgba(255,255,255,0.7)" font-family="monospace">1903.12.17</text>
+  </g>
+
+  <!-- 底部渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#tableGlow)" opacity="0.6"/>
+</svg>

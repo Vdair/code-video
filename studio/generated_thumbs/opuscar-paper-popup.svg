@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5E3C"/>
+      <stop offset="100%" stop-color="#5C3A1E"/>
+    </linearGradient>
+    <linearGradient id="pageLeft" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#F5E6C8"/>
+      <stop offset="100%" stop-color="#E8D5A8"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="1" y1="0" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#F5E6C8"/>
+      <stop offset="100%" stop-color="#E8D5A8"/>
+    </linearGradient>
+    <linearGradient id="popupTree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A8C3F"/>
+      <stop offset="100%" stop-color="#2D5A27"/>
+    </linearGradient>
+    <linearGradient id="popupHouse" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4A373"/>
+      <stop offset="100%" stop-color="#B8834A"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87CEEB"/>
+      <stop offset="100%" stop-color="#E0F0FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#3A2010" flood-opacity="0.4"/>
+    </filter>
+    <filter id="lampGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="paperTexture" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.5" fill="#00000010"/>
+      <circle cx="3" cy="3" r="0.5" fill="#00000008"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景墙 -->
+  <rect width="320" height="180" fill="#2E1B0E"/>
+
+  <!-- 桌面 -->
+  <rect x="0" y="105" width="320" height="75" fill="url(#desk)"/>
+  <rect x="0" y="105" width="320" height="3" fill="#A07040" opacity="0.6"/>
+
+  <!-- 打开的书本 - 左页 -->
+  <path d="M160,110 L20,95 Q10,94 8,100 L8,155 Q10,160 20,158 L160,170 Z" fill="url(#pageLeft)" stroke="#C4A265" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- 打开的书本 - 右页 -->
+  <path d="M160,110 L300,95 Q310,94 312,100 L312,155 Q310,160 300,158 L160,170 Z" fill="url(#pageRight)" stroke="#C4A265" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- 书脊 -->
+  <line x1="160" y1="110" x2="160" y2="170" stroke="#8B6914" stroke-width="3"/>
+
+  <!-- 立体纸片：树（左页弹出） -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="55" width="6" height="40" fill="#8B5E3C" stroke="#FFFFFF" stroke-width="2"/>
+    <polygon points="58,25 30,65 86,65" fill="url(#popupTree)" stroke="#FFFFFF" stroke-width="2"/>
+    <polygon points="58,38 38,68 78,68" fill="#5A9E4A" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="50" cy="52" r="4" fill="#FF6B6B" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="66" cy="48" r="3.5" fill="#FF8E53" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- 立体纸片：小房子（右页弹出） -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="70" width="40" height="30" fill="url(#popupHouse)" stroke="#FFFFFF" stroke-width="2"/>
+    <polygon points="225,70 250,50 275,70" fill="#E85D4A" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="245" y="80" width="10" height="12" fill="#5C3A1E" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="235" y="75" width="6" height="6" fill="#87CEEB" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="260" y="75" width="6" height="6" fill="#87CEEB" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- 立体纸片：云朵 -->
+  <g filter="url(#shadow)">
+    <ellipse cx="120" cy="38" rx="20" ry="10" fill="white" stroke="#E0E0E0" stroke-width="1.5"/>
+    <ellipse cx="135" cy="33" rx="14" ry="8" fill="white" stroke="#E0E0E0" stroke-width="1.5"/>
+    <ellipse cx="105" cy="35" rx="12" ry="7" fill="white" stroke="#E0E0E0" stroke-width="1.5"/>
+  </g>
+
+  <!-- 立体纸片：小精灵 Pip（跳出书外） -->
+  <g filter="url(#shadow)" transform="translate(175,20)">
+    <!-- 身体 -->
+    <rect x="-6" y="5" width="12" height="18" rx="3" fill="#FFD93D" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- 头 -->
+    <circle cx="0" cy="0" r="9" fill="#FFD93D" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- 眼睛 -->
+    <circle cx="-3" cy="-2" r="2.5" fill="#1A1A1A"/>
+    <circle cx="4" cy="-2" r="2.5" fill="#1A1A1A"/>
+    <circle cx="-2.5" cy="-2.5" r="0.8" fill="white"/>
+    <circle cx="4.5" cy="-2.5" r="0.8" fill="white"/>
+    <!-- 嘴巴 -->
+    <path d="M-2,3 Q0,6 3,3" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- 小翅膀 -->
+    <ellipse cx="-9" cy="8" rx="6" ry="4" fill="#FFB347" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(-30,-9,8)"/>
+    <ellipse cx="9" cy="8" rx="6" ry="4" fill="#FFB347" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(30,9,8)"/>
+    <!-- 脚 -->
+    <rect x="-4" y="22" width="3" height="5" rx="1.5" fill="#FF8C42" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="1" y="22" width="3" height="5" rx="1.5" fill="#FF8C42" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- 小精灵跳出书外的虚线轨迹 -->
+  <path d="M170,65 Q175,45 178,32" fill="none" stroke="#FFD93D" stroke-width="2" stroke-dasharray="4,4" opacity="0.7"/>
+
+  <!-- 桌面台灯光晕 -->
+  <ellipse cx="260" cy="100" rx="60" ry="25" fill="#FFF5D0" opacity="0.25" filter="url(#lampGlow)"/>
+  <ellipse cx="260" cy="100" rx="30" ry="15" fill="#FFF5D0" opacity="0.35" filter="url(#lampGlow)"/>
+
+  <!-- 台灯 -->
+  <rect x="285" y="70" width="4" height="35" fill="#555" stroke="#333" stroke-width="1"/>
+  <path d="M287,70 L260,55 Q265,45 275,48 L295,60 Z" fill="#E8A020" stroke="#A07010" stroke-width="1.5"/>
+  <ellipse cx="275" cy="58" rx="18" ry="5" fill="#FFD700" opacity="0.5"/>
+
+  <!-- 书页上的纸片小角色：花朵 -->
+  <g>
+    <circle cx="90" cy="130" r="4" fill="#FF6B9D" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="85" cy="126" r="3" fill="#FF8FB3" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="95" cy="126" r="3" fill="#FF8FB3" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="85" cy="134" r="3" fill="#FF8FB3" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="95" cy="134" r="3" fill="#FF8FB3" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="89" y="136" width="2" height="8" fill="#4A8C3F" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+
+  <!-- 书页上的文字/纹样 -->
+  <text x="120" y="148" font-family="serif" font-size="7" fill="#8B6914" opacity="0.6" font-style="italic">Once upon a time...</text>
+
+  <!-- 纸张纹理叠加 -->
+  <rect x="8" y="95" width="304" height="75" fill="url(#paperTexture)" opacity="0.3" pointer-events="none"/>
+</svg>

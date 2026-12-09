@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0a2e"/>
+      <stop offset="45%" stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#0d0d1a"/>
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="60%" stop-color="#d4a017"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="30%" stop-color="#ffd700"/>
+      <stop offset="70%" stop-color="#b8860b"/>
+      <stop offset="100%" stop-color="#2d1b4e"/>
+    </radialGradient>
+    <radialGradient id="lanternLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe8" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#ffd700" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="goldLeaf" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#c9a227"/>
+      <line x1="0" y1="0" x2="12" y2="0" stroke="#a8842c" stroke-width="0.5" opacity="0.4"/>
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#a8842c" stroke-width="0.5" opacity="0.4"/>
+    </pattern>
+    <filter id="glowFilter">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- 夜空背景 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 星辰 -->
+  <circle cx="45" cy="30" r="1.5" fill="#e8d5a3" opacity="0.7"/>
+  <circle cx="120" cy="18" r="1" fill="#d4c07a" opacity="0.5"/>
+  <circle cx="200" cy="25" r="1.5" fill="#e8d5a3" opacity="0.6"/>
+  <circle cx="260" cy="40" r="1" fill="#c9b87a" opacity="0.4"/>
+  <circle cx="290" cy="15" r="1.2" fill="#e8d5a3" opacity="0.5"/>
+  <circle cx="80" cy="50" r="0.8" fill="#d4c07a" opacity="0.4"/>
+  <circle cx="160" cy="12" r="1" fill="#e8d5a3" opacity="0.6"/>
+
+  <!-- 熄灭的太阳 - 暗色圆盘 -->
+  <circle cx="160" cy="70" r="38" fill="#1a1a2e" stroke="#3d2b5e" stroke-width="2"/>
+  <circle cx="160" cy="70" r="34" fill="#151525" stroke="#4a3568" stroke-width="1" opacity="0.8"/>
+  <!-- 太阳内部暗纹 -->
+  <circle cx="160" cy="70" r="26" fill="none" stroke="#2a1a3e" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="160" cy="70" r="18" fill="none" stroke="#251535" stroke-width="1" opacity="0.5"/>
+
+  <!-- 山脉剪影 -->
+  <path d="M0 140 L50 90 L85 125 L120 70 L160 110 L200 65 L240 105 L280 80 L320 120 L320 180 L0 180 Z" fill="#1a0f2e" stroke="#3d2b5e" stroke-width="1.5"/>
+  <path d="M0 155 L40 110 L75 135 L110 95 L150 130 L190 90 L230 125 L270 100 L320 135 L320 180 L0 180 Z" fill="#120a20" stroke="#2d1b4e" stroke-width="1"/>
+
+  <!-- 山路小径 -->
+  <path d="M160 180 Q155 150 148 130 Q142 115 150 95 Q158 80 160 70" fill="none" stroke="#4a3568" stroke-width="2" stroke-dasharray="4,3" opacity="0.7"/>
+
+  <!-- 女孩剪影 - 提灯 -->
+  <g transform="translate(148, 88)">
+    <!-- 身体 -->
+    <path d="M0 0 L-4 12 L-2 20 L3 20 L5 12 Z" fill="#0d0d1a" stroke="#4a3568" stroke-width="0.8"/>
+    <!-- 头 -->
+    <circle cx="0.5" cy="-4" r="4" fill="#0d0d1a" stroke="#4a3568" stroke-width="0.8"/>
+    <!-- 头发 -->
+    <path d="M-3 -6 Q0 -10 4 -6 Q3 -7 2 -5 Q0 -8 -2 -5 Z" fill="#1a0f2e"/>
+    <!-- 提灯手臂 -->
+    <line x1="4" y1="2" x2="10" y2="-6" stroke="#0d0d1a" stroke-width="1.5"/>
+    <!-- 灯笼 -->
+    <rect x="8" y="-12" width="6" height="8" rx="1" fill="url(#goldGlow)" stroke="#8b6914" stroke-width="0.8" filter="url(#glowFilter)"/>
+    <line x1="11" y1="-12" x2="11" y2="-15" stroke="#8b6914" stroke-width="0.8"/>
+    <circle cx="11" cy="-16" r="1" fill="#ffd700"/>
+    <!-- 灯笼光晕 -->
+    <circle cx="11" cy="-8" r="16" fill="url(#lanternLight)" filter="url(#softGlow)" opacity="0.5"/>
+  </g>
+
+  <!-- 金箔光斑 - 沿山路 -->
+  <g filter="url(#glowFilter)">
+    <circle cx="155" cy="120" r="3" fill="#ffd700" opacity="0.8"/>
+    <circle cx="150" cy="135" r="2" fill="#d4a017" opacity="0.6"/>
+    <circle cx="158" cy="100" r="2.5" fill="#ffd700" opacity="0.7"/>
+    <circle cx="153" cy="110" r="1.8" fill="#e8c840" opacity="0.5"/>
+  </g>
+
+  <!-- 金色粒子飘散 -->
+  <g fill="#ffd700" opacity="0.6">
+    <circle cx="170" cy="75" r="1.2"/>
+    <circle cx="175" cy="82" r="0.8"/>
+    <circle cx="165" cy="68" r="1"/>
+    <circle cx="180" cy="78" r="0.7"/>
+    <circle cx="172" cy="90" r="0.9"/>
+  </g>
+
+  <!-- 太阳边缘开始复苏的金色 -->
+  <circle cx="160" cy="70" r="36" fill="none" stroke="#d4a017" stroke-width="1.5" opacity="0.4" filter="url(#glowFilter)"/>
+  <path d="M130 60 Q140 50 160 52 Q180 50 190 60" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.3"/>
+
+  <!-- 底部暗色遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#sky)" opacity="0.6"/>
+
+  <!-- 金色边框装饰 -->
+  <rect x="3" y="3" width="314" height="174" fill="none" stroke="#8b6914" stroke-width="2" opacity="0.5"/>
+  <rect x="6" y="6" width="308" height="168" fill="none" stroke="#d4a017" stroke-width="0.8" opacity="0.3"/>
+  <!-- 角落金箔装饰 -->
+  <g fill="#d4a017" opacity="0.5">
+    <rect x="3" y="3" width="12" height="12" fill="url(#goldLeaf)" opacity="0.4"/>
+    <rect x="305" y="3" width="12" height="12" fill="url(#goldLeaf)" opacity="0.4"/>
+    <rect x="3" y="165" width="12" height="12" fill="url(#goldLeaf)" opacity="0.4"/>
+    <rect x="305" y="165" width="12" height="12" fill="url(#goldLeaf)" opacity="0.4"/>
+  </g>
+</svg>

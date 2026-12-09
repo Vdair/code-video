@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4B5"/>
+      <stop offset="100%" stop-color="#FFF8E7"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ECDC4"/>
+      <stop offset="100%" stop-color="#2EC4B6"/>
+    </linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FF6B6B" opacity="0.5"/>
+    </pattern>
+    <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="8" fill="#FFE66D" opacity="0.6"/>
+    </pattern>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10 0H0V10" fill="none" stroke="#FF6B6B" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景画布 -->
+  <rect width="320" height="180" fill="#F5F0E8"/>
+  
+  <!-- 有机画框 -->
+  <rect x="12" y="8" width="296" height="164" rx="18" ry="18" fill="none" stroke="#2D2D2D" stroke-width="3"/>
+  <rect x="18" y="14" width="284" height="152" rx="14" ry="14" fill="none" stroke="#2D2D2D" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- 天空 -->
+  <rect x="20" y="16" width="280" height="90" rx="12" fill="url(#sky)"/>
+  
+  <!-- 太阳 -->
+  <circle cx="60" cy="45" r="18" fill="#FF4757"/>
+  <circle cx="60" cy="45" r="12" fill="#FF6B6B"/>
+  <circle cx="60" cy="45" r="6" fill="#FFE66D"/>
+
+  <!-- 云朵 -->
+  <ellipse cx="180" cy="40" rx="25" ry="10" fill="#FFF" stroke="#2D2D2D" stroke-width="1.5"/>
+  <ellipse cx="200" cy="35" rx="18" ry="8" fill="#FFF" stroke="#2D2D2D" stroke-width="1.5"/>
+  <ellipse cx="160" cy="38" rx="15" ry="7" fill="#FFF" stroke="#2D2D2D" stroke-width="1.5"/>
+  
+  <!-- 远山 -->
+  <polygon points="20,90 80,55 140,90" fill="#A8E6CF" stroke="#2D2D2D" stroke-width="1.5"/>
+  <polygon points="100,90 180,50 260,90" fill="#88D8B0" stroke="#2D2D2D" stroke-width="1.5"/>
+  <polygon points="220,90 280,58 300,90" fill="#A8E6CF" stroke="#2D2D2D" stroke-width="1.5"/>
+
+  <!-- 河流 -->
+  <path d="M20,90 Q100,75 160,90 Q220,105 300,85 L300,148 Q220,165 160,148 Q100,132 20,148 Z" fill="url(#water)" stroke="#2D2D2D" stroke-width="2"/>
+  
+  <!-- 河岸线 -->
+  <path d="M20,90 Q100,75 160,90 Q220,105 300,85" fill="none" stroke="#2D2D2D" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <path d="M20,148 Q100,132 160,148 Q220,165 300,148" fill="none" stroke="#2D2D2D" stroke-width="1.5"/>
+
+  <!-- 大树（弹簧腿） -->
+  <rect x="135" y="95" width="8" height="18" fill="#D4A574" stroke="#2D2D2D" stroke-width="1.5"/>
+  <path d="M128,110 Q125,105 128,100 Q131,95 128,90" fill="none" stroke="#2D2D2D" stroke-width="2"/>
+  <circle cx="139" cy="78" r="22" fill="#4ECDC4" stroke="#2D2D2D" stroke-width="2"/>
+  <circle cx="130" cy="70" r="14" fill="#45B7AA" stroke="#2D2D2D" stroke-width="1.5"/>
+  <circle cx="148" cy="72" r="12" fill="#5EE0D6" stroke="#2D2D2D" stroke-width="1.5"/>
+  <circle cx="139" cy="65" r="10" fill="#6BE8DE" stroke="#2D2D2D" stroke-width="1.5"/>
+
+  <!-- 左侧草地 -->
+  <rect x="20" y="90" width="100" height="58" fill="#8BC34A" stroke="#2D2D2D" stroke-width="1.5"/>
+  <rect x="20" y="90" width="100" height="58" fill="url(#dots)"/>
+  
+  <!-- 右侧草地 -->
+  <rect x="200" y="90" width="100" height="58" fill="#FFE66D" stroke="#2D2D2D" stroke-width="1.5"/>
+  <rect x="200" y="90" width="100" height="58" fill="url(#stripes)"/>
+
+  <!-- 小房子（左侧） -->
+  <rect x="40" y="105" width="30" height="22" fill="#FF6B6B" stroke="#2D2D2D" stroke-width="1.5"/>
+  <polygon points="35,105 55,92 75,105" fill="#FF4757" stroke="#2D2D2D" stroke-width="1.5"/>
+  <rect x="50" y="112" width="8" height="8" fill="#4ECDC4" stroke="#2D2D2D" stroke-width="1"/>
+  <rect x="60" y="112" width="8" height="8" fill="#FFE66D" stroke="#2D2D2D" stroke-width="1"/>
+
+  <!-- 小房子（右侧） -->
+  <rect x="235" y="100" width="35" height="25" fill="#4ECDC4" stroke="#2D2D2D" stroke-width="1.5"/>
+  <polygon points="230,100 252,85 275,100" fill="#FF6B6B" stroke="#2D2D2D" stroke-width="1.5"/>
+  <rect x="245" y="108" width="10" height="10" fill="#FFE66D" stroke="#2D2D2D" stroke-width="1"/>
+  <rect x="258" y="108" width="10" height="10" fill="#FFF" stroke="#2D2D2D" stroke-width="1"/>
+
+  <!-- 蘑菇 -->
+  <rect x="170" y="118" width="3" height="8" fill="#F5F0E8" stroke="#2D2D2D" stroke-width="1"/>
+  <ellipse cx="171.5" cy="118" rx="6" ry="4" fill="#FF4757" stroke="#2D2D2D" stroke-width="1.5"/>
+  <circle cx="169" cy="116" r="1.5" fill="#FFF"/>
+  <circle cx="174" cy="117" r="1" fill="#FFF"/>
+
+  <!-- 小树 -->
+  <rect x="195" y="108" width="4" height="12" fill="#D4A574" stroke="#2D2D2D" stroke-width="1"/>
+  <circle cx="197" cy="103" r="8" fill="#4ECDC4" stroke="#2D2D2D" stroke-width="1.5"/>
+  <circle cx="193" cy="100" r="5" fill="#45B7AA" stroke="#2D2D2D" stroke-width="1"/>
+
+  <!-- 河中小船 -->
+  <path d="M100,125 L115,125 L110,132 L105,132 Z" fill="#FF6B6B" stroke="#2D2D2D" stroke-width="1.5"/>
+  <rect x="107" y="118" width="2" height="7" fill="#D4A574" stroke="#2D2D2D" stroke-width="0.8"/>
+
+  <!-- 紫色硬阴影 -->
+  <rect x="20" y="130" width="100" height="4" fill="#7B2D8B" opacity="0.3"/>
+  <rect x="200" y="130" width="100" height="4" fill="#7B2D8B" opacity="0.3"/>
+  <ellipse cx="139" cy="115" rx="20" ry="3" fill="#7B2D8B" opacity="0.25"/>
+
+  <!-- 花朵点缀 -->
+  <circle cx="30" cy="120" r="3" fill="#FF6B6B" stroke="#2D2D2D" stroke-width="0.8"/>
+  <circle cx="75" cy="125" r="2.5" fill="#FFE66D" stroke="#2D2D2D" stroke-width="0.8"/>
+  <circle cx="215" cy="118" r="3" fill="#FF4757" stroke="#2D2D2D" stroke-width="0.8"/>
+  <circle cx="270" cy="125" r="2.5" fill="#4ECDC4" stroke="#2D2D2D" stroke-width="0.8"/>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="20" y="130" width="80" height="34" rx="8" fill="url(#grid)" opacity="0.15"/>
+  
+  <!-- 装饰性孟菲斯图案 -->
+  <circle cx="290" cy="55" r="8" fill="none" stroke="#FF4757" stroke-width="2"/>
+  <circle cx="290" cy="55" r="3" fill="#FFE66D"/>
+  <path d="M25,50 L35,40 L45,50 L35,60 Z" fill="none" stroke="#4ECDC4" stroke-width="1.5"/>
+  <path d="M270,70 L280,60 L290,70 L280,80 Z" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+</svg>

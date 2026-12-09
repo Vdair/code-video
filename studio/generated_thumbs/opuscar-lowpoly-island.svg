@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a3e"/>
+      <stop offset="40%" stop-color="#2d2b55"/>
+      <stop offset="70%" stop-color="#4a3f6b"/>
+      <stop offset="100%" stop-color="#6b5b8a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4a6b"/>
+      <stop offset="100%" stop-color="#1a3050"/>
+    </linearGradient>
+    <linearGradient id="islandTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ec850"/>
+      <stop offset="100%" stop-color="#5da83a"/>
+    </linearGradient>
+    <linearGradient id="islandLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a8c2a"/>
+      <stop offset="100%" stop-color="#3a6b20"/>
+    </linearGradient>
+    <linearGradient id="islandRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a6b20"/>
+      <stop offset="100%" stop-color="#2a5015"/>
+    </linearGradient>
+    <linearGradient id="roofRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e85d5d"/>
+      <stop offset="100%" stop-color="#c44a4a"/>
+    </linearGradient>
+    <linearGradient id="roofBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5d9ce8"/>
+      <stop offset="100%" stop-color="#4a7ec4"/>
+    </linearGradient>
+    <linearGradient id="roofYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c060"/>
+      <stop offset="100%" stop-color="#d4a040"/>
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6d3"/>
+      <stop offset="100%" stop-color="#e0c8a8"/>
+    </linearGradient>
+    <linearGradient id="wallDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4b896"/>
+      <stop offset="100%" stop-color="#b89870"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="0.6" fill="#fff" opacity="0.7"/>
+      <circle cx="15" cy="12" r="0.4" fill="#fff" opacity="0.5"/>
+      <circle cx="8" cy="18" r="0.5" fill="#fff" opacity="0.6"/>
+      <circle cx="18" cy="3" r="0.7" fill="#fff" opacity="0.8"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+  <rect width="320" height="180" fill="url(#stars)"/>
+
+  <!-- 月亮 -->
+  <circle cx="260" cy="35" r="12" fill="#ffe8c0" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="265" cy="32" r="10" fill="url(#sky)" opacity="0.8"/>
+
+  <!-- 水面 -->
+  <polygon points="0,130 320,130 320,180 0,180" fill="url(#water)"/>
+  <polygon points="0,130 320,130 320,135 0,135" fill="#3a5a7a" opacity="0.5"/>
+
+  <!-- 主岛 - 大岛 -->
+  <polygon points="160,95 210,120 160,145 110,120" fill="url(#islandTop)"/>
+  <polygon points="110,120 160,145 160,155 110,130" fill="url(#islandRight)"/>
+  <polygon points="110,120 160,95 160,105 110,130" fill="url(#islandLeft)"/>
+
+  <!-- 主岛上的房子1 - 红屋顶 -->
+  <polygon points="145,100 160,92 175,100" fill="url(#roofRed)"/>
+  <polygon points="145,100 160,108 160,92" fill="#d45a5a"/>
+  <polygon points="160,92 175,100 160,108" fill="#b84848"/>
+  <polygon points="148,100 160,107 160,115 148,108" fill="url(#wallLight)"/>
+  <polygon points="160,107 172,100 172,108 160,115" fill="url(#wallDark)"/>
+  <rect x="153" y="103" width="4" height="5" fill="#4a3520" transform="skewY(15)"/>
+
+  <!-- 主岛上的房子2 - 蓝屋顶 -->
+  <polygon points="125,108 138,101 151,108" fill="url(#roofBlue)"/>
+  <polygon points="125,108 138,115 138,101" fill="#4a7ec4"/>
+  <polygon points="138,101 151,108 138,115" fill="#3a6aac"/>
+  <polygon points="128,108 138,114 138,121 128,115" fill="url(#wallLight)"/>
+  <polygon points="138,114 148,108 148,115 138,121" fill="url(#wallDark)"/>
+
+  <!-- 主岛上的树 -->
+  <polygon points="170,105 175,95 180,105" fill="#3a8a20"/>
+  <polygon points="170,105 175,112 175,95" fill="#2a6a15"/>
+  <polygon points="175,95 180,105 175,112" fill="#1a5010"/>
+  <rect x="174" y="110" width="2" height="5" fill="#6b4a30"/>
+
+  <!-- 小岛1 - 左上 -->
+  <polygon points="60,80 85,93 60,106 35,93" fill="url(#islandTop)"/>
+  <polygon points="35,93 60,106 60,114 35,101" fill="url(#islandRight)"/>
+  <polygon points="35,93 60,80 60,88 35,101" fill="url(#islandLeft)"/>
+  <!-- 小房子 -->
+  <polygon points="52,86 60,82 68,86" fill="url(#roofYellow)"/>
+  <polygon points="52,86 60,91 60,82" fill="#c4a040"/>
+  <polygon points="60,82 68,86 60,91" fill="#a08030"/>
+  <polygon points="54,86 60,90 60,96 54,92" fill="url(#wallLight)"/>
+  <polygon points="60,90 66,86 66,92 60,96" fill="url(#wallDark)"/>
+
+  <!-- 小岛2 - 右上 -->
+  <polygon points="230,75 255,88 230,101 205,88" fill="url(#islandTop)"/>
+  <polygon points="205,88 230,101 230,109 205,96" fill="url(#islandRight)"/>
+  <polygon points="205,88 230,75 230,83 205,96" fill="url(#islandLeft)"/>
+  <!-- 小房子 -->
+  <polygon points="222,82 230,78 238,82" fill="url(#roofRed)"/>
+  <polygon points="222,82 230,87 230,78" fill="#d45a5a"/>
+  <polygon points="230,78 238,82 230,87" fill="#b84848"/>
+  <polygon points="224,82 230,86 230,92 224,88" fill="url(#wallLight)"/>
+  <polygon points="230,86 236,82 236,88 230,92" fill="url(#wallDark)"/>
+
+  <!-- 小岛3 - 左下 -->
+  <polygon points="40,115 60,126 40,137 20,126" fill="url(#islandTop)"/>
+  <polygon points="20,126 40,137 40,143 20,132" fill="url(#islandRight)"/>
+  <polygon points="20,126 40,115 40,121 20,132" fill="url(#islandLeft)"/>
+  <!-- 树 -->
+  <polygon points="35,118 40,110 45,118" fill="#3a8a20"/>
+  <polygon points="35,118 40,123 40,110" fill="#2a6a15"/>
+  <polygon points="40,110 45,118 40,123" fill="#1a5010"/>
+
+  <!-- 小岛4 - 右下 -->
+  <polygon points="250,110 270,121 250,132 230,121" fill="url(#islandTop)"/>
+  <polygon points="230,121 250,132 250,138 230,127" fill="url(#islandRight)"/>
+  <polygon points="230,121 250,110 250,116 230,127" fill="url(#islandLeft)"/>
+  <!-- 小塔 -->
+  <polygon points="245,114 250,110 255,114" fill="url(#roofBlue)"/>
+  <polygon points="245,114 250,118 250,110" fill="#4a7ec4"/>
+  <polygon points="250,110 255,114 250,118" fill="#3a6aac"/>
+  <polygon points="247,114 250,117 250,122 247,119" fill="url(#wallLight)"/>
+  <polygon points="250,117 253,114 253,119 250,122" fill="url(#wallDark)"/>
+
+  <!-- 小岛5 - 中上漂浮 -->
+  <polygon points="180,65 198,75 180,85 162,75" fill="url(#islandTop)"/>
+  <polygon points="162,75 180,85 180,91 162,81" fill="url(#islandRight)"/>
+  <polygon points="162,75 180,65 180,71 162,81" fill="url(#islandLeft)"/>
+  <!-- 小树 -->
+  <polygon points="176,69 180,63 184,69" fill="#3a8a20"/>
+  <polygon points="176,69 180,74 180,63" fill="#2a6a15"/>
+  <polygon points="180,63 184,69 180,74" fill="#1a5010"/>
+
+  <!-- 音符粒子 -->
+  <text x="95" y="70" font-size="8" fill="#ffe8c0" opacity="0.8" filter="url(#glow)">♪</text>
+  <text x="200" y="55" font-size="7" fill="#ffe8c0" opacity="0.7" filter="url(#glow)">♫</text>
+  <text x="280" y="95" font-size="6" fill="#ffe8c0" opacity="0.6" filter="url(#glow)">♪</text>
+  <text x="30" y="100" font-size="7" fill="#ffe8c0" opacity="0.7" filter="url(#glow)">♫</text>
+  <text x="155" y="75" font-size="6" fill="#ffe8c0" opacity="0.8" filter="url(#glow)">♪</text>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#water)" opacity="0.6"/>
+</svg>

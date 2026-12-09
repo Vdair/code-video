@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e2a"/>
+      <stop offset="60%" stop-color="#141b3d"/>
+      <stop offset="100%" stop-color="#1a2148"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="50%" stop-color="#ffd93d"/>
+      <stop offset="100%" stop-color="#6bcbff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 星点 -->
+  <circle cx="30" cy="25" r="1.2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="80" cy="15" r="0.8" fill="#ffffff" opacity="0.4"/>
+  <circle cx="150" cy="30" r="1" fill="#ffffff" opacity="0.3"/>
+  <circle cx="250" cy="20" r="1.5" fill="#ffffff" opacity="0.45"/>
+  <circle cx="290" cy="40" r="0.9" fill="#ffffff" opacity="0.35"/>
+  <circle cx="200" cy="12" r="0.7" fill="#ffffff" opacity="0.5"/>
+  <circle cx="110" cy="45" r="0.6" fill="#ffffff" opacity="0.3"/>
+  <circle cx="270" cy="55" r="0.8" fill="#ffffff" opacity="0.25"/>
+
+  <!-- 银河螺旋（左上角大尺度） -->
+  <g transform="translate(60,50)" filter="url(#softGlow)">
+    <ellipse cx="0" cy="0" rx="38" ry="16" fill="none" stroke="#8899cc" stroke-width="2" opacity="0.5" transform="rotate(-20)"/>
+    <ellipse cx="0" cy="0" rx="28" ry="10" fill="none" stroke="#aabbdd" stroke-width="1.5" opacity="0.6" transform="rotate(-20)"/>
+    <ellipse cx="0" cy="0" rx="16" ry="6" fill="#ffd93d" opacity="0.7" transform="rotate(-20)"/>
+    <circle cx="0" cy="0" r="4" fill="#fff8e0" opacity="0.9"/>
+  </g>
+
+  <!-- 太阳系尺度：土星 -->
+  <g transform="translate(140,55)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="10" fill="#f5c76a"/>
+    <circle cx="0" cy="0" r="7" fill="#f7d98b"/>
+    <ellipse cx="0" cy="0" rx="16" ry="5" fill="none" stroke="#e8b85a" stroke-width="2.5" transform="rotate(-15)"/>
+  </g>
+
+  <!-- 行星尺度：地球 -->
+  <g transform="translate(210,48)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="7" fill="#4aa3df"/>
+    <path d="M-5,-2 Q-2,-4 3,-1 Q5,1 2,3 Q-1,5 -4,2 Z" fill="#5cb85c"/>
+    <path d="M-3,4 Q0,6 3,3" fill="none" stroke="#3a8ac0" stroke-width="1.5"/>
+  </g>
+
+  <!-- 城市尺度：建筑群 -->
+  <g transform="translate(30,100)" filter="url(#glow)">
+    <rect x="0" y="20" width="14" height="25" fill="#2a3a6a"/>
+    <rect x="3" y="15" width="8" height="5" fill="#3d4f7a"/>
+    <rect x="16" y="12" width="10" height="33" fill="#31406e"/>
+    <rect x="19" y="8" width="4" height="4" fill="#4a5f8a"/>
+    <rect x="28" y="25" width="12" height="20" fill="#283a60"/>
+    <rect x="31" y="18" width="6" height="7" fill="#3a4d75"/>
+    <!-- 窗户 -->
+    <rect x="5" y="24" width="2" height="2" fill="#ffd93d" opacity="0.7"/>
+    <rect x="9" y="30" width="2" height="2" fill="#ffd93d" opacity="0.5"/>
+    <rect x="20" y="20" width="2" height="2" fill="#ffd93d" opacity="0.6"/>
+    <rect x="33" y="28" width="2" height="2" fill="#ffd93d" opacity="0.4"/>
+  </g>
+
+  <!-- 人体尺度：人物剪影 -->
+  <g transform="translate(120,105)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="5" fill="#f0dcc0"/>
+    <rect x="-4" y="5" width="8" height="14" rx="2" fill="#e05a5a"/>
+    <line x1="-3" y1="8" x2="-8" y2="16" stroke="#f0dcc0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="3" y1="8" x2="8" y2="16" stroke="#f0dcc0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-2" y1="19" x2="-5" y2="28" stroke="#f0dcc0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="2" y1="19" x2="5" y2="28" stroke="#f0dcc0" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 细胞尺度 -->
+  <g transform="translate(200,105)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="12" fill="#7ac74f" opacity="0.6"/>
+    <circle cx="0" cy="0" r="8" fill="#8ed46a" opacity="0.8"/>
+    <circle cx="0" cy="0" r="4" fill="#a8e080"/>
+    <circle cx="-3" cy="-2" r="1.5" fill="#c8f0a0"/>
+  </g>
+
+  <!-- 病毒尺度 -->
+  <g transform="translate(260,105)" filter="url(#glow)">
+    <circle cx="0" cy="0" r="10" fill="#e05a5a"/>
+    <circle cx="0" cy="0" r="6" fill="#f07878"/>
+    <line x1="0" y1="-10" x2="0" y2="-16" stroke="#e05a5a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="-17" r="2.5" fill="#f0a0a0"/>
+    <line x1="9" y1="-4" x2="15" y2="-7" stroke="#e05a5a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="16" cy="-8" r="2.5" fill="#f0a0a0"/>
+    <line x1="7" y1="7" x2="11" y2="12" stroke="#e05a5a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="13" r="2.5" fill="#f0a0a0"/>
+    <line x1="-7" y1="7" x2="-11" y2="12" stroke="#e05a5a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-12" cy="13" r="2.5" fill="#f0a0a0"/>
+    <line x1="-9" y1="-4" x2="-15" y2="-7" stroke="#e05a5a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-16" cy="-8" r="2.5" fill="#f0a0a0"/>
+  </g>
+
+  <!-- 探测器角色（镜头眼） -->
+  <g transform="translate(165,135)" filter="url(#glow)">
+    <!-- 身体 -->
+    <rect x="-8" y="-5" width="16" height="14" rx="4" fill="#4a6fa5"/>
+    <!-- 镜头眼睛 -->
+    <circle cx="0" cy="-2" r="6" fill="#1a1a3a"/>
+    <circle cx="0" cy="-2" r="4" fill="#2a2a5a"/>
+    <circle cx="0" cy="-2" r="2.5" fill="#4488cc"/>
+    <circle cx="1" cy="-3" r="1" fill="#ffffff" opacity="0.8"/>
+    <!-- 天线 -->
+    <line x1="-5" y1="-5" x2="-9" y2="-12" stroke="#4a6fa5" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="-9" cy="-13" r="2" fill="#ff6b6b" filter="url(#glow)"/>
+    <line x1="5" y1="-5" x2="9" y2="-12" stroke="#4a6fa5" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="9" cy="-13" r="2" fill="#ff6b6b" filter="url(#glow)"/>
+    <!-- 底部推进器 -->
+    <ellipse cx="0" cy="10" rx="4" ry="2" fill="#6bcbff" opacity="0.7"/>
+  </g>
+
+  <!-- 点线引导路径：从银河到病毒 -->
+  <path d="M70,55 Q100,70 125,60 Q150,50 160,70 Q175,90 200,75 Q230,60 260,80 Q280,95 265,105" fill="none" stroke="#ffd93d" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.7"/>
+  <circle cx="70" cy="55" r="2" fill="#ffd93d" opacity="0.8"/>
+  <circle cx="125" cy="60" r="2" fill="#ffd93d" opacity="0.8"/>
+  <circle cx="200" cy="75" r="2" fill="#ffd93d" opacity="0.8"/>
+  <circle cx="260" cy="80" r="2" fill="#ffd93d" opacity="0.8"/>
+
+  <!-- 尺度标尺（右下角） -->
+  <g transform="translate(220,150)">
+    <rect x="0" y="0" width="90" height="6" rx="3" fill="url(#ribbonGrad)" opacity="0.8"/>
+    <circle cx="0" cy="3" r="4" fill="#ff6b6b" opacity="0.9"/>
+    <circle cx="30" cy="3" r="4" fill="#ffd93d" opacity="0.9"/>
+    <circle cx="60" cy="3" r="4" fill="#6bcbff" opacity="0.9"/>
+    <circle cx="90" cy="3" r="4" fill="#4a6fa5" opacity="0.9"/>
+    <text x="0" y="16" font-size="5" fill="#ffffff" opacity="0.7" text-anchor="middle">10^21m</text>
+    <text x="30" y="16" font-size="5" fill="#ffffff" opacity="0.7" text-anchor="middle">10^6m</text>
+    <text x="60" y="16" font-size="5" fill="#ffffff" opacity="0.7" text-anchor="middle">10^0m</text>
+    <text x="90" y="16" font-size="5" fill="#ffffff" opacity="0.7" text-anchor="middle">10^-6m</text>
+  </g>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="140" width="80" height="40" fill="url(#bg)" opacity="0.5"/>
+</svg>

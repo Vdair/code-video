@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f0e6"/>
+      <stop offset="1" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="inkFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a1a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="waterInk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2a2a" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#2a2a2a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2a2a2a" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="inkBleed">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softEdge">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <filter id="mistBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- 宣纸背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 远山 - 淡墨 -->
+  <path d="M0 95 Q40 60 80 90 Q110 50 150 85 Q190 55 230 88 Q270 60 320 90 L320 130 L0 130Z" fill="#3a3a3a" opacity="0.25" filter="url(#mistBlur)"/>
+  <path d="M0 105 Q50 75 100 100 Q140 70 190 98 Q240 72 320 100 L320 130 L0 130Z" fill="#2a2a2a" opacity="0.18" filter="url(#mistBlur)"/>
+
+  <!-- 水面 - 留白与墨痕 -->
+  <rect x="0" y="130" width="320" height="50" fill="url(#waterInk)"/>
+  <path d="M0 140 Q40 135 80 142 Q120 148 160 138 Q200 132 240 144 Q280 150 320 140" stroke="#2a2a2a" stroke-width="1.2" fill="none" opacity="0.35" filter="url(#softEdge)"/>
+  <path d="M0 155 Q60 148 120 156 Q180 162 240 152 Q280 148 320 155" stroke="#2a2a2a" stroke-width="0.8" fill="none" opacity="0.25" filter="url(#softEdge)"/>
+
+  <!-- 断流剑痕 - 水面中线 -->
+  <path d="M40 145 L280 138" stroke="#1a1a1a" stroke-width="2" opacity="0.6" filter="url(#inkBleed)"/>
+  <path d="M60 150 L260 143" stroke="#1a1a1a" stroke-width="1" opacity="0.3" filter="url(#softEdge)"/>
+
+  <!-- 侠客 - 几笔勾勒 -->
+  <g filter="url(#inkBleed)">
+    <!-- 身体 - 一笔侧锋 -->
+    <path d="M155 95 Q158 105 152 115 Q148 122 155 128" stroke="#1a1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- 头 -->
+    <ellipse cx="156" cy="90" rx="6" ry="7" fill="#1a1a1a" opacity="0.85"/>
+    <!-- 斗笠 -->
+    <path d="M148 87 Q156 78 164 87" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+    <!-- 飘带/衣袂 -->
+    <path d="M152 100 Q140 108 128 112 Q118 115 108 112" stroke="#1a1a1a" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M155 105 Q165 112 175 115 Q185 118 195 114" stroke="#1a1a1a" stroke-width="1.8" fill="none" opacity="0.6"/>
+    <!-- 剑 - 一剑断流 -->
+    <path d="M160 95 L230 130" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M225 127 L235 133 L228 135 Z" fill="#1a1a1a" opacity="0.7"/>
+    <!-- 剑穗 -->
+    <path d="M162 97 Q170 100 168 108 Q166 115 172 118" stroke="#1a1a1a" stroke-width="1.2" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- 水花飞溅 - 剑断流处 -->
+  <g stroke="#1a1a1a" fill="none" stroke-linecap="round" filter="url(#inkBleed)">
+    <path d="M225 132 Q220 125 215 128" stroke-width="1.5" opacity="0.6"/>
+    <path d="M230 135 Q228 126 222 122" stroke-width="1" opacity="0.5"/>
+    <path d="M218 130 Q212 124 208 128" stroke-width="1.2" opacity="0.45"/>
+    <path d="M235 133 Q232 124 238 120" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- 踏水波纹 -->
+  <g stroke="#1a1a1a" fill="none" filter="url(#softEdge)">
+    <ellipse cx="155" cy="133" rx="18" ry="3" stroke-width="1" opacity="0.5"/>
+    <ellipse cx="155" cy="133" rx="28" ry="5" stroke-width="0.7" opacity="0.3"/>
+    <ellipse cx="155" cy="133" rx="38" ry="7" stroke-width="0.5" opacity="0.15"/>
+  </g>
+
+  <!-- 飞鸟 - 远处墨点 -->
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M60 60 Q65 55 70 60 Q75 55 80 60"/>
+    <path d="M85 50 Q88 47 91 50 Q94 47 97 50" stroke-width="1" opacity="0.35"/>
+  </g>
+
+  <!-- 印章 -->
+  <rect x="278" y="148" width="16" height="16" rx="2" fill="#c23a2a" opacity="0.8"/>
+  <rect x="280" y="150" width="12" height="12" rx="1" fill="none" stroke="#f5f0e6" stroke-width="0.8" opacity="0.6"/>
+  <text x="283" y="159" font-size="7" fill="#f5f0e6" opacity="0.7" font-family="serif">墨</text>
+
+  <!-- 暗角遮罩 -->
+  <rect width="320" height="180" fill="url(#inkFade)" opacity="0.08"/>
+</svg>

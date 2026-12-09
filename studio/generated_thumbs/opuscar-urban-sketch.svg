@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+      <feComponentTransfer in="textured">
+        <feFuncA type="linear" slope="0.92"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="fade1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c96f3b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c96f3b" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="fade2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a7c59" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a7c59" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="fade3" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4a373" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#d4a373" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa8b8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7fa8b8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- cream paper background -->
+  <rect width="320" height="180" fill="#f5efdf" filter="url(#paper)"/>
+
+  <!-- sky wash -->
+  <path d="M0,0 L320,0 L320,70 Q280,50 240,65 Q200,80 160,55 Q120,30 80,60 Q50,75 30,55 L0,50 Z" fill="url(#skyWash)" filter="url(#wash)" opacity="0.8"/>
+
+  <!-- green wash for trees/park -->
+  <ellipse cx="60" cy="100" rx="55" ry="45" fill="url(#fade2)" filter="url(#wash)"/>
+  <ellipse cx="250" cy="95" rx="50" ry="40" fill="url(#fade2)" filter="url(#wash)" opacity="0.8"/>
+  <ellipse cx="160" cy="130" rx="70" ry="30" fill="url(#fade2)" filter="url(#wash)" opacity="0.7"/>
+
+  <!-- warm wash on building -->
+  <path d="M100,55 L100,120 L180,120 L180,55 Z" fill="url(#fade1)" filter="url(#wash)" opacity="0.7"/>
+  <path d="M100,55 L140,30 L180,55 Z" fill="url(#fade3)" filter="url(#wash)" opacity="0.6"/>
+
+  <!-- small accent wash - hat -->
+  <ellipse cx="195" cy="148" rx="18" ry="8" fill="#c96f3b" filter="url(#wash)" opacity="0.5"/>
+
+  <!-- ===== PEN LINES ===== -->
+  <g fill="none" stroke="#5b3a24" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+
+    <!-- building outline -->
+    <path d="M98,56 L98,121 M98,56 L140,29 L182,56 M182,56 L182,121 M98,121 L182,121"/>
+    <!-- roof tiles -->
+    <path d="M105,52 L138,31 M112,49 L140,35 M120,46 L142,38 M128,43 L144,40"/>
+    <path d="M145,31 L175,50 M152,35 L172,47 M160,39 L170,44"/>
+    <!-- door -->
+    <path d="M128,121 L128,95 Q140,88 152,95 L152,121"/>
+    <!-- windows -->
+    <path d="M108,70 L122,70 L122,84 L108,84 Z"/>
+    <path d="M158,70 L172,70 L172,84 L158,84 Z"/>
+    <path d="M108,96 L122,96 L122,108 L108,108 Z"/>
+    <path d="M158,96 L172,96 L172,108 L158,108 Z"/>
+    <!-- window cross lines -->
+    <path d="M115,70 L115,84 M108,77 L122,77"/>
+    <path d="M165,70 L165,84 M158,77 L172,77"/>
+    <path d="M115,96 L115,108 M108,102 L122,102"/>
+    <path d="M165,96 L165,108 M158,102 L172,102"/>
+
+    <!-- tree left -->
+    <path d="M40,120 L40,80 M40,80 L30,70 M40,80 L52,68 M40,80 L38,55 M40,80 L55,75"/>
+    <ellipse cx="38" cy="55" rx="18" ry="14" opacity="0.5"/>
+    <ellipse cx="55" cy="68" rx="16" ry="12" opacity="0.5"/>
+    <ellipse cx="30" cy="70" rx="13" ry="10" opacity="0.5"/>
+
+    <!-- tree right -->
+    <path d="M260,115 L260,75 M260,75 L248,65 M260,75 L272,63 M260,75 L258,50"/>
+    <ellipse cx="258" cy="50" rx="16" ry="12" opacity="0.5"/>
+    <ellipse cx="272" cy="63" rx="15" ry="11" opacity="0.5"/>
+    <ellipse cx="248" cy="65" rx="12" ry="9" opacity="0.5"/>
+
+    <!-- ground line -->
+    <path d="M10,130 Q60,126 100,130 Q140,134 180,129 Q220,124 260,130 Q290,134 315,128"/>
+
+    <!-- park bench -->
+    <path d="M195,118 L195,130 M230,118 L230,130 M193,120 L232,120 M196,113 L229,113 M198,113 L198,120 M227,113 L227,120"/>
+
+    <!-- hat on ground -->
+    <path d="M178,148 Q195,138 212,148"/>
+    <ellipse cx="195" cy="148" rx="17" ry="5"/>
+
+    <!-- lamppost -->
+    <path d="M280,130 L280,60 M280,60 L280,48 M275,48 L285,48 M277,52 L283,52"/>
+    <circle cx="280" cy="45" r="3"/>
+
+    <!-- fence -->
+    <path d="M20,115 L20,128 M35,112 L35,128 M50,114 L50,128 M65,112 L65,128 M80,114 L80,128"/>
+    <path d="M18,118 L82,116"/>
+
+    <!-- handwritten-like annotation -->
+    <path d="M215,155 Q220,152 225,155 Q230,158 235,155" stroke-width="0.7"/>
+    <path d="M240,157 Q243,154 246,157" stroke-width="0.7"/>
+    <path d="M250,155 Q254,152 258,155 Q262,158 266,155" stroke-width="0.7"/>
+
+    <!-- small arrow -->
+    <path d="M220,160 L220,170 M220,170 L215,166 M220,170 L225,166" stroke-width="0.7"/>
+
+    <!-- date scribble -->
+    <path d="M20,160 Q25,157 30,160 Q35,163 40,160 Q45,157 50,160" stroke-width="0.6"/>
+    <path d="M55,158 Q58,155 61,158" stroke-width="0.6"/>
+    <path d="M65,160 Q68,157 71,160" stroke-width="0.6"/>
+    <path d="M75,158 Q78,155 81,158" stroke-width="0.6"/>
+  </g>
+
+  <!-- dark gradient mask bottom-right for readability -->
+  <path d="M240,180 L320,180 L320,140 Q300,160 260,170 Z" fill="#2a1a0a" opacity="0.12"/>
+</svg>

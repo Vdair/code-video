@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="paperShadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="1.8" flood-color="#3a2a1a" flood-opacity="0.35"/>
+    </filter>
+    <filter id="stampShadow" x="-8%" y="-8%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1.2" flood-color="#2a1a0a" flood-opacity="0.4"/>
+    </filter>
+    <filter id="engraveTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="textured"/>
+    </filter>
+    <linearGradient id="agedPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4e8c8"/>
+      <stop offset="40%" stop-color="#e8d5a3"/>
+      <stop offset="100%" stop-color="#d4b87a"/>
+    </linearGradient>
+    <linearGradient id="tornRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c43a2a"/>
+      <stop offset="100%" stop-color="#8b1a1a"/>
+    </linearGradient>
+    <linearGradient id="tornBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a5a8c"/>
+      <stop offset="100%" stop-color="#1e3a5c"/>
+    </linearGradient>
+    <linearGradient id="inkFade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1008"/>
+      <stop offset="100%" stop-color="#3a2a18"/>
+    </linearGradient>
+    <pattern id="engraveLines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#2a1a0a" stroke-width="0.3" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景：旧纸桌面 -->
+  <rect width="320" height="180" fill="url(#agedPaper)"/>
+  <rect width="320" height="180" fill="url(#engraveLines)"/>
+
+  <!-- 撕裂色纸层：红色底纸 -->
+  <path d="M15,25 L95,18 L130,35 L140,28 L155,40 L145,55 L120,62 L100,58 L80,70 L50,68 L25,72 L10,60 Z" fill="url(#tornRed)" filter="url(#paperShadow)" opacity="0.9"/>
+  <path d="M12,28 L92,20 L128,36 L138,30 L152,42 L142,56 L118,63 L98,59 L78,71 L48,69 L22,73 L8,61 Z" fill="none" stroke="#f0d8a0" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- 撕裂色纸层：蓝色底纸 -->
+  <path d="M200,15 L280,22 L300,40 L295,65 L270,78 L240,72 L220,85 L195,75 L185,55 L190,35 Z" fill="url(#tornBlue)" filter="url(#paperShadow)" opacity="0.85"/>
+
+  <!-- 航空邮票主体：24美分，印反了 -->
+  <g filter="url(#stampShadow)" transform="translate(55, 35) rotate(-8)">
+    <rect x="0" y="0" width="90" height="60" fill="#f8f0d8" stroke="#8b6914" stroke-width="1.5" rx="1"/>
+    <!-- 邮票齿孔 -->
+    <g fill="#f4e8c8" stroke="#8b6914" stroke-width="0.8">
+      <circle cx="0" cy="5" r="2.5"/><circle cx="0" cy="15" r="2.5"/><circle cx="0" cy="25" r="2.5"/><circle cx="0" cy="35" r="2.5"/><circle cx="0" cy="45" r="2.5"/><circle cx="0" cy="55" r="2.5"/>
+      <circle cx="90" cy="5" r="2.5"/><circle cx="90" cy="15" r="2.5"/><circle cx="90" cy="25" r="2.5"/><circle cx="90" cy="35" r="2.5"/><circle cx="90" cy="45" r="2.5"/><circle cx="90" cy="55" r="2.5"/>
+      <circle cx="5" cy="0" r="2.5"/><circle cx="15" cy="0" r="2.5"/><circle cx="25" cy="0" r="2.5"/><circle cx="35" cy="0" r="2.5"/><circle cx="45" cy="0" r="2.5"/><circle cx="55" cy="0" r="2.5"/><circle cx="65" cy="0" r="2.5"/><circle cx="75" cy="0" r="2.5"/><circle cx="85" cy="0" r="2.5"/>
+      <circle cx="5" cy="60" r="2.5"/><circle cx="15" cy="60" r="2.5"/><circle cx="25" cy="60" r="2.5"/><circle cx="35" cy="60" r="2.5"/><circle cx="45" cy="60" r="2.5"/><circle cx="55" cy="60" r="2.5"/><circle cx="65" cy="60" r="2.5"/><circle cx="75" cy="60" r="2.5"/><circle cx="85" cy="60" r="2.5"/>
+    </g>
+    <!-- 邮票内框 -->
+    <rect x="6" y="6" width="78" height="48" fill="none" stroke="#8b6914" stroke-width="0.8"/>
+    <!-- 飞机剪影（印反了——镜像） -->
+    <g transform="translate(45, 30) scale(-1, 1)">
+      <path d="M-20,-12 L-10,-18 L5,-18 L15,-12 L20,-8 L25,-6 L28,-4 L30,0 L28,4 L25,6 L20,8 L15,12 L5,18 L-10,18 L-20,12 L-18,8 L-12,6 L-8,4 L-6,0 L-8,-4 L-12,-6 L-18,-8 Z" fill="#2a1a0a" opacity="0.85"/>
+      <path d="M-15,-8 L-8,-12 L5,-12 L12,-8" fill="none" stroke="#f8f0d8" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="3" fill="#f8f0d8" opacity="0.5"/>
+    </g>
+    <!-- 面值：24¢ -->
+    <text x="45" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#2a1a0a" transform="scale(-1, 1) translate(-90, 0)">24¢</text>
+    <text x="45" y="16" text-anchor="middle" font-family="Georgia, serif" font-size="5" fill="#8b6914" transform="scale(-1, 1) translate(-90, 0)">U.S. AIR MAIL</text>
+    <!-- 红色“印反”标记 -->
+    <text x="70" y="25" font-family="Courier, monospace" font-size="7" fill="#c43a2a" font-weight="bold" transform="rotate(15, 70, 25)">REVERSED</text>
+  </g>
+
+  <!-- 剪刀剪开的散落碎片 -->
+  <g filter="url(#stampShadow)">
+    <rect x="160" y="55" width="22" height="18" fill="#f8f0d8" stroke="#8b6914" stroke-width="0.8" transform="rotate(12, 171, 64)"/>
+    <rect x="175" y="70" width="18" height="14" fill="#f8f0d8" stroke="#8b6914" stroke-width="0.8" transform="rotate(-15, 184, 77)"/>
+    <rect x="150" y="80" width="15" height="20" fill="#f8f0d8" stroke="#8b6914" stroke-width="0.8" transform="rotate(25, 157, 90)"/>
+  </g>
+
+  <!-- 档案编号标签 -->
+  <g transform="translate(195, 95)">
+    <rect x="0" y="0" width="70" height="22" fill="#f4e8c8" stroke="#5a3a1a" stroke-width="1" filter="url(#paperShadow)"/>
+    <text x="5" y="9" font-family="Courier, monospace" font-size="5" fill="#5a3a1a">LOT № 66</text>
+    <text x="5" y="17" font-family="Courier, monospace" font-size="5" fill="#5a3a1a">MISSING</text>
+    <rect x="55" y="3" width="12" height="16" fill="#c43a2a" opacity="0.7"/>
+    <text x="58" y="14" font-family="Courier, monospace" font-size="6" fill="#f8f0d8" font-weight="bold">?</text>
+  </g>
+
+  <!-- 手写笔记 -->
+  <g transform="translate(20, 120)">
+    <text x="0" y="0" font-family="Georgia, serif" font-size="7" fill="#3a2a18" font-style="italic">Purchased for $24 — 1918</text>
+    <text x="0" y="12" font-family="Georgia, serif" font-size="6" fill="#5a3a1a">Cut apart, scattered.</text>
+    <text x="0" y="22" font-family="Georgia, serif" font-size="6" fill="#5a3a1a">№ 66 still unaccounted for.</text>
+    <!-- 下划线 -->
+    <line x1="0" y1="26" x2="95" y2="26" stroke="#8b6914" stroke-width="0.5" stroke-dasharray="2,2"/>
+  </g>
+
+  <!-- 数据雕刻数字：24 -->
+  <g transform="translate(240, 55)" filter="url(#engraveTexture)">
+    <text x="0" y="0" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="url(#inkFade)" opacity="0.7">24</text>
+    <!-- 雕刻线条 -->
+    <line x1="2" y1="4" x2="2" y2="22" stroke="#1a1008" stroke-width="0.8"/>
+    <line x1="8" y1="2" x2="8" y2="24" stroke="#1a1008" stroke-width="1.2"/>
+    <line x1="14" y1="0" x2="14" y2="26" stroke="#1a1008" stroke-width="1.5"/>
+    <line x1="20" y1="2" x2="20" y2="24" stroke="#1a1008" stroke-width="1.2"/>
+    <line x1="26" y1="4" x2="26" y2="22" stroke="#1a1008" stroke-width="0.8"/>
+  </g>
+
+  <!-- 放大镜观察细节 -->
+  <g transform="translate(260, 130)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#5a3a1a" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="12" fill="#f8f0d8" opacity="0.3"/>
+    <line x1="10" y1="10" x2="20" y2="20" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 放大镜内的小邮票碎片 -->
+    <rect x="-6" y="-5" width="12" height="10" fill="#f8f0d8" stroke="#8b6914" stroke-width="0.6" transform="rotate(-5)"/>
+    <text x="-3" y="2" font-family="Georgia, serif" font-size="4" fill="#2a1a0a">¢</text>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="260" y="140" width="60" height="40" fill="url(#agedPaper)" opacity="0.6"/>
+  <path d="M260,140 L320,140 L320,180 L260,180 Z" fill="#2a1a0a" opacity="0.15"/>
+
+  <!-- 纸边卷角 -->
+  <path d="M310,10 L320,10 L320,25 L315,20 Z" fill="#d4b87a" opacity="0.6"/>
+  <path d="M10,170 L10,180 L25,180 L20,175 Z" fill="#d4b87a" opacity="0.5"/>
+</svg>

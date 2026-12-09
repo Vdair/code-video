@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5c05a"/>
+      <stop offset="45%" stop-color="#e8a03c"/>
+      <stop offset="100%" stop-color="#c47a2e"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b1a"/>
+      <stop offset="100%" stop-color="#d42a0a"/>
+    </linearGradient>
+    <linearGradient id="heatHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0a040" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#b04010" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="lampFlicker">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <pattern id="laceCarve" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <circle cx="1" cy="1" r="0.6" fill="#2a0a00" opacity="0.6"/>
+      <circle cx="3" cy="3" r="0.6" fill="#2a0a00" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- backdrop / screen -->
+  <rect width="320" height="180" fill="url(#bgGlow)"/>
+  <rect width="320" height="180" fill="url(#heatHaze)"/>
+
+  <!-- distant scorched earth -->
+  <path d="M0,150 Q40,138 80,144 T160,140 T240,146 T320,138 L320,180 L0,180Z" fill="#5a1e0a" opacity="0.55"/>
+  <path d="M0,158 Q60,150 120,155 T240,152 T320,156 L320,180 L0,180Z" fill="#3d1205" opacity="0.7"/>
+
+  <!-- ten suns in sky -->
+  <g filter="url(#softGlow)">
+    <circle cx="30" cy="22" r="10" fill="url(#sunGlow)" opacity="0.85"/>
+    <circle cx="70" cy="14" r="9" fill="url(#sunGlow)" opacity="0.8"/>
+    <circle cx="115" cy="20" r="11" fill="url(#sunGlow)" opacity="0.9"/>
+    <circle cx="160" cy="12" r="8" fill="url(#sunGlow)" opacity="0.75"/>
+    <circle cx="205" cy="18" r="10" fill="url(#sunGlow)" opacity="0.85"/>
+    <circle cx="250" cy="14" r="9" fill="url(#sunGlow)" opacity="0.8"/>
+    <circle cx="290" cy="22" r="10" fill="url(#sunGlow)" opacity="0.85"/>
+    <circle cx="42" cy="42" r="7" fill="url(#sunGlow)" opacity="0.6"/>
+    <circle cx="140" cy="38" r="8" fill="url(#sunGlow)" opacity="0.65"/>
+    <circle cx="228" cy="40" r="7" fill="url(#sunGlow)" opacity="0.6"/>
+  </g>
+
+  <!-- falling shot suns (being hit) -->
+  <g filter="url(#lampFlicker)">
+    <circle cx="105" cy="55" r="5" fill="#e04010" opacity="0.7"/>
+    <circle cx="195" cy="50" r="4.5" fill="#e04010" opacity="0.65"/>
+    <circle cx="280" cy="58" r="5" fill="#e04010" opacity="0.7"/>
+  </g>
+
+  <!-- scorched tree silhouettes -->
+  <path d="M18,145 L22,110 L26,145" stroke="#2a0a00" stroke-width="2.5" fill="none" opacity="0.8"/>
+  <path d="M22,115 L14,100 M22,120 L30,105" stroke="#2a0a00" stroke-width="1.8" fill="none" opacity="0.7"/>
+  <path d="M295,142 L300,100 L305,142" stroke="#2a0a00" stroke-width="2.5" fill="none" opacity="0.8"/>
+  <path d="M300,108 L292,94 M300,112 L308,96" stroke="#2a0a00" stroke-width="1.8" fill="none" opacity="0.7"/>
+
+  <!-- Hou Yi the archer - shadow puppet silhouette -->
+  <g filter="url(#softGlow)">
+    <!-- body -->
+    <path d="M145,130 L148,95 L155,88 L160,95 L163,130" fill="#1a0500" stroke="#1a0500" stroke-width="1.2"/>
+    <!-- head profile -->
+    <path d="M148,95 L146,82 L150,76 L156,78 L158,84 L155,88" fill="#1a0500" stroke="#1a0500" stroke-width="1"/>
+    <!-- topknot / headdress -->
+    <path d="M150,76 L148,68 L154,70 L156,78" fill="#1a0500"/>
+    <circle cx="151" cy="67" r="2.5" fill="#1a0500"/>
+    <!-- eye slit (lace-like cutout) -->
+    <circle cx="152" cy="80" r="1.3" fill="#f5c05a" opacity="0.8"/>
+    <!-- arm holding bow -->
+    <path d="M155,100 L170,88 L180,90" stroke="#1a0500" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- drawing arm -->
+    <path d="M158,102 L175,108 L185,104" stroke="#1a0500" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- bow -->
+    <path d="M175,78 Q190,95 178,118" stroke="#1a0500" stroke-width="3" fill="none"/>
+    <path d="M175,78 L178,118" stroke="#1a0500" stroke-width="1" fill="none" opacity="0.6"/>
+    <!-- bowstring -->
+    <path d="M175,78 L185,104" stroke="#d4a030" stroke-width="1.2" fill="none"/>
+    <!-- arrow -->
+    <line x1="185" y1="104" x2="210" y2="58" stroke="#1a0500" stroke-width="2.2"/>
+    <path d="M210,58 L207,62 L212,60" fill="#1a0500"/>
+    <!-- legs in stride -->
+    <path d="M155,130 L150,148 L158,150" stroke="#1a0500" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M162,130 L168,148 L160,150" stroke="#1a0500" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- flowing sash -->
+    <path d="M148,108 Q138,118 142,130 Q146,122 150,112" fill="#1a0500" opacity="0.85"/>
+    <path d="M163,110 Q172,122 168,134" stroke="#1a0500" stroke-width="2.5" fill="none" opacity="0.8"/>
+    <!-- carved lace pattern on body -->
+    <circle cx="154" cy="112" r="2" fill="#f5c05a" opacity="0.45"/>
+    <circle cx="158" cy="120" r="1.8" fill="#f5c05a" opacity="0.4"/>
+    <circle cx="151" cy="122" r="1.5" fill="#f5c05a" opacity="0.35"/>
+  </g>
+
+  <!-- ground shadow / scorch marks -->
+  <ellipse cx="155" cy="152" rx="30" ry="4" fill="#2a0a00" opacity="0.5"/>
+  <ellipse cx="60" cy="155" rx="20" ry="3" fill="#2a0a00" opacity="0.35"/>
+  <ellipse cx="260" cy="154" rx="18" ry="3" fill="#2a0a00" opacity="0.35"/>
+
+  <!-- decorative lace border (carved pattern) -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#laceCarve)" opacity="0.25"/>
+
+  <!-- dark gradient mask for corner identification -->
+  <path d="M320,180 L320,130 Q280,140 250,180Z" fill="#1a0500" opacity="0.3"/>
+  <path d="M0,180 L0,145 Q35,152 55,180Z" fill="#1a0500" opacity="0.25"/>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2418"/>
+      <stop offset="100%" stop-color="#1a0e08"/>
+    </linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#000" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <!-- 旧纸纹理 -->
+  <rect width="320" height="180" fill="url(#halftone)" opacity="0.3"/>
+
+  <!-- 厨房地板线（透视） -->
+  <line x1="0" y1="150" x2="320" y2="150" stroke="#2a1a10" stroke-width="2"/>
+  <line x1="0" y1="165" x2="320" y2="165" stroke="#2a1a10" stroke-width="1.5" opacity="0.5"/>
+  <line x1="60" y1="150" x2="30" y2="180" stroke="#2a1a10" stroke-width="1" opacity="0.4"/>
+  <line x1="140" y1="150" x2="130" y2="180" stroke="#2a1a10" stroke-width="1" opacity="0.4"/>
+  <line x1="220" y1="150" x2="230" y2="180" stroke="#2a1a10" stroke-width="1" opacity="0.4"/>
+  <line x1="300" y1="150" x2="320" y2="180" stroke="#2a1a10" stroke-width="1" opacity="0.4"/>
+
+  <!-- 后方橱柜/窗户线条 -->
+  <rect x="10" y="15" width="50" height="60" rx="2" fill="none" stroke="#2a1a10" stroke-width="2"/>
+  <line x1="35" y1="15" x2="35" y2="75" stroke="#2a1a10" stroke-width="1.5"/>
+  <line x1="10" y1="45" x2="60" y2="45" stroke="#2a1a10" stroke-width="1.5"/>
+
+  <!-- 台面线条 -->
+  <line x1="0" y1="95" x2="320" y2="95" stroke="#2a1a10" stroke-width="2.5"/>
+
+  <!-- 咖啡杯身体（橡皮管风格：大眼睛、手套手、夸张姿态） -->
+  <g filter="url(#rough)">
+    <!-- 杯身 -->
+    <path d="M95,60 Q100,95 105,115 L175,115 Q180,95 185,60 Z" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+    <!-- 杯口 -->
+    <ellipse cx="140" cy="60" rx="45" ry="10" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+    <ellipse cx="140" cy="60" rx="38" ry="7" fill="url(#coffee)"/>
+    <!-- 咖啡液面波纹 -->
+    <path d="M112,60 Q125,57 140,60 Q155,63 168,60" fill="none" stroke="#fff" stroke-width="1" opacity="0.5"/>
+
+    <!-- 杯柄 -->
+    <path d="M185,75 Q210,75 210,95 Q210,115 180,115" fill="none" stroke="#1a0e08" stroke-width="3"/>
+
+    <!-- 眼睛（夸张卡通眼） -->
+    <ellipse cx="125" cy="80" rx="12" ry="14" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+    <ellipse cx="155" cy="80" rx="12" ry="14" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+    <circle cx="128" cy="82" r="5" fill="#1a0e08"/>
+    <circle cx="158" cy="82" r="5" fill="#1a0e08"/>
+    <circle cx="130" cy="80" r="2" fill="#fff"/>
+    <circle cx="160" cy="80" r="2" fill="#fff"/>
+
+    <!-- 眉毛（夸张表情） -->
+    <line x1="112" y1="64" x2="138" y2="68" stroke="#1a0e08" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="168" y1="64" x2="142" y2="68" stroke="#1a0e08" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- 嘴巴（张嘴大笑） -->
+    <path d="M120,100 Q140,120 160,100" fill="#1a0e08" stroke="#1a0e08" stroke-width="2"/>
+    <path d="M125,102 Q140,112 155,102" fill="#fff"/>
+
+    <!-- 手套手（追赶姿势） -->
+    <g>
+      <!-- 左手套 -->
+      <path d="M100,105 Q80,100 65,90 Q55,85 50,90 Q45,95 55,100 Q65,105 80,108" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+      <circle cx="52" cy="92" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+      <circle cx="48" cy="97" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+      <circle cx="56" cy="99" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+      <!-- 右手套（向前抓） -->
+      <path d="M180,100 Q200,95 215,85 Q225,78 230,82 Q235,88 225,95 Q215,103 200,108" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+      <circle cx="228" cy="84" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+      <circle cx="232" cy="89" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+      <circle cx="226" cy="92" r="4" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+    </g>
+
+    <!-- 腿/脚（奔跑姿态） -->
+    <path d="M110,115 L100,135 Q98,142 105,143 L115,140" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+    <path d="M170,115 L180,135 Q182,142 175,143 L165,140" fill="#fff" stroke="#1a0e08" stroke-width="2.5"/>
+    <!-- 鞋子 -->
+    <ellipse cx="108" cy="142" rx="10" ry="4" fill="#1a0e08"/>
+    <ellipse cx="172" cy="142" rx="10" ry="4" fill="#1a0e08"/>
+  </g>
+
+  <!-- 逃跑的方糖（橡皮管风格：小短腿、惊恐眼） -->
+  <g filter="url(#rough)">
+    <!-- 方糖身体 -->
+    <rect x="235" y="105" width="28" height="28" rx="3" fill="#fff" stroke="#1a0e08" stroke-width="2.5" transform="rotate(-8,249,119)"/>
+    <!-- 高光 -->
+    <rect x="240" y="110" width="8" height="6" rx="1" fill="#e8e0d0" transform="rotate(-8,244,113)"/>
+
+    <!-- 惊恐眼睛 -->
+    <circle cx="244" cy="116" r="5" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+    <circle cx="256" cy="116" r="5" fill="#fff" stroke="#1a0e08" stroke-width="2"/>
+    <circle cx="245" cy="117" r="2.5" fill="#1a0e08"/>
+    <circle cx="257" cy="117" r="2.5" fill="#1a0e08"/>
+
+    <!-- 张嘴（尖叫） -->
+    <ellipse cx="250" cy="126" rx="5" ry="6" fill="#1a0e08"/>
+
+    <!-- 小短腿（快速奔跑） -->
+    <line x1="240" y1="133" x2="233" y2="145" stroke="#1a0e08" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="258" y1="133" x2="265" y2="145" stroke="#1a0e08" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 小鞋子 -->
+    <ellipse cx="231" cy="146" rx="6" ry="3" fill="#1a0e08"/>
+    <ellipse cx="267" cy="146" rx="6" ry="3" fill="#1a0e08"/>
+
+    <!-- 汗滴 -->
+    <path d="M232,102 Q234,96 236,102" fill="none" stroke="#1a0e08" stroke-width="1.5"/>
+    <path d="M262,100 Q264,94 266,100" fill="none" stroke="#1a0e08" stroke-width="1.5"/>
+  </g>
+
+  <!-- 速度线（表现追逐动感） -->
+  <line x1="200" y1="100" x2="220" y2="100" stroke="#1a0e08" stroke-width="1.5" opacity="0.6"/>
+  <line x1="195" y1="110" x2="218" y2="110" stroke="#1a0e08" stroke-width="1.5" opacity="0.6"/>
+  <line x1="198" y1="120" x2="215" y2="120" stroke="#1a0e08" stroke-width="1.5" opacity="0.6"/>
+  <line x1="205" y1="90" x2="225" y2="90" stroke="#1a0e08" stroke-width="1" opacity="0.4"/>
+
+  <!-- 音符（爵士乐氛围） -->
+  <text x="30" y="50" font-size="14" fill="#1a0e08" opacity="0.6" font-family="serif">♪</text>
+  <text x="280" y="40" font-size="16" fill="#1a0e08" opacity="0.6" font-family="serif">♫</text>
+  <text x="260" y="70" font-size="10" fill="#1a0e08" opacity="0.4" font-family="serif">♪</text>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="140" width="100" height="40" fill="url(#bg)" opacity="0.01"/>
+  <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1a0e08" stop-opacity="0.25"/>
+    <stop offset="100%" stop-color="#1a0e08" stop-opacity="0"/>
+  </linearGradient>
+  <rect x="0" y="0" width="60" height="180" fill="url(#vignette)"/>
+</svg>

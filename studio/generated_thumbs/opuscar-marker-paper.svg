@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfdf8"/>
+      <stop offset="100%" stop-color="#f3f0e8"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00000018"/>
+      <stop offset="100%" stop-color="#00000000"/>
+    </linearGradient>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 纸面 -->
+  <rect x="0" y="0" width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 纸张边缘细线 -->
+  <rect x="4" y="4" width="312" height="172" fill="none" stroke="#d8d4c8" stroke-width="0.6" rx="2"/>
+
+  <!-- 标题区 -->
+  <text x="20" y="24" font-family="Comic Sans MS, cursive, sans-serif" font-size="9" fill="#333" font-weight="bold" filter="url(#rough)">海边能看多远？</text>
+  <line x1="20" y1="28" x2="110" y2="28" stroke="#333" stroke-width="0.8" stroke-dasharray="2,2"/>
+
+  <!-- 海平面与地球弧线（蓝色=已知） -->
+  <path d="M 30 120 Q 160 100 290 120" fill="none" stroke="#1a5f9e" stroke-width="1.8" stroke-linecap="round" filter="url(#rough)"/>
+  <text x="250" y="118" font-family="Comic Sans MS, cursive" font-size="7" fill="#1a5f9e">海平面</text>
+
+  <!-- 地球圆弧示意 -->
+  <path d="M 30 100 Q 160 140 290 100" fill="none" stroke="#1a5f9e" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.7"/>
+
+  <!-- 小人站在岸边（黑色马克笔） -->
+  <circle cx="80" cy="105" r="5" fill="none" stroke="#222" stroke-width="1.6" filter="url(#rough)"/>
+  <line x1="80" y1="110" x2="80" y2="128" stroke="#222" stroke-width="1.6" filter="url(#rough)"/>
+  <line x1="72" y1="116" x2="88" y2="116" stroke="#222" stroke-width="1.4" filter="url(#rough)"/>
+  <line x1="80" y1="128" x2="75" y2="138" stroke="#222" stroke-width="1.3" filter="url(#rough)"/>
+  <line x1="80" y1="128" x2="85" y2="138" stroke="#222" stroke-width="1.3" filter="url(#rough)"/>
+
+  <!-- 视线从眼睛到海平线（红色=所求） -->
+  <line x1="80" y1="105" x2="210" y2="112" stroke="#c0392b" stroke-width="1.8" stroke-linecap="round" filter="url(#rough)"/>
+  <text x="140" y="100" font-family="Comic Sans MS, cursive" font-size="7" fill="#c0392b">视线距离 d</text>
+
+  <!-- 高度标注箭头 -->
+  <line x1="62" y1="105" x2="62" y2="138" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="3,2" filter="url(#rough)"/>
+  <line x1="58" y1="105" x2="62" y2="105" stroke="#c0392b" stroke-width="1" filter="url(#rough)"/>
+  <line x1="58" y1="138" x2="62" y2="138" stroke="#c0392b" stroke-width="1" filter="url(#rough)"/>
+  <text x="38" y="124" font-family="Comic Sans MS, cursive" font-size="7" fill="#c0392b">h</text>
+
+  <!-- 公式区域 -->
+  <rect x="20" y="145" width="280" height="28" fill="#f9f7f0" stroke="#ccc8ba" stroke-width="0.5" rx="3"/>
+  <text x="30" y="157" font-family="Comic Sans MS, cursive, sans-serif" font-size="8" fill="#222" filter="url(#rough)">d ≈ 3.57 × √h  (km)</text>
+  <text x="30" y="169" font-family="Comic Sans MS, cursive, sans-serif" font-size="7" fill="#c0392b" filter="url(#rough)">爬高100倍 → 只看远10倍！</text>
+
+  <!-- 右侧小标注 -->
+  <text x="215" y="148" font-family="Comic Sans MS, cursive" font-size="6" fill="#888">h=1.7m → d≈4.7km</text>
+  <text x="215" y="158" font-family="Comic Sans MS, cursive" font-size="6" fill="#888">h=170m → d≈46km</text>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="150" width="80" height="30" fill="url(#shadow)" opacity="0.4"/>
+
+  <!-- 马克笔笔触装饰 -->
+  <path d="M 15 15 Q 20 10 25 15" fill="none" stroke="#222" stroke-width="1.2" opacity="0.5" filter="url(#rough)"/>
+  <path d="M 295 170 Q 300 166 305 170" fill="none" stroke="#1a5f9e" stroke-width="1.2" opacity="0.5" filter="url(#rough)"/>
+</svg>

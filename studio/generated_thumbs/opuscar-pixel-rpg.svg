@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0a2e"/>
+      <stop offset="45%" stop-color="#3d1a5c"/>
+      <stop offset="75%" stop-color="#7a2e4d"/>
+      <stop offset="100%" stop-color="#c85a3a"/>
+    </linearGradient>
+    <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8d0"/>
+      <stop offset="100%" stop-color="#e8a030"/>
+    </linearGradient>
+    <linearGradient id="saveBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a0e8ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4090c0" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="pixelGrid" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+    </pattern>
+    <filter id="crt">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="overlay" result="blend"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 0.1 0.2 0.35 0.5 0.7 0.85 1"/>
+        <feFuncG type="discrete" tableValues="0 0.1 0.2 0.35 0.5 0.7 0.85 1"/>
+        <feFuncB type="discrete" tableValues="0 0.1 0.2 0.35 0.5 0.7 0.85 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- 背景天空 -->
+  <rect width="320" height="180" fill="url(#skyGrad)"/>
+
+  <!-- 星星 -->
+  <rect x="30" y="15" width="2" height="2" fill="#fff" opacity="0.8"/>
+  <rect x="80" y="8" width="2" height="2" fill="#fff" opacity="0.6"/>
+  <rect x="140" y="20" width="2" height="2" fill="#fff" opacity="0.7"/>
+  <rect x="210" y="10" width="2" height="2" fill="#fff" opacity="0.5"/>
+  <rect x="260" y="25" width="2" height="2" fill="#fff" opacity="0.8"/>
+  <rect x="300" y="12" width="2" height="2" fill="#fff" opacity="0.6"/>
+  <rect x="55" y="30" width="2" height="2" fill="#fff" opacity="0.4"/>
+  <rect x="175" y="35" width="2" height="2" fill="#fff" opacity="0.5"/>
+
+  <!-- 远景城堡轮廓 -->
+  <rect x="40" y="60" width="8" height="30" fill="#2a1040"/>
+  <rect x="48" y="55" width="6" height="35" fill="#2a1040"/>
+  <rect x="54" y="50" width="8" height="40" fill="#2a1040"/>
+  <rect x="62" y="58" width="6" height="32" fill="#2a1040"/>
+  <rect x="68" y="62" width="10" height="28" fill="#2a1040"/>
+  <rect x="78" y="55" width="6" height="35" fill="#2a1040"/>
+  <rect x="84" y="50" width="8" height="40" fill="#2a1040"/>
+  <rect x="92" y="60" width="6" height="30" fill="#2a1040"/>
+  <!-- 城堡尖顶 -->
+  <rect x="56" y="46" width="4" height="4" fill="#c83a6a"/>
+  <rect x="86" y="46" width="4" height="4" fill="#c83a6a"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="95" width="320" height="85" fill="#1a0a2e"/>
+  <rect x="0" y="95" width="320" height="3" fill="#3d1a5c"/>
+
+  <!-- 地面砖块纹理 -->
+  <rect x="0" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="16" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="32" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="48" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="64" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="80" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="96" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="112" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="128" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="144" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="160" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="176" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="192" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="208" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="224" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="240" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="256" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="272" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="288" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+  <rect x="304" y="100" width="8" height="4" fill="#2a1040" opacity="0.6"/>
+
+  <!-- 最终Boss之门 -->
+  <rect x="240" y="55" width="40" height="40" fill="#1a0a2e" stroke="#c85a3a" stroke-width="2"/>
+  <rect x="244" y="59" width="32" height="32" fill="#0d0618"/>
+  <rect x="248" y="63" width="24" height="24" fill="url(#doorGlow)" opacity="0.8"/>
+  <!-- 门上的符文 -->
+  <rect x="256" y="70" width="4" height="4" fill="#c83a6a"/>
+  <rect x="260" y="74" width="4" height="4" fill="#c83a6a"/>
+  <rect x="252" y="74" width="4" height="4" fill="#c83a6a"/>
+  <rect x="256" y="78" width="4" height="4" fill="#c83a6a"/>
+  <!-- 门框装饰 -->
+  <rect x="238" y="53" width="4" height="44" fill="#7a2e4d"/>
+  <rect x="278" y="53" width="4" height="44" fill="#7a2e4d"/>
+  <rect x="240" y="53" width="40" height="4" fill="#7a2e4d"/>
+
+  <!-- 存档点光柱 -->
+  <rect x="155" y="80" width="10" height="50" fill="url(#saveBeam)" opacity="0.7"/>
+  <rect x="157" y="80" width="6" height="50" fill="#a0e8ff" opacity="0.5"/>
+  <rect x="158" y="80" width="4" height="50" fill="#fff" opacity="0.4"/>
+
+  <!-- 存档点底座 -->
+  <rect x="148" y="130" width="24" height="6" fill="#3d1a5c"/>
+  <rect x="146" y="136" width="28" height="4" fill="#2a1040"/>
+  <rect x="152" y="128" width="16" height="4" fill="#5a2a6a"/>
+  <!-- 存档水晶 -->
+  <rect x="156" y="118" width="8" height="10" fill="#a0e8ff" opacity="0.8"/>
+  <rect x="157" y="116" width="6" height="4" fill="#fff" opacity="0.9"/>
+  <rect x="158" y="114" width="4" height="4" fill="#fff" opacity="1"/>
+
+  <!-- 勇士角色（16-bit风格） -->
+  <!-- 身体 -->
+  <rect x="120" y="110" width="12" height="14" fill="#c83a6a"/>
+  <!-- 头部 -->
+  <rect x="122" y="102" width="8" height="10" fill="#e8c080"/>
+  <!-- 头发 -->
+  <rect x="120" y="100" width="12" height="4" fill="#c85a3a"/>
+  <rect x="122" y="98" width="8" height="3" fill="#c85a3a"/>
+  <!-- 眼睛 -->
+  <rect x="124" y="106" width="2" height="2" fill="#1a0a2e"/>
+  <rect x="128" y="106" width="2" height="2" fill="#1a0a2e"/>
+  <!-- 剑 -->
+  <rect x="130" y="100" width="2" height="20" fill="#c0c0c0"/>
+  <rect x="130" y="98" width="2" height="3" fill="#e0e0e0"/>
+  <rect x="128" y="112" width="6" height="2" fill="#a08040"/>
+  <rect x="128" y="114" width="4" height="1" fill="#806030"/>
+  <!-- 盾牌 -->
+  <rect x="114" y="108" width="8" height="10" fill="#4090c0"/>
+  <rect x="115" y="110" width="6" height="6" fill="#a0c8e0"/>
+  <rect x="116" y="112" width="4" height="3" fill="#fff" opacity="0.5"/>
+  <!-- 腿 -->
+  <rect x="120" y="124" width="4" height="6" fill="#2a1040"/>
+  <rect x="128" y="124" width="4" height="6" fill="#2a1040"/>
+  <!-- 靴子 -->
+  <rect x="118" y="130" width="6" height="4" fill="#1a0a2e"/>
+  <rect x="128" y="130" width="6" height="4" fill="#1a0a2e"/>
+
+  <!-- 存档对话框 -->
+  <rect x="60" y="140" width="200" height="36" fill="#0d0618" stroke="#7a2e4d" stroke-width="2"/>
+  <rect x="62" y="142" width="196" height="32" fill="#1a0a2e"/>
+  <!-- 对话框文字 -->
+  <rect x="70" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="76" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="82" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="88" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="94" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="100" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="106" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="112" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="118" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="124" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="130" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="136" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="142" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="148" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="154" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="160" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="166" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="172" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="178" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="184" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="190" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="196" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="202" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="208" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="214" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="220" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="226" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="232" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="238" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="244" y="146" width="3" height="3" fill="#e8c080"/>
+  <rect x="250" y="146" width="3" height="3" fill="#e8c080"/>
+
+  <!-- 第二行文字 -->
+  <rect x="70" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="76" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="82" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="88" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="94" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="100" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="106" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="112" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="118" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="124" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="130" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="136" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="142" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="148" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="154" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="160" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="166" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="172" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="178" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="184" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="190" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="196" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="202" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="208" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="214" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="220" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="226" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="232" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="238" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="244" y="156" width="3" height="3" fill="#a08040"/>
+  <rect x="250" y="156" width="3" height="3" fill="#a08040"/>
+
+  <!-- 菜单选项高亮 -->
+  <rect x="70" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="76" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="82" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="88" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="94" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="100" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="106" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="112" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="118" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="124" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="130" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="136" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="142" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="148" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="154" y="166" width="3" height="3" fill="#c83a6a"/>
+  <rect x="160" y="166" width="3" height="3" fill="#c83a6a"/>
+
+  <!-- 闪烁光标 -->
+  <rect x="66" y="146" width="2" height="4" fill="#fff" opacity="0.9">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- 保存图标 -->
+  <rect x="250" y="148" width="8" height="10" fill="#a08040" stroke="#c0a060" stroke-width="1"/>
+  <rect x="252" y="150" width="4" height="3" fill="#e8c080"/>
+  <rect x="252" y="155" width="4" height="2" fill="#e8c080"/>
+
+  <!-- 暗色遮罩（右下角） -->
+  <rect x="200" y="130" width="120" height="50" fill="#0d0618" opacity="0.4"/>
+
+  <!-- CRT扫描线效果 -->
+  <rect width="320" height="180" fill="url(#pixelGrid)" opacity="0.08"/>
+</svg>

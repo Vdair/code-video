@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="tex"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.88  0 0 0 0.15 0" in="tex" result="grain"/>
+      <feBlend in="SourceGraphic" in2="grain" mode="multiply"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a4e"/>
+      <stop offset="40%" stop-color="#2d3a7a"/>
+      <stop offset="100%" stop-color="#5b6fa0"/>
+    </linearGradient>
+    <linearGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#f5e6a3" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f5e6a3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="moonFace" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffef0"/>
+      <stop offset="70%" stop-color="#fdf5c9"/>
+      <stop offset="100%" stop-color="#e8d48b"/>
+    </radialGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b4513"/>
+      <stop offset="100%" stop-color="#5c2e0a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 纸纹理背景 -->
+  <rect width="320" height="180" fill="#f5f0e0" filter="url(#paper)"/>
+
+  <!-- 夜空 -->
+  <rect width="320" height="180" fill="url(#sky)" opacity="0.85" filter="url(#crayon)"/>
+
+  <!-- 星星 -->
+  <g filter="url(#crayon)" fill="#ffeaa7" opacity="0.8">
+    <circle cx="45" cy="30" r="1.8"/>
+    <circle cx="120" cy="18" r="1.2"/>
+    <circle cx="200" cy="25" r="1.5"/>
+    <circle cx="260" cy="40" r="1.3"/>
+    <circle cx="290" cy="15" r="1.6"/>
+    <circle cx="80" cy="55" r="1.0"/>
+    <circle cx="170" cy="50" r="1.4"/>
+    <circle cx="240" cy="65" r="1.1"/>
+    <circle cx="30" cy="70" r="1.3"/>
+    <circle cx="300" cy="55" r="1.2"/>
+  </g>
+
+  <!-- 月亮光晕 -->
+  <circle cx="230" cy="55" r="45" fill="url(#moonGlow)" filter="url(#crayon)" opacity="0.6"/>
+
+  <!-- 月亮本体 -->
+  <g filter="url(#crayon)">
+    <circle cx="230" cy="55" r="28" fill="url(#moonFace)" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <!-- 月亮闭眼（失眠疲惫） -->
+    <path d="M218 48 Q224 44 230 48" fill="none" stroke="#8b6914" stroke-width="2" stroke-linecap="round"/>
+    <path d="M238 48 Q244 44 250 48" fill="none" stroke="#8b6914" stroke-width="2" stroke-linecap="round"/>
+    <!-- 月亮小嘴（微微叹气） -->
+    <ellipse cx="234" cy="62" rx="4" ry="2.5" fill="#8b6914" opacity="0.6"/>
+    <!-- 月亮腮红 -->
+    <circle cx="218" cy="56" r="4" fill="#e8a0a0" opacity="0.35"/>
+    <circle cx="250" cy="56" r="4" fill="#e8a0a0" opacity="0.35"/>
+  </g>
+
+  <!-- 音符飘向月亮 -->
+  <g filter="url(#crayon)" fill="none" stroke="#ffeaa7" stroke-width="1.8" opacity="0.7">
+    <path d="M155 100 Q160 85 155 70 Q150 55 158 42"/>
+    <path d="M170 95 Q175 78 168 62 Q162 48 170 35"/>
+    <path d="M185 90 Q190 72 183 55 Q177 40 185 28"/>
+  </g>
+  <g filter="url(#crayon)" fill="#ffeaa7" opacity="0.7">
+    <text x="152" y="38" font-size="10" font-family="serif">♪</text>
+    <text x="167" y="30" font-size="9" font-family="serif">♫</text>
+    <text x="182" y="24" font-size="8" font-family="serif">♪</text>
+  </g>
+
+  <!-- 屋顶 -->
+  <g filter="url(#crayon)">
+    <polygon points="20,130 160,70 300,130" fill="url(#roof)" stroke="#3e1a00" stroke-width="2" stroke-dasharray="4 2"/>
+    <!-- 瓦片纹理 -->
+    <line x1="90" y1="100" x2="230" y2="100" stroke="#3e1a00" stroke-width="1" opacity="0.5"/>
+    <line x1="55" y1="115" x2="265" y2="115" stroke="#3e1a00" stroke-width="1" opacity="0.5"/>
+    <!-- 烟囱 -->
+    <rect x="240" y="75" width="18" height="35" fill="#6b3a2a" stroke="#3e1a00" stroke-width="1.5"/>
+    <!-- 烟 -->
+    <circle cx="249" cy="68" r="4" fill="#ccc" opacity="0.4"/>
+    <circle cx="253" cy="58" r="5" fill="#ccc" opacity="0.3"/>
+    <circle cx="248" cy="48" r="6" fill="#ccc" opacity="0.2"/>
+  </g>
+
+  <!-- 房屋墙壁 -->
+  <g filter="url(#crayon)">
+    <rect x="50" y="130" width="220" height="50" fill="#e8d5b7" stroke="#8b6914" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <!-- 窗户 -->
+    <rect x="80" y="140" width="22" height="22" fill="#2d3a7a" stroke="#5c2e0a" stroke-width="1.5" rx="2"/>
+    <line x1="91" y1="140" x2="91" y2="162" stroke="#5c2e0a" stroke-width="1"/>
+    <line x1="80" y1="151" x2="102" y2="151" stroke="#5c2e0a" stroke-width="1"/>
+    <!-- 窗户暖光 -->
+    <rect x="81" y="141" width="20" height="20" fill="#ffeaa7" opacity="0.3" rx="1"/>
+  </g>
+
+  <!-- 小女孩 -->
+  <g filter="url(#crayon)">
+    <!-- 身体（睡衣） -->
+    <ellipse cx="160" cy="118" rx="14" ry="18" fill="#f8c8dc" stroke="#c47a9a" stroke-width="1.5" stroke-dasharray="2 1"/>
+    <!-- 头 -->
+    <circle cx="160" cy="95" r="12" fill="#fce4d6" stroke="#d4a574" stroke-width="1.2"/>
+    <!-- 头发 -->
+    <path d="M148 90 Q148 80 160 78 Q172 80 172 90" fill="#5c2e0a" stroke="#3e1a00" stroke-width="1"/>
+    <path d="M148 90 Q145 100 148 108" fill="none" stroke="#5c2e0a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M172 90 Q175 100 172 108" fill="none" stroke="#5c2e0a" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 眼睛（闭眼唱歌） -->
+    <path d="M153 93 Q156 90 159 93" fill="none" stroke="#3e1a00" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M161 93 Q164 90 167 93" fill="none" stroke="#3e1a00" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- 微笑 -->
+    <path d="M155 100 Q160 105 165 100" fill="none" stroke="#c47a9a" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- 腮红 -->
+    <circle cx="152" cy="98" r="3" fill="#f0a0a0" opacity="0.4"/>
+    <circle cx="168" cy="98" r="3" fill="#f0a0a0" opacity="0.4"/>
+    <!-- 手臂（伸向月亮） -->
+    <path d="M170 110 Q185 95 195 80" fill="none" stroke="#fce4d6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 110 Q140 100 135 90" fill="none" stroke="#fce4d6" stroke-width="4" stroke-linecap="round"/>
+    <!-- 小手 -->
+    <circle cx="195" cy="78" r="3" fill="#fce4d6" stroke="#d4a574" stroke-width="0.8"/>
+    <circle cx="135" cy="88" r="3" fill="#fce4d6" stroke="#d4a574" stroke-width="0.8"/>
+    <!-- 脚 -->
+    <ellipse cx="152" cy="136" rx="6" ry="3" fill="#f8c8dc" stroke="#c47a9a" stroke-width="1"/>
+    <ellipse cx="168" cy="136" rx="6" ry="3" fill="#f8c8dc" stroke="#c47a9a" stroke-width="1"/>
+  </g>
+
+  <!-- 地面/草地 -->
+  <g filter="url(#crayon)">
+    <rect x="0" y="155" width="320" height="25" fill="#4a7c3f" stroke="#2d5a1e" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <!-- 草叶 -->
+    <path d="M10 155 L12 145 L14 155" fill="#5a9c4f" stroke="#2d5a1e" stroke-width="0.8"/>
+    <path d="M40 155 L43 143 L46 155" fill="#5a9c4f" stroke="#2d5a1e" stroke-width="0.8"/>
+    <path d="M280 155 L283 146 L286 155" fill="#5a9c4f" stroke="#2d5a1e" stroke-width="0.8"/>
+    <path d="M310 155 L312 148 L314 155" fill="#5a9c4f" stroke="#2d5a1e" stroke-width="0.8"/>
+  </g>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="120" width="80" height="60" fill="url(#sky)" opacity="0.3"/>
+</svg>

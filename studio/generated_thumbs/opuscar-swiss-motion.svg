@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f0eb"/>
+      <stop offset="1" stop-color="#e8e4dc"/>
+    </linearGradient>
+    <linearGradient id="redBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e63946"/>
+      <stop offset="1" stop-color="#c1121f"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <line x1="20" y1="0" x2="20" y2="20" stroke="#1a1a1a" stroke-width="0.3" opacity="0.15"/>
+      <line x1="0" y1="20" x2="20" y2="20" stroke="#1a1a1a" stroke-width="0.3" opacity="0.15"/>
+    </pattern>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="1.5" flood-color="#1a1a1a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#grid)"/>
+
+  <!-- 顶部细黑条 -->
+  <rect x="0" y="0" width="320" height="4" fill="#1a1a1a"/>
+
+  <!-- 红色主块（信号色） -->
+  <rect x="0" y="4" width="6" height="176" fill="url(#redBlock)"/>
+
+  <!-- 大号标题字块 - 打破网格的一条 -->
+  <g filter="url(#shadow)">
+    <rect x="6" y="0" width="160" height="72" fill="#1a1a1a"/>
+    <text x="18" y="38" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="#f2f0eb" letter-spacing="-1">MUSIK</text>
+    <text x="18" y="64" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="28" fill="#e63946" letter-spacing="-1">FEST</text>
+  </g>
+
+  <!-- 副标题 - 左对齐 -->
+  <text x="6" y="92" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="11" fill="#1a1a1a" letter-spacing="2.5">INTERNATIONAL</text>
+  <text x="6" y="105" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="11" fill="#1a1a1a" letter-spacing="2.5">TYPOGRAPHIC</text>
+  <text x="6" y="118" font-family="Helvetica, Arial, sans-serif" font-weight="400" font-size="11" fill="#1a1a1a" letter-spacing="2.5">STYLE</text>
+
+  <!-- 规则列表 - 模块化网格 -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#1a1a1a" letter-spacing="1">
+    <text x="6" y="138">① ONE TYPEFACE</text>
+    <text x="6" y="148">② ONE SIGNAL COLOUR</text>
+    <text x="6" y="158">③ FLUSH-LEFT TYPE</text>
+    <text x="6" y="168">④ MODULAR GRID</text>
+    <text x="6" y="178" font-weight="700" fill="#e63946">⑤ BREAK ONE RULE</text>
+  </g>
+
+  <!-- 右侧大圆 - 打破网格的元素 -->
+  <circle cx="248" cy="90" r="52" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="248" cy="90" r="38" fill="#e63946" opacity="0.9"/>
+  <circle cx="248" cy="90" r="24" fill="#1a1a1a"/>
+
+  <!-- 右侧信息文字 -->
+  <text x="180" y="150" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="14" fill="#1a1a1a" letter-spacing="1">ZÜRICH</text>
+  <text x="180" y="162" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1a1a1a" letter-spacing="2">TONHALLE</text>
+  <text x="180" y="174" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#e63946" letter-spacing="1.5" font-weight="700">12.04.2025</text>
+
+  <!-- 日期垂直文字 -->
+  <text x="294" y="40" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="9" fill="#1a1a1a" letter-spacing="3" transform="rotate(90,294,40)">KONZERT</text>
+
+  <!-- 底部细黑条 -->
+  <rect x="0" y="176" width="320" height="4" fill="#1a1a1a"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="260" y="140" width="60" height="40" fill="url(#bg)" opacity="0.0"/>
+</svg>

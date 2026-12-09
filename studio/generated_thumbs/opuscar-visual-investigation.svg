@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1e24"/>
+      <stop offset="100%" stop-color="#0d0f12"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e4da"/>
+      <stop offset="100%" stop-color="#d6d0c4"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffdd55" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="redflag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e33b3b"/>
+      <stop offset="100%" stop-color="#b71c1c"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0H0V8" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="dotgrid" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#grid)"/>
+
+  <!-- 时间轴主线 -->
+  <line x1="18" y1="120" x2="302" y2="120" stroke="#8b95a5" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <circle cx="18" cy="120" r="3" fill="#8b95a5"/>
+  <circle cx="302" cy="120" r="3" fill="#ff5252" filter="url(#glow)"/>
+
+  <!-- 时间戳标记 -->
+  <g font-family="monospace" font-size="6" fill="#aab4c0">
+    <text x="40" y="112">14:22:07</text>
+    <text x="100" y="112">14:22:11</text>
+    <text x="160" y="112">14:22:15</text>
+    <text x="220" y="112">14:22:19</text>
+    <text x="275" y="112">14:22:23</text>
+  </g>
+
+  <!-- 证据1：照片框 -->
+  <rect x="30" y="28" width="52" height="38" rx="2" fill="#2a2f36" stroke="#556" stroke-width="0.8"/>
+  <rect x="33" y="31" width="46" height="32" fill="#3d434b"/>
+  <circle cx="48" cy="44" r="6" fill="#5a6270"/>
+  <rect x="40" y="50" width="16" height="10" fill="#5a6270" opacity="0.7"/>
+  <rect x="60" y="50" width="14" height="10" fill="#4a5260" opacity="0.5"/>
+  <!-- 放大圈 -->
+  <circle cx="56" cy="44" r="10" fill="none" stroke="#ff5252" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="63" y1="51" x2="70" y2="58" stroke="#ff5252" stroke-width="0.8"/>
+
+  <!-- 证据2：文档 -->
+  <rect x="95" y="22" width="48" height="44" rx="2" fill="url(#paper)" stroke="#b0a898" stroke-width="0.6"/>
+  <line x1="100" y1="30" x2="138" y2="30" stroke="#555" stroke-width="0.7"/>
+  <line x1="100" y1="36" x2="132" y2="36" stroke="#777" stroke-width="0.5"/>
+  <line x1="100" y1="42" x2="136" y2="42" stroke="#777" stroke-width="0.5"/>
+  <line x1="100" y1="48" x2="128" y2="48" stroke="#777" stroke-width="0.5"/>
+  <line x1="100" y1="54" x2="134" y2="54" stroke="#777" stroke-width="0.5"/>
+  <!-- 高亮标记 -->
+  <rect x="100" y="34" width="28" height="5" fill="url(#highlight)" opacity="0.7" rx="1"/>
+
+  <!-- 证据3：音频波形 -->
+  <rect x="155" y="30" width="50" height="36" rx="2" fill="#161a20" stroke="#333d4a" stroke-width="0.8"/>
+  <g fill="#4fc3f7" opacity="0.85">
+    <rect x="160" y="42" width="2" height="6"/>
+    <rect x="164" y="38" width="2" height="14"/>
+    <rect x="168" y="34" width="2" height="22"/>
+    <rect x="172" y="40" width="2" height="12"/>
+    <rect x="176" y="36" width="2" height="18"/>
+    <rect x="180" y="44" width="2" height="4"/>
+    <rect x="184" y="38" width="2" height="14"/>
+    <rect x="188" y="32" width="2" height="26"/>
+    <rect x="192" y="42" width="2" height="6"/>
+    <rect x="196" y="38" width="2" height="14"/>
+  </g>
+  <!-- 播放头 -->
+  <line x1="178" y1="28" x2="178" y2="68" stroke="#ff5252" stroke-width="1.5" filter="url(#glow)"/>
+
+  <!-- 证据4：地图 -->
+  <rect x="218" y="26" width="56" height="40" rx="2" fill="#1e242c" stroke="#3a4654" stroke-width="0.8"/>
+  <path d="M222,58 L226,50 L232,54 L238,44 L244,50 L250,40 L256,46 L262,36 L268,42 L272,54" fill="none" stroke="#7c8a99" stroke-width="0.8"/>
+  <path d="M228,52 L234,48 L240,52 L246,44 L252,48 L258,40 L264,46" fill="none" stroke="#5a6a78" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <!-- 摄像机位置标记 -->
+  <circle cx="238" cy="44" r="3" fill="#ff5252" filter="url(#glow)"/>
+  <circle cx="256" cy="38" r="2.5" fill="#ffaa00" filter="url(#glow)"/>
+  <circle cx="228" cy="50" r="2" fill="#4fc3f7" filter="url(#glow)"/>
+  <!-- 标签 -->
+  <text x="240" y="42" font-family="sans-serif" font-size="5" fill="#fff" text-anchor="middle">C1</text>
+  <text x="258" y="36" font-family="sans-serif" font-size="5" fill="#fff" text-anchor="middle">C2</text>
+  <text x="230" y="48" font-family="sans-serif" font-size="5" fill="#fff" text-anchor="middle">C3</text>
+
+  <!-- 证据5：引述卡片 -->
+  <rect x="270" y="32" width="40" height="32" rx="1.5" fill="#2a2f36" stroke="#ff5252" stroke-width="0.8"/>
+  <text x="274" y="42" font-family="serif" font-size="6" fill="#e0d8cc" font-style="italic">"I saw</text>
+  <text x="274" y="50" font-family="serif" font-size="6" fill="#e0d8cc" font-style="italic">the man</text>
+  <text x="274" y="58" font-family="serif" font-size="6" fill="#e0d8cc" font-style="italic">at 22:14"</text>
+
+  <!-- 连接线：五路来源指向时间轴 -->
+  <line x1="56" y1="66" x2="56" y2="100" stroke="#ff5252" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <line x1="119" y1="66" x2="119" y2="100" stroke="#ffaa00" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <line x1="180" y1="66" x2="180" y2="100" stroke="#4fc3f7" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <line x1="246" y1="66" x2="246" y2="100" stroke="#ff5252" stroke-width="0.6" stroke-dasharray="2,2"/>
+  <line x1="290" y1="64" x2="290" y2="100" stroke="#ffaa00" stroke-width="0.6" stroke-dasharray="2,2"/>
+
+  <!-- 汇聚点 -->
+  <circle cx="160" cy="120" r="5" fill="none" stroke="#ff5252" stroke-width="1.5" filter="url(#glow)"/>
+  <circle cx="160" cy="120" r="2" fill="#ff5252" filter="url(#glow)"/>
+  <text x="160" y="132" font-family="monospace" font-size="5" fill="#ff5252" text-anchor="middle">DECISIVE</text>
+
+  <!-- 秒表 -->
+  <circle cx="295" cy="140" r="12" fill="none" stroke="#aab4c0" stroke-width="1"/>
+  <circle cx="295" cy="140" r="2" fill="#ff5252"/>
+  <line x1="295" y1="140" x2="295" y2="132" stroke="#ff5252" stroke-width="1"/>
+  <line x1="295" y1="140" x2="300" y2="143" stroke="#aab4c0" stroke-width="0.6"/>
+  <text x="295" y="157" font-family="monospace" font-size="5" fill="#aab4c0" text-anchor="middle">00:04.7</text>
+
+  <!-- 底部遮罩 -->
+  <rect x="0" y="160" width="320" height="20" fill="#0d0f12" opacity="0.6"/>
+  <text x="12" y="173" font-family="monospace" font-size="6" fill="#8b95a5">CASE FILE #042-17</text>
+  <text x="308" y="173" font-family="monospace" font-size="6" fill="#8b95a5" text-anchor="end">5 SOURCES → 1 TRUTH</text>
+</svg>

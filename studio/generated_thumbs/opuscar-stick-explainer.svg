@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe0"/>
+      <stop offset="100%" stop-color="#e8dfc8"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a1a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- paper background -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- faint grid dots -->
+  <g fill="#c4b896" opacity="0.25">
+    <circle cx="20" cy="20" r="0.7"/><circle cx="60" cy="20" r="0.7"/><circle cx="100" cy="20" r="0.7"/>
+    <circle cx="140" cy="20" r="0.7"/><circle cx="180" cy="20" r="0.7"/><circle cx="220" cy="20" r="0.7"/>
+    <circle cx="260" cy="20" r="0.7"/><circle cx="300" cy="20" r="0.7"/>
+    <circle cx="20" cy="60" r="0.7"/><circle cx="60" cy="60" r="0.7"/><circle cx="100" cy="60" r="0.7"/>
+    <circle cx="140" cy="60" r="0.7"/><circle cx="180" cy="60" r="0.7"/><circle cx="220" cy="60" r="0.7"/>
+    <circle cx="260" cy="60" r="0.7"/><circle cx="300" cy="60" r="0.7"/>
+    <circle cx="20" cy="100" r="0.7"/><circle cx="60" cy="100" r="0.7"/><circle cx="100" cy="100" r="0.7"/>
+    <circle cx="140" cy="100" r="0.7"/><circle cx="180" cy="100" r="0.7"/><circle cx="220" cy="100" r="0.7"/>
+    <circle cx="260" cy="100" r="0.7"/><circle cx="300" cy="100" r="0.7"/>
+    <circle cx="20" cy="140" r="0.7"/><circle cx="60" cy="140" r="0.7"/><circle cx="100" cy="140" r="0.7"/>
+    <circle cx="140" cy="140" r="0.7"/><circle cx="180" cy="140" r="0.7"/><circle cx="220" cy="140" r="0.7"/>
+    <circle cx="260" cy="140" r="0.7"/><circle cx="300" cy="140" r="0.7"/>
+  </g>
+
+  <!-- system line -->
+  <line x1="10" y1="150" x2="310" y2="150" stroke="#5b5b5b" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+
+  <!-- single stick figure (left, "you") -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="30" cy="118" r="7"/>
+    <line x1="30" y1="125" x2="30" y2="142"/>
+    <line x1="30" y1="132" x2="20" y2="138"/>
+    <line x1="30" y1="132" x2="40" y2="138"/>
+    <line x1="30" y1="142" x2="22" y2="150"/>
+    <line x1="30" y1="142" x2="38" y2="150"/>
+  </g>
+
+  <!-- continuous curve from first figure to second (one continuous shoulder-to-shoulder arm) -->
+  <path d="M40 128 Q55 122 70 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- second stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="72" cy="118" r="7"/>
+    <line x1="72" y1="125" x2="72" y2="142"/>
+    <line x1="72" y1="132" x2="62" y2="138"/>
+    <line x1="72" y1="132" x2="82" y2="138"/>
+    <line x1="72" y1="142" x2="64" y2="150"/>
+    <line x1="72" y1="142" x2="80" y2="150"/>
+  </g>
+
+  <!-- continuous curve from second to third -->
+  <path d="M82 128 Q97 122 112 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- third stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="114" cy="118" r="7"/>
+    <line x1="114" y1="125" x2="114" y2="142"/>
+    <line x1="114" y1="132" x2="104" y2="138"/>
+    <line x1="114" y1="132" x2="124" y2="138"/>
+    <line x1="114" y1="142" x2="106" y2="150"/>
+    <line x1="114" y1="142" x2="122" y2="150"/>
+  </g>
+
+  <!-- continuous curve from third to fourth -->
+  <path d="M124 128 Q139 122 154 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- fourth stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="156" cy="118" r="7"/>
+    <line x1="156" y1="125" x2="156" y2="142"/>
+    <line x1="156" y1="132" x2="146" y2="138"/>
+    <line x1="156" y1="132" x2="166" y2="138"/>
+    <line x1="156" y1="142" x2="148" y2="150"/>
+    <line x1="156" y1="142" x2="164" y2="150"/>
+  </g>
+
+  <!-- continuous curve from fourth to fifth -->
+  <path d="M166 128 Q181 122 196 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- fifth stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="198" cy="118" r="7"/>
+    <line x1="198" y1="125" x2="198" y2="142"/>
+    <line x1="198" y1="132" x2="188" y2="138"/>
+    <line x1="198" y1="132" x2="208" y2="138"/>
+    <line x1="198" y1="142" x2="190" y2="150"/>
+    <line x1="198" y1="142" x2="206" y2="150"/>
+  </g>
+
+  <!-- continuous curve from fifth to sixth -->
+  <path d="M208 128 Q223 122 238 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- sixth stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="240" cy="118" r="7"/>
+    <line x1="240" y1="125" x2="240" y2="142"/>
+    <line x1="240" y1="132" x2="230" y2="138"/>
+    <line x1="240" y1="132" x2="250" y2="138"/>
+    <line x1="240" y1="142" x2="232" y2="150"/>
+    <line x1="240" y1="142" x2="248" y2="150"/>
+  </g>
+
+  <!-- continuous curve from sixth to seventh -->
+  <path d="M250 128 Q265 122 280 128" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round" filter="url(#rough)"/>
+
+  <!-- seventh stick figure -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <circle cx="282" cy="118" r="7"/>
+    <line x1="282" y1="125" x2="282" y2="142"/>
+    <line x1="282" y1="132" x2="272" y2="138"/>
+    <line x1="282" y1="132" x2="292" y2="138"/>
+    <line x1="282" y1="142" x2="274" y2="150"/>
+    <line x1="282" y1="142" x2="290" y2="150"/>
+  </g>
+
+  <!-- red pulse traveling through the arms -->
+  <circle cx="55" cy="125" r="2.5" fill="#d63031" opacity="0.9">
+    <animate attributeName="cx" values="40;82;124;166;208;250;280" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0.9;0.9;0.9;0.9;0.9;0.9" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- envelope symbol (1967 letter) near top left -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.2" fill="none" opacity="0.7">
+    <rect x="22" y="38" width="26" height="16" rx="1"/>
+    <line x1="22" y1="38" x2="35" y2="48"/>
+    <line x1="48" y1="38" x2="35" y2="48"/>
+    <line x1="22" y1="54" x2="48" y2="54"/>
+  </g>
+  <text x="55" y="50" font-family="monospace" font-size="7" fill="#5b5b5b" opacity="0.7">1967</text>
+
+  <!-- small globe at right edge (people circle the earth) -->
+  <g filter="url(#rough)" stroke="#2a2a2a" stroke-width="1.2" fill="none">
+    <circle cx="294" cy="42" r="16" opacity="0.65"/>
+    <ellipse cx="294" cy="42" rx="8" ry="16" opacity="0.4"/>
+    <line x1="278" y1="42" x2="310" y2="42" opacity="0.4"/>
+  </g>
+  <!-- tiny stick figures around globe -->
+  <g stroke="#2a2a2a" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.75">
+    <circle cx="294" cy="24" r="2.5"/>
+    <line x1="294" y1="27" x2="294" y2="32"/>
+    <line x1="294" y1="29" x2="290" y2="31"/>
+    <line x1="294" y1="29" x2="298" y2="31"/>
+    <circle cx="294" cy="60" r="2.5"/>
+    <line x1="294" y1="63" x2="294" y2="68"/>
+    <line x1="294" y1="65" x2="290" y2="67"/>
+    <line x1="294" y1="65" x2="298" y2="67"/>
+    <circle cx="277" cy="42" r="2.5"/>
+    <line x1="277" y1="45" x2="277" y2="50"/>
+    <line x1="277" y1="47" x2="273" y2="49"/>
+    <line x1="277" y1="47" x2="281" y2="49"/>
+    <circle cx="311" cy="42" r="2.5"/>
+    <line x1="311" y1="45" x2="311" y2="50"/>
+    <line x1="311" y1="47" x2="307" y2="49"/>
+    <line x1="311" y1="47" x2="315" y2="49"/>
+  </g>
+
+  <!-- red accent: small underline under system line -->
+  <line x1="20" y1="153" x2="300" y2="153" stroke="#d63031" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- bottom fade for contrast -->
+  <rect width="320" height="180" fill="url(#fade)" opacity="0.3"/>
+</svg>

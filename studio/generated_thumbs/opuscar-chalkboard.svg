@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d4a3e"/>
+      <stop offset="100%" stop-color="#1e3528"/>
+    </linearGradient>
+    <linearGradient id="wipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e3528" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#1e3528" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#1e3528" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1e3528" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="chalkGlow">
+      <feGaussianBlur stdDeviation="0.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="chalkSoft">
+      <feGaussianBlur stdDeviation="0.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="boardTexture" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.4" fill="#ffffff" opacity="0.03"/>
+      <circle cx="3" cy="3" r="0.3" fill="#ffffff" opacity="0.02"/>
+    </pattern>
+  </defs>
+
+  <!-- 黑板背景 -->
+  <rect width="320" height="180" fill="url(#board)"/>
+  <rect width="320" height="180" fill="url(#boardTexture)"/>
+  
+  <!-- 黑板边框 -->
+  <rect x="2" y="2" width="316" height="176" fill="none" stroke="#8B7355" stroke-width="3" rx="2"/>
+  <rect x="4" y="4" width="312" height="172" fill="none" stroke="#6b5335" stroke-width="1.5" rx="1"/>
+  
+  <!-- 粉笔槽 -->
+  <rect x="10" y="168" width="300" height="8" fill="#5a4a30" rx="2"/>
+  <rect x="10" y="168" width="300" height="2" fill="#7a6a4a"/>
+  
+  <!-- 粉笔头躺着 -->
+  <rect x="270" y="166" width="28" height="3" fill="#e8e0d0" rx="1.5" transform="rotate(-2 284 167)"/>
+  <rect x="295" y="165" width="12" height="3" fill="#d4ccc0" rx="1.5" transform="rotate(-1 301 166)"/>
+
+  <!-- 标题：网上的说法 -->
+  <text x="30" y="38" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="13" fill="#f0e8d8" filter="url(#chalkGlow)" opacity="0.9">有人说：「射」=身+寸</text>
+  
+  <!-- 网上说法的错误字 -->
+  <text x="30" y="68" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="26" fill="#f5ead0" filter="url(#chalkGlow)" opacity="0.85">射</text>
+  
+  <!-- 错误拆解标注 -->
+  <text x="72" y="58" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="11" fill="#d4c8b0" filter="url(#chalkSoft)" opacity="0.7">身</text>
+  <text x="72" y="78" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="11" fill="#d4c8b0" filter="url(#chalkSoft)" opacity="0.7">寸</text>
+  
+  <!-- 错误下划线 -->
+  <line x1="30" y1="82" x2="90" y2="82" stroke="#e8dcc0" stroke-width="1.5" opacity="0.6" filter="url(#chalkSoft)"/>
+
+  <!-- 擦除痕迹 - 斜向擦过的半透明带 -->
+  <rect x="20" y="55" width="100" height="35" fill="url(#wipe)" opacity="0.9"/>
+  
+  <!-- 擦除后残留的粉笔灰点 -->
+  <circle cx="35" cy="62" r="0.8" fill="#f0e8d8" opacity="0.15"/>
+  <circle cx="55" cy="70" r="0.6" fill="#f0e8d8" opacity="0.12"/>
+  <circle cx="75" cy="58" r="0.7" fill="#f0e8d8" opacity="0.1"/>
+  <circle cx="90" cy="75" r="0.5" fill="#f0e8d8" opacity="0.08"/>
+
+  <!-- 下方：真相 -->
+  <text x="30" y="110" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="12" fill="#f0e8d8" filter="url(#chalkGlow)" opacity="0.9">三千年前的「射」：</text>
+  
+  <!-- 甲骨文/金文风格的射字 -->
+  <text x="30" y="140" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="24" fill="#f5ead0" filter="url(#chalkGlow)" opacity="0.9">𠂉弓</text>
+  
+  <!-- 标注：箭在弦上 -->
+  <line x1="30" y1="148" x2="100" y2="148" stroke="#e8dcc0" stroke-width="1.5" opacity="0.7" filter="url(#chalkSoft)"/>
+  <text x="30" y="158" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="10" fill="#d4c8b0" filter="url(#chalkSoft)" opacity="0.8">箭在弦上 → 会意字</text>
+
+  <!-- 右侧：小弓和箭的示意 -->
+  <g transform="translate(190, 75)" opacity="0.75" filter="url(#chalkSoft)">
+    <!-- 弓 -->
+    <path d="M 10 60 Q 5 30 10 0 Q 15 30 10 60" fill="none" stroke="#f0e8d8" stroke-width="2"/>
+    <!-- 弦 -->
+    <line x1="10" y1="0" x2="10" y2="60" stroke="#f0e8d8" stroke-width="1"/>
+    <!-- 箭 -->
+    <line x1="10" y1="30" x2="45" y2="30" stroke="#f0e8d8" stroke-width="1.5"/>
+    <!-- 箭羽 -->
+    <path d="M 8 27 L 3 30 L 8 33" fill="none" stroke="#f0e8d8" stroke-width="1"/>
+    <!-- 箭头 -->
+    <path d="M 45 27 L 50 30 L 45 33" fill="none" stroke="#f0e8d8" stroke-width="1"/>
+  </g>
+
+  <!-- 右侧下方：弓+手=射 的示意 -->
+  <g transform="translate(200, 120)" opacity="0.65" filter="url(#chalkSoft)">
+    <text x="0" y="20" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="11" fill="#d4c8b0">弓 + 手 = 射</text>
+    <text x="0" y="38" font-family="'KaiTi','STKaiti','楷体','SimSun',serif" font-size="10" fill="#c0b498">（手持弓箭）</text>
+  </g>
+
+  <!-- 黑板边缘粉笔灰 -->
+  <g opacity="0.08">
+    <circle cx="12" cy="160" r="1.5" fill="#f0e8d8"/>
+    <circle cx="18" cy="163" r="1" fill="#f0e8d8"/>
+    <circle cx="8" cy="158" r="0.8" fill="#f0e8d8"/>
+  </g>
+</svg>

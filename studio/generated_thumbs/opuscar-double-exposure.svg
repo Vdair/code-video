@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="45%" stop-color="#2d2d44"/>
+      <stop offset="75%" stop-color="#3a3a55"/>
+      <stop offset="100%" stop-color="#1f1f2e"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb347" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e07b39" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a4a"/>
+      <stop offset="100%" stop-color="#0f1f2a"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#ff9933" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff9933" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="grainy"/>
+    </filter>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <clipPath id="whaleClip">
+      <path d="M150,95 Q140,85 135,95 Q128,108 132,118 Q138,128 148,126 Q158,124 162,115 Q166,105 160,98 Q156,92 150,95Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远处山脉 -->
+  <path d="M0,110 L40,80 L70,95 L100,70 L130,90 L160,75 L190,95 L220,78 L250,92 L280,82 L320,100 L320,140 L0,140Z" fill="#1a1a2e" opacity="0.7"/>
+  <path d="M0,120 L50,95 L90,108 L130,88 L170,102 L210,90 L250,105 L290,95 L320,108 L320,140 L0,140Z" fill="#16162a" opacity="0.8"/>
+
+  <!-- 鲸鱼剪影（主体） -->
+  <g>
+    <path d="M150,95 Q140,85 135,95 Q128,108 132,118 Q138,128 148,126 Q158,124 162,115 Q166,105 160,98 Q156,92 150,95Z" fill="#0d0d1a" stroke="#222240" stroke-width="0.5"/>
+    <!-- 鲸鱼内部的港湾场景 -->
+    <g clip-path="url(#whaleClip)">
+      <rect x="125" y="85" width="45" height="45" fill="#1e3a4a" opacity="0.9"/>
+      <!-- 港湾水面 -->
+      <path d="M125,112 Q135,108 145,114 Q155,118 165,110 L170,126 L125,126Z" fill="#2a4a5a" opacity="0.8"/>
+      <!-- 小船 -->
+      <path d="M140,116 Q145,112 150,116 L148,119 L142,119Z" fill="#0d0d1a"/>
+      <!-- 灯塔 -->
+      <rect x="157" y="100" width="3" height="14" fill="#0d0d1a"/>
+      <rect x="155" y="98" width="7" height="4" fill="#0d0d1a"/>
+      <circle cx="158.5" cy="99" r="1.5" fill="#ffcc66" opacity="0.9"/>
+      <!-- 暖光 -->
+      <circle cx="158" cy="100" r="8" fill="url(#lampGlow)" opacity="0.6"/>
+      <!-- 远处建筑 -->
+      <rect x="130" y="104" width="6" height="10" fill="#0d0d1a" opacity="0.7"/>
+      <rect x="138" y="106" width="4" height="8" fill="#0d0d1a" opacity="0.6"/>
+      <!-- 山 -->
+      <path d="M125,100 L135,92 L142,100Z" fill="#0d0d1a" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- 鲸鱼外部世界：真实海岸 -->
+  <path d="M0,130 Q40,124 80,128 Q120,132 160,126 Q200,120 240,126 Q280,130 320,124 L320,180 L0,180Z" fill="#0f1f2a"/>
+  <path d="M0,138 Q50,132 100,136 Q150,140 200,134 Q250,128 300,134 L320,136 L320,180 L0,180Z" fill="#0a1820"/>
+
+  <!-- 海岸上的暖灯 -->
+  <circle cx="60" cy="132" r="2" fill="#ffcc66"/>
+  <circle cx="60" cy="132" r="10" fill="url(#lampGlow)" opacity="0.5"/>
+  <circle cx="260" cy="130" r="2" fill="#ffcc66"/>
+  <circle cx="260" cy="130" r="8" fill="url(#lampGlow)" opacity="0.4"/>
+
+  <!-- 远处飞鸟剪影 -->
+  <path d="M40,60 Q45,55 50,60" fill="none" stroke="#0d0d1a" stroke-width="1.5"/>
+  <path d="M55,50 Q60,45 65,50" fill="none" stroke="#0d0d1a" stroke-width="1.2"/>
+  <path d="M280,70 Q285,65 290,70" fill="none" stroke="#0d0d1a" stroke-width="1.3"/>
+
+  <!-- 海面反光暖色 -->
+  <path d="M0,135 Q80,130 160,133 Q240,136 320,131" fill="none" stroke="#ffb347" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- 整体颗粒滤镜 -->
+  <rect width="320" height="180" fill="none" filter="url(#grain)" opacity="0.15"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect width="320" height="180" fill="url(#sky)" opacity="0" />
+  <path d="M220,180 L320,180 L320,100 Q280,120 220,180Z" fill="#0a0a14" opacity="0.35"/>
+</svg>

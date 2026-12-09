@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="benday" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f5e04a"/>
+      <circle cx="3" cy="3" r="1.6" fill="#e02a1a"/>
+    </pattern>
+    <pattern id="benday2" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#1a6bb5"/>
+      <circle cx="2.5" cy="2.5" r="1.2" fill="#fff"/>
+    </pattern>
+    <pattern id="benday3" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#f5e04a"/>
+      <circle cx="2" cy="2" r="1.4" fill="#e02a1a"/>
+    </pattern>
+    <linearGradient id="wallfade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a6bb5"/>
+      <stop offset="1" stop-color="#f5e04a"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底色 -->
+  <rect width="320" height="180" fill="#f5e04a"/>
+
+  <!-- 反复印刷的版画墙：四幅同样的香蕉 -->
+  <g>
+    <!-- 香蕉版画 1 -->
+    <g transform="translate(10,10)">
+      <rect width="70" height="95" fill="#fff" stroke="#000" stroke-width="2.5"/>
+      <rect width="70" height="95" fill="url(#benday2)"/>
+      <!-- 香蕉剪影 -->
+      <path d="M35 20 Q55 15 60 35 Q63 50 55 65 Q48 78 35 80 Q22 78 15 65 Q7 50 10 35 Q15 15 35 20Z" fill="#f5e04a" stroke="#000" stroke-width="3"/>
+      <path d="M35 20 Q55 15 60 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M35 20 Q15 15 10 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <!-- 黑色网点吃黑的部分 -->
+      <path d="M30 50 Q40 45 45 55 Q48 65 40 70 Q30 72 25 65 Q20 55 30 50Z" fill="#000"/>
+      <circle cx="38" cy="58" r="6" fill="#000"/>
+    </g>
+
+    <!-- 香蕉版画 2 -->
+    <g transform="translate(85,10)">
+      <rect width="70" height="95" fill="#fff" stroke="#000" stroke-width="2.5"/>
+      <rect width="70" height="95" fill="url(#benday)"/>
+      <path d="M35 20 Q55 15 60 35 Q63 50 55 65 Q48 78 35 80 Q22 78 15 65 Q7 50 10 35 Q15 15 35 20Z" fill="#f5e04a" stroke="#000" stroke-width="3"/>
+      <path d="M35 20 Q55 15 60 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M35 20 Q15 15 10 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M30 50 Q40 45 45 55 Q48 65 40 70 Q30 72 25 65 Q20 55 30 50Z" fill="#000"/>
+      <circle cx="38" cy="58" r="6" fill="#000"/>
+    </g>
+
+    <!-- 香蕉版画 3 -->
+    <g transform="translate(160,10)">
+      <rect width="70" height="95" fill="#fff" stroke="#000" stroke-width="2.5"/>
+      <rect width="70" height="95" fill="url(#benday3)"/>
+      <path d="M35 20 Q55 15 60 35 Q63 50 55 65 Q48 78 35 80 Q22 78 15 65 Q7 50 10 35 Q15 15 35 20Z" fill="#f5e04a" stroke="#000" stroke-width="3"/>
+      <path d="M35 20 Q55 15 60 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M35 20 Q15 15 10 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M30 50 Q40 45 45 55 Q48 65 40 70 Q30 72 25 65 Q20 55 30 50Z" fill="#000"/>
+      <circle cx="38" cy="58" r="6" fill="#000"/>
+    </g>
+
+    <!-- 香蕉版画 4 -->
+    <g transform="translate(235,10)">
+      <rect width="70" height="95" fill="#fff" stroke="#000" stroke-width="2.5"/>
+      <rect width="70" height="95" fill="url(#benday)"/>
+      <path d="M35 20 Q55 15 60 35 Q63 50 55 65 Q48 78 35 80 Q22 78 15 65 Q7 50 10 35 Q15 15 35 20Z" fill="#f5e04a" stroke="#000" stroke-width="3"/>
+      <path d="M35 20 Q55 15 60 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M35 20 Q15 15 10 35" fill="none" stroke="#000" stroke-width="2.5"/>
+      <path d="M30 50 Q40 45 45 55 Q48 65 40 70 Q30 72 25 65 Q20 55 30 50Z" fill="#000"/>
+      <circle cx="38" cy="58" r="6" fill="#000"/>
+    </g>
+  </g>
+
+  <!-- 前景：最后一波换色翻出的上千种香蕉 -->
+  <g>
+    <!-- 大香蕉剪影 -->
+    <path d="M120 140 Q175 105 210 125 Q240 140 225 160 Q210 175 175 172 Q140 168 120 140Z" fill="#e02a1a" stroke="#000" stroke-width="3.5"/>
+    <path d="M120 140 Q175 105 210 125" fill="none" stroke="#000" stroke-width="3"/>
+    <path d="M225 160 Q210 175 175 172" fill="none" stroke="#000" stroke-width="3"/>
+
+    <!-- 换色的小香蕉 -->
+    <path d="M50 155 Q70 140 85 150 Q95 160 85 170 Q70 178 55 172 Q45 165 50 155Z" fill="#1a6bb5" stroke="#000" stroke-width="2.5"/>
+    <path d="M180 155 Q200 142 215 150 Q225 158 215 168 Q200 175 185 170 Q175 163 180 155Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+    <path d="M260 150 Q275 140 288 148 Q298 158 288 168 Q275 175 262 170 Q254 163 260 150Z" fill="#f5e04a" stroke="#000" stroke-width="2.5"/>
+    <path d="M15 165 Q30 155 42 162 Q50 170 42 178 Q30 183 18 179 Q10 173 15 165Z" fill="#e02a1a" stroke="#000" stroke-width="2"/>
+  </g>
+
+  <!-- 厚重的黑色轮廓线 -->
+  <rect x="0" y="0" width="320" height="180" fill="none" stroke="#000" stroke-width="4"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="100" width="80" height="80" fill="url(#shadow)"/>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <!-- 纸张纹理 -->
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply" result="blend"/>
+    </filter>
+    <!-- 水彩晕染 -->
+    <filter id="bleed">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="2"/>
+      <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <filter id="bleed2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <!-- 渐变 -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5e8d8" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#f0e0cc" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#e8d5bd" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="redEarth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c45d3a" stop-opacity="0.75"/>
+      <stop offset="0.3" stop-color="#d97745" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#b5a86a" stop-opacity="0.5"/>
+      <stop offset="0.8" stop-color="#7d9a5b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4a7a5c" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="coastGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6a9a6a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#3a6a4a" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="rainBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a7a9a" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#7a9ab5" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a0b8c8" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="sunWash" cx="0.75" cy="0.2" r="0.5">
+      <stop offset="0" stop-color="#f5d890" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#f5d890" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 暖棉纸底 -->
+  <rect width="320" height="180" fill="#f7f0e4" filter="url(#paper)"/>
+
+  <!-- 天空水彩晕染 -->
+  <rect width="320" height="90" fill="url(#skyGrad)" filter="url(#bleed2)" opacity="0.8"/>
+
+  <!-- 阳光晕染 -->
+  <ellipse cx="240" cy="30" rx="120" ry="60" fill="url(#sunWash)" filter="url(#bleed2)"/>
+
+  <!-- 澳洲红色腹地 - 左侧 -->
+  <path d="M0 120 Q40 100 80 108 Q120 95 150 110 Q170 105 185 115 L185 180 L0 180 Z" fill="#c45d3a" filter="url(#bleed)" opacity="0.7"/>
+  <path d="M0 130 Q30 115 60 125 Q90 110 120 120 Q140 112 160 122 L160 180 L0 180 Z" fill="#a04028" filter="url(#bleed2)" opacity="0.55"/>
+
+  <!-- 中部过渡 - 褐黄到黄绿 -->
+  <path d="M140 110 Q160 95 190 108 Q210 98 230 112 Q250 100 270 115 Q290 105 320 112 L320 180 L140 180 Z" fill="url(#redEarth)" filter="url(#bleed)" opacity="0.8"/>
+
+  <!-- 绿色海岸 - 右侧 -->
+  <path d="M230 112 Q250 98 280 108 Q300 95 320 105 L320 180 L230 180 Z" fill="url(#coastGreen)" filter="url(#bleed2)" opacity="0.75"/>
+  <path d="M260 115 Q280 102 300 110 Q310 100 320 108 L320 180 L260 180 Z" fill="#2a5a3a" filter="url(#bleed)" opacity="0.5"/>
+
+  <!-- 降雨带 - 从左到右 -->
+  <g filter="url(#bleed2)" opacity="0.5">
+    <path d="M20 60 Q60 50 100 58 Q140 48 180 55 Q220 45 260 52 Q290 42 310 50" stroke="#5a7a9a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M40 70 Q80 62 120 68 Q160 58 200 64 Q240 56 280 62 Q300 55 315 60" stroke="#6a8aaa" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M10 55 Q50 45 90 52 Q130 42 170 50" stroke="#4a6a8a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+  </g>
+
+  <!-- 雨丝 -->
+  <g stroke="#7a9ab5" stroke-width="1" opacity="0.3" filter="url(#bleed)">
+    <line x1="30" y1="65" x2="25" y2="80"/>
+    <line x1="60" y1="58" x2="55" y2="73"/>
+    <line x1="90" y1="62" x2="85" y2="77"/>
+    <line x1="120" y1="55" x2="115" y2="70"/>
+    <line x1="150" y1="60" x2="145" y2="75"/>
+    <line x1="180" y1="52" x2="175" y2="67"/>
+    <line x1="210" y1="56" x2="205" y2="71"/>
+    <line x1="240" y1="48" x2="235" y2="63"/>
+    <line x1="270" y1="52" x2="265" y2="67"/>
+  </g>
+
+  <!-- 红色腹地 - 干燥灌木剪影 -->
+  <g fill="#8a3a20" filter="url(#bleed)" opacity="0.6">
+    <ellipse cx="40" cy="108" rx="18" ry="8"/>
+    <ellipse cx="75" cy="102" rx="14" ry="6"/>
+    <ellipse cx="55" cy="115" rx="12" ry="5"/>
+    <ellipse cx="100" cy="108" rx="10" ry="4"/>
+  </g>
+
+  <!-- 中部 - 过渡植被 -->
+  <g fill="#8a8a4a" filter="url(#bleed)" opacity="0.5">
+    <ellipse cx="160" cy="108" rx="12" ry="5"/>
+    <ellipse cx="185" cy="105" rx="10" ry="4"/>
+    <ellipse cx="205" cy="108" rx="14" ry="6"/>
+  </g>
+
+  <!-- 绿色海岸 - 茂密树冠 -->
+  <g fill="#2a5a3a" filter="url(#bleed2)" opacity="0.6">
+    <ellipse cx="250" cy="105" rx="22" ry="12"/>
+    <ellipse cx="280" cy="100" rx="18" ry="10"/>
+    <ellipse cx="300" cy="102" rx="16" ry="9"/>
+    <ellipse cx="235" cy="112" rx="14" ry="7"/>
+    <ellipse cx="270" cy="110" rx="12" ry="6"/>
+  </g>
+
+  <!-- 袋鼠剪影 - 红色腹地 -->
+  <g fill="#6a2a18" filter="url(#bleed)" opacity="0.65">
+    <path d="M55 100 Q58 88 62 92 Q65 80 68 84 Q72 78 74 82 Q78 80 76 86 Q80 88 78 95 Q76 100 70 102 Q62 104 55 100 Z"/>
+    <path d="M68 84 Q72 82 74 78 Q76 82 72 84 Z"/>
+    <path d="M55 100 Q52 105 48 108 Q50 110 55 108 Q58 104 55 100 Z"/>
+  </g>
+
+  <!-- 手写笔记 - 左上角 -->
+  <g fill="#4a3a2a" opacity="0.55" filter="url(#bleed)">
+    <text x="12" y="22" font-family="Georgia, serif" font-size="7" font-style="italic">Outback → Coast</text>
+    <text x="12" y="32" font-family="Georgia, serif" font-size="6" font-style="italic">rainfall transect</text>
+    <line x1="12" y1="36" x2="70" y2="36" stroke="#4a3a2a" stroke-width="0.5" opacity="0.5"/>
+  </g>
+
+  <!-- 手写标签 -->
+  <g fill="#3a2a1a" opacity="0.45" filter="url(#bleed)">
+    <text x="30" y="138" font-family="Georgia, serif" font-size="5.5" font-style="italic">red earth</text>
+    <text x="155" y="135" font-family="Georgia, serif" font-size="5.5" font-style="italic">transition</text>
+    <text x="260" y="132" font-family="Georgia, serif" font-size="5.5" font-style="italic">coastal green</text>
+  </g>
+
+  <!-- 小箭头标注 -->
+  <g stroke="#4a3a2a" stroke-width="0.6" opacity="0.4" fill="none">
+    <path d="M35 130 L35 122 M35 122 L32 125 M35 122 L38 125"/>
+    <path d="M160 127 L160 119 M160 119 L157 122 M160 119 L163 122"/>
+    <path d="M265 124 L265 116 M265 116 L262 119 M265 116 L268 119"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩（极克制） -->
+  <rect x="0" y="160" width="320" height="20" fill="url(#bottomFade)" opacity="0.15"/>
+  <defs>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+</svg>

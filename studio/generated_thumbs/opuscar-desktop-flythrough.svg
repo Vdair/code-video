@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4a574"/>
+      <stop offset="100%" stop-color="#8b5e3c"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8e4dc"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#ddd5c8"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="phone2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.25)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff6b35" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000040"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 桌面背景 -->
+  <rect width="320" height="180" fill="url(#desk)"/>
+  <rect width="320" height="180" fill="#c4956a" opacity="0.3"/>
+
+  <!-- 桌面木纹 -->
+  <line x1="0" y1="30" x2="320" y2="28" stroke="#a07050" stroke-width="0.5" opacity="0.4"/>
+  <line x1="0" y1="60" x2="320" y2="58" stroke="#a07050" stroke-width="0.5" opacity="0.3"/>
+  <line x1="0" y1="90" x2="320" y2="92" stroke="#a07050" stroke-width="0.5" opacity="0.4"/>
+  <line x1="0" y1="120" x2="320" y2="118" stroke="#a07050" stroke-width="0.5" opacity="0.3"/>
+  <line x1="0" y1="150" x2="320" y2="152" stroke="#a07050" stroke-width="0.5" opacity="0.35"/>
+
+  <!-- 阳光光晕 -->
+  <ellipse cx="60" cy="40" rx="100" ry="60" fill="#fff8e0" opacity="0.15"/>
+  <ellipse cx="250" cy="30" rx="80" ry="50" fill="#fff8e0" opacity="0.1"/>
+
+  <!-- 卡片1：应用卡片（左侧，斜放） -->
+  <g transform="translate(18,55) rotate(-6)" filter="url(#softshadow)">
+    <rect width="85" height="55" rx="4" fill="url(#card1)" stroke="#c0b8a8" stroke-width="0.8"/>
+    <!-- 卡片内容：应用界面 -->
+    <rect x="8" y="8" width="69" height="12" rx="2" fill="#4a90d9"/>
+    <rect x="8" y="24" width="30" height="6" rx="1.5" fill="#d0c8b8"/>
+    <rect x="8" y="33" width="45" height="4" rx="1" fill="#e0d8c8"/>
+    <rect x="8" y="40" width="38" height="4" rx="1" fill="#e0d8c8"/>
+    <circle cx="68" cy="40" r="8" fill="#ff6b35" opacity="0.8"/>
+    <!-- 卡片标签 -->
+    <rect x="8" y="48" width="20" height="3" rx="1" fill="#888" opacity="0.5"/>
+  </g>
+
+  <!-- 卡片2：工作流卡片（中间偏左） -->
+  <g transform="translate(95,45) rotate(3)" filter="url(#softshadow)">
+    <rect width="75" height="60" rx="4" fill="url(#card2)" stroke="#c0b8a8" stroke-width="0.8"/>
+    <rect x="7" y="7" width="61" height="10" rx="2" fill="#e85d3a"/>
+    <rect x="7" y="21" width="50" height="5" rx="1.5" fill="#d0c8b8"/>
+    <rect x="7" y="30" width="55" height="4" rx="1" fill="#e0d8c8"/>
+    <rect x="7" y="38" width="42" height="4" rx="1" fill="#e0d8c8"/>
+    <!-- 小图标 -->
+    <circle cx="60" cy="45" r="6" fill="#4a90d9" opacity="0.7"/>
+    <rect x="7" y="52" width="18" height="3" rx="1" fill="#888" opacity="0.5"/>
+  </g>
+
+  <!-- 卡片3：产品卡片（中间右侧） -->
+  <g transform="translate(160,52) rotate(-2)" filter="url(#softshadow)">
+    <rect width="80" height="52" rx="4" fill="url(#card1)" stroke="#c0b8a8" stroke-width="0.8"/>
+    <rect x="8" y="7" width="64" height="11" rx="2" fill="#2ecc71"/>
+    <rect x="8" y="22" width="45" height="5" rx="1.5" fill="#d0c8b8"/>
+    <rect x="8" y="31" width="52" height="4" rx="1" fill="#e0d8c8"/>
+    <rect x="8" y="39" width="35" height="4" rx="1" fill="#e0d8c8"/>
+    <circle cx="65" cy="42" r="7" fill="#f39c12" opacity="0.8"/>
+  </g>
+
+  <!-- 卡片4：小卡片（右侧） -->
+  <g transform="translate(235,40) rotate(5)" filter="url(#softshadow)">
+    <rect width="65" height="48" rx="4" fill="url(#card2)" stroke="#c0b8a8" stroke-width="0.8"/>
+    <rect x="6" y="6" width="53" height="9" rx="2" fill="#9b59b6"/>
+    <rect x="6" y="19" width="38" height="5" rx="1.5" fill="#d0c8b8"/>
+    <rect x="6" y="27" width="45" height="4" rx="1" fill="#e0d8c8"/>
+    <rect x="6" y="35" width="30" height="4" rx="1" fill="#e0d8c8"/>
+  </g>
+
+  <!-- 手机1（左侧，出发点） -->
+  <g transform="translate(8,110) rotate(-8)" filter="url(#softshadow)">
+    <rect width="38" height="62" rx="5" fill="url(#phone)" stroke="#444" stroke-width="1"/>
+    <rect x="4" y="6" width="30" height="50" rx="3" fill="#0a0a0a"/>
+    <rect x="6" y="10" width="26" height="18" rx="2" fill="#4a90d9" opacity="0.8"/>
+    <rect x="6" y="32" width="20" height="4" rx="1" fill="#666"/>
+    <rect x="6" y="39" width="24" height="3" rx="1" fill="#555"/>
+    <circle cx="19" cy="52" r="3" fill="#ff6b35" opacity="0.9"/>
+  </g>
+
+  <!-- 手机2（右侧，目的地） -->
+  <g transform="translate(268,105) rotate(6)" filter="url(#softshadow)">
+    <rect width="40" height="65" rx="5" fill="url(#phone2)" stroke="#444" stroke-width="1"/>
+    <rect x="4" y="6" width="32" height="53" rx="3" fill="#0a0a0a"/>
+    <rect x="6" y="10" width="28" height="20" rx="2" fill="#2ecc71" opacity="0.8"/>
+    <rect x="6" y="34" width="22" height="4" rx="1" fill="#666"/>
+    <rect x="6" y="41" width="26" height="3" rx="1" fill="#555"/>
+    <circle cx="20" cy="55" r="3" fill="#ff6b35" opacity="0.7"/>
+  </g>
+
+  <!-- 猫（跳跃中的体素小猫） -->
+  <g transform="translate(185,75)" filter="url(#softshadow)">
+    <!-- 猫身体 -->
+    <rect x="0" y="8" width="16" height="12" rx="2" fill="#f5a623"/>
+    <!-- 猫头 -->
+    <rect x="12" y="0" width="12" height="10" rx="2" fill="#f5a623"/>
+    <!-- 耳朵 -->
+    <polygon points="13,-2 15,3 17,-2" fill="#e8911a"/>
+    <polygon points="20,-2 22,3 24,-2" fill="#e8911a"/>
+    <!-- 眼睛 -->
+    <circle cx="16" cy="4" r="1.5" fill="#222"/>
+    <circle cx="21" cy="4" r="1.5" fill="#222"/>
+    <!-- 尾巴 -->
+    <rect x="-6" y="10" width="8" height="3" rx="1.5" fill="#e8911a" transform="rotate(-20,-6,10)"/>
+    <!-- 腿 -->
+    <rect x="2" y="18" width="3" height="5" rx="1" fill="#e8911a"/>
+    <rect x="10" y="18" width="3" height="5" rx="1" fill="#e8911a"/>
+    <rect x="14" y="18" width="3" height="4" rx="1" fill="#e8911a"/>
+  </g>
+
+  <!-- 飞行轨迹（一镜到底的路径） -->
+  <path d="M 27,130 Q 60,110 90,95 Q 120,80 145,85 Q 170,90 185,78 Q 210,65 240,75 Q 265,85 285,115" 
+        fill="none" stroke="#ff6b35" stroke-width="2" stroke-dasharray="5,4" opacity="0.6" filter="url(#glow)"/>
+  <path d="M 27,130 Q 60,110 90,95 Q 120,80 145,85 Q 170,90 185,78 Q 210,65 240,75 Q 265,85 285,115" 
+        fill="none" stroke="#ffb347" stroke-width="1" stroke-dasharray="3,6" opacity="0.4"/>
+
+  <!-- 轨迹上的小标记点 -->
+  <circle cx="90" cy="95" r="2.5" fill="#ff6b35" opacity="0.7"/>
+  <circle cx="145" cy="85" r="2" fill="#ff6b35" opacity="0.6"/>
+  <circle cx="240" cy="75" r="2.5" fill="#ff6b35" opacity="0.7"/>
+
+  <!-- 桌面物品阴影 -->
+  <ellipse cx="60" cy="112" rx="30" ry="4" fill="#00000020"/>
+  <ellipse cx="130" cy="108" rx="28" ry="3.5" fill="#00000020"/>
+  <ellipse cx="200" cy="107" rx="28" ry="3.5" fill="#00000020"/>
+  <ellipse cx="265" cy="100" rx="24" ry="3" fill="#00000020"/>
+  <ellipse cx="27" cy="172" rx="20" ry="3" fill="#00000025"/>
+  <ellipse cx="288" cy="170" rx="22" ry="3" fill="#00000025"/>
+  <ellipse cx="193" cy="95" rx="12" ry="2.5" fill="#00000020"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="220" y="120" width="100" height="60" fill="url(#shadow)" opacity="0.5" rx="4"/>
+</svg>

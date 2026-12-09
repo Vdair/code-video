@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffe066" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#cc9900" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a8f"/>
+      <stop offset="100%" stop-color="#0d1b45"/>
+    </linearGradient>
+    <linearGradient id="glass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a1e1e"/>
+      <stop offset="100%" stop-color="#3d0e0e"/>
+    </linearGradient>
+    <linearGradient id="glass3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a6b3a"/>
+      <stop offset="100%" stop-color="#0d331c"/>
+    </linearGradient>
+    <linearGradient id="glass4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b5e00"/>
+      <stop offset="100%" stop-color="#4a3200"/>
+    </linearGradient>
+    <linearGradient id="glass5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5e1a6b"/>
+      <stop offset="100%" stop-color="#2e0d36"/>
+    </linearGradient>
+    <linearGradient id="litGlass1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="40%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#cc6600"/>
+    </linearGradient>
+    <linearGradient id="litGlass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b35"/>
+      <stop offset="100%" stop-color="#cc3300"/>
+    </linearGradient>
+    <linearGradient id="litGlass3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4dc3ff"/>
+      <stop offset="100%" stop-color="#0066cc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ffcc00" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lead" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#111"/>
+    </pattern>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 深色石墙背景 -->
+  <rect width="320" height="180" fill="#0a0a0f"/>
+  <rect x="0" y="0" width="320" height="180" fill="#15151c" opacity="0.7"/>
+
+  <!-- 石墙纹理 -->
+  <g opacity="0.15">
+    <line x1="0" y1="30" x2="320" y2="30" stroke="#333" stroke-width="0.5"/>
+    <line x1="0" y1="60" x2="320" y2="60" stroke="#333" stroke-width="0.5"/>
+    <line x1="0" y1="90" x2="320" y2="90" stroke="#333" stroke-width="0.5"/>
+    <line x1="0" y1="120" x2="320" y2="120" stroke="#333" stroke-width="0.5"/>
+    <line x1="0" y1="150" x2="320" y2="150" stroke="#333" stroke-width="0.5"/>
+    <line x1="40" y1="0" x2="40" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="80" y1="0" x2="80" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="120" y1="0" x2="120" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="160" y1="0" x2="160" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="200" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="240" y1="0" x2="240" y2="180" stroke="#333" stroke-width="0.5"/>
+    <line x1="280" y1="0" x2="280" y2="180" stroke="#333" stroke-width="0.5"/>
+  </g>
+
+  <!-- 阳光斜射光束 -->
+  <polygon points="200,-10 320,-10 320,180 240,180" fill="url(#sunbeam)" opacity="0.25"/>
+  <polygon points="180,0 260,0 300,180 220,180" fill="url(#sunbeam)" opacity="0.18"/>
+
+  <!-- 花窗外框 -->
+  <rect x="15" y="10" width="290" height="160" rx="4" fill="none" stroke="#2a2a2a" stroke-width="6"/>
+  <rect x="15" y="10" width="290" height="160" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+
+  <!-- 垂直铅条 -->
+  <line x1="112" y1="10" x2="112" y2="170" stroke="#111" stroke-width="3"/>
+  <line x1="208" y1="10" x2="208" y2="170" stroke="#111" stroke-width="3"/>
+  <!-- 水平铅条 -->
+  <line x1="15" y1="63" x2="305" y2="63" stroke="#111" stroke-width="3"/>
+  <line x1="15" y1="117" x2="305" y2="117" stroke="#111" stroke-width="3"/>
+
+  <!-- 面板1：左上 - 未点亮（深蓝） -->
+  <g>
+    <rect x="18" y="13" width="91" height="47" fill="url(#glass1)"/>
+    <path d="M40,50 L35,30 Q50,20 65,28 L70,45 Z" fill="#0d1b45" stroke="#111" stroke-width="1"/>
+    <circle cx="55" cy="35" r="6" fill="#1a3a8f" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 面板2：中上 - 未点亮（深红） -->
+  <g>
+    <rect x="115" y="13" width="90" height="47" fill="url(#glass2)"/>
+    <path d="M130,45 L125,25 Q145,15 165,22 L170,42 Z" fill="#3d0e0e" stroke="#111" stroke-width="1"/>
+    <circle cx="148" cy="32" r="5" fill="#7a1e1e" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 面板3：右上 - 未点亮（深绿） -->
+  <g>
+    <rect x="211" y="13" width="91" height="47" fill="url(#glass3)"/>
+    <path d="M230,42 L225,22 Q245,12 265,20 L270,40 Z" fill="#0d331c" stroke="#111" stroke-width="1"/>
+    <circle cx="245" cy="30" r="5" fill="#1a6b3a" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 面板4：左中 - 被阳光照亮（金色） -->
+  <g filter="url(#softglow)">
+    <rect x="18" y="66" width="91" height="48" fill="url(#litGlass1)"/>
+    <ellipse cx="63" cy="90" rx="20" ry="14" fill="url(#glow)" opacity="0.6"/>
+    <!-- 骑士剪影 -->
+    <path d="M45,105 L48,80 L55,78 L58,85 L62,82 L65,90 L70,88 L72,95 L60,100 L55,105 Z" fill="#ffdd44" stroke="#111" stroke-width="1.2" opacity="0.9"/>
+    <path d="M48,80 L50,72 L56,70 L58,78" fill="#ffcc22" stroke="#111" stroke-width="0.8"/>
+    <line x1="45" y1="105" x2="75" y2="105" stroke="#111" stroke-width="1.5"/>
+  </g>
+
+  <!-- 面板5：中中 - 被阳光照亮（橙色） -->
+  <g filter="url(#softglow)">
+    <rect x="115" y="66" width="90" height="48" fill="url(#litGlass2)"/>
+    <ellipse cx="160" cy="90" rx="22" ry="15" fill="url(#glow)" opacity="0.5"/>
+    <!-- 龙/兽剪影 -->
+    <path d="M130,100 Q135,75 155,72 Q170,75 175,85 Q180,95 172,100 Q160,105 145,102 Q135,102 130,100 Z" fill="#ffaa33" stroke="#111" stroke-width="1.2" opacity="0.9"/>
+    <path d="M155,72 L158,62 L162,72" fill="#ff8833" stroke="#111" stroke-width="0.8"/>
+    <circle cx="155" cy="85" r="2.5" fill="#111"/>
+  </g>
+
+  <!-- 面板6：右中 - 未点亮（深棕） -->
+  <g>
+    <rect x="211" y="66" width="91" height="48" fill="url(#glass4)"/>
+    <path d="M230,95 L225,75 Q245,65 265,72 L270,92 Z" fill="#4a3200" stroke="#111" stroke-width="1"/>
+    <circle cx="248" cy="80" r="5" fill="#8b5e00" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 面板7：左下 - 未点亮（深紫） -->
+  <g>
+    <rect x="18" y="120" width="91" height="47" fill="url(#glass5)"/>
+    <path d="M35,155 L30,135 Q50,125 68,132 L70,150 Z" fill="#2e0d36" stroke="#111" stroke-width="1"/>
+    <circle cx="50" cy="140" r="5" fill="#5e1a6b" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 面板8：中下 - 被阳光照亮（蓝色） -->
+  <g filter="url(#softglow)">
+    <rect x="115" y="120" width="90" height="47" fill="url(#litGlass3)"/>
+    <ellipse cx="160" cy="143" rx="20" ry="13" fill="url(#glow)" opacity="0.5"/>
+    <!-- 天使/鸟剪影 -->
+    <path d="M140,150 Q145,130 160,128 Q175,130 180,150 Q170,142 160,144 Q150,142 140,150 Z" fill="#88ddff" stroke="#111" stroke-width="1.2" opacity="0.9"/>
+    <path d="M160,128 L160,120 L164,126 L160,124 L156,126 Z" fill="#aae4ff" stroke="#111" stroke-width="0.8"/>
+  </g>
+
+  <!-- 面板9：右下 - 未点亮（深蓝） -->
+  <g>
+    <rect x="211" y="120" width="91" height="47" fill="url(#glass1)"/>
+    <path d="M230,152 L225,132 Q245,122 265,128 L270,148 Z" fill="#0d1b45" stroke="#111" stroke-width="1"/>
+    <circle cx="248" cy="137" r="5" fill="#1a3a8f" stroke="#111" stroke-width="1"/>
+  </g>
+
+  <!-- 铅条网格高光 -->
+  <g stroke="#333" stroke-width="0.8" opacity="0.5">
+    <line x1="18" y1="13" x2="305" y2="13" stroke="#444"/>
+    <line x1="18" y1="170" x2="305" y2="170" stroke="#444"/>
+    <line x1="15" y1="10" x2="15" y2="170" stroke="#444"/>
+    <line x1="305" y1="10" x2="305" y2="170" stroke="#444"/>
+  </g>
+
+  <!-- 底部暗角渐变，便于识别 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#bottomFade)" opacity="0.3"/>
+  <defs>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 阳光移动轨迹暗示 -->
+  <g opacity="0.4">
+    <circle cx="160" cy="90" r="45" fill="none" stroke="#ffcc00" stroke-width="0.5" stroke-dasharray="2,4"/>
+    <circle cx="160" cy="90" r="70" fill="none" stroke="#ffcc00" stroke-width="0.3" stroke-dasharray="1,6"/>
+  </g>
+</svg>

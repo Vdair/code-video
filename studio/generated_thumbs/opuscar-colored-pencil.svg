@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6c8"/>
+      <stop offset="100%" stop-color="#e8d5a8"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b6f4e"/>
+      <stop offset="40%" stop-color="#6b4f32"/>
+      <stop offset="100%" stop-color="#4a3220"/>
+    </linearGradient>
+    <linearGradient id="rootGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4a26a"/>
+      <stop offset="100%" stop-color="#a07840"/>
+    </linearGradient>
+    <filter id="pencil">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="paper" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <circle cx="1" cy="1" r="0.5" fill="#d4c4a0" opacity="0.3"/>
+      <circle cx="3" cy="3" r="0.4" fill="#c8b890" opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸张背景 -->
+  <rect width="320" height="180" fill="#f2e8d0"/>
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 天空 -->
+  <rect x="0" y="0" width="320" height="70" fill="url(#sky)" filter="url(#pencil)"/>
+
+  <!-- 云朵 - 彩铅手绘感 -->
+  <g filter="url(#pencil)">
+    <ellipse cx="60" cy="28" rx="35" ry="14" fill="#fdf5e0" opacity="0.8"/>
+    <ellipse cx="85" cy="20" rx="25" ry="12" fill="#fdf5e0" opacity="0.7"/>
+    <ellipse cx="240" cy="35" rx="40" ry="13" fill="#fdf5e0" opacity="0.75"/>
+    <ellipse cx="270" cy="26" rx="22" ry="10" fill="#fdf5e0" opacity="0.65"/>
+  </g>
+
+  <!-- 草地表面 -->
+  <rect x="0" y="65" width="320" height="15" fill="#7a9e4a" filter="url(#pencil)"/>
+  <g filter="url(#pencil)" stroke="#5a7e2a" stroke-width="0.8" fill="none">
+    <path d="M10,75 Q12,62 14,75"/>
+    <path d="M25,73 Q28,58 31,73"/>
+    <path d="M50,76 Q53,60 56,76"/>
+    <path d="M80,74 Q82,59 85,74"/>
+    <path d="M110,75 Q113,61 116,75"/>
+    <path d="M145,73 Q148,57 151,73"/>
+    <path d="M180,75 Q183,60 186,75"/>
+    <path d="M210,74 Q213,58 216,74"/>
+    <path d="M245,76 Q248,62 251,76"/>
+    <path d="M275,73 Q278,59 281,73"/>
+    <path d="M300,75 Q303,61 306,75"/>
+  </g>
+
+  <!-- 土壤剖面 -->
+  <rect x="0" y="80" width="320" height="100" fill="url(#soil)" filter="url(#pencil)"/>
+
+  <!-- 土层分界线 - 彩铅笔触 -->
+  <g filter="url(#pencil)" stroke="#7a5c3a" stroke-width="1.2" fill="none" opacity="0.6">
+    <path d="M0,95 Q40,92 80,96 Q120,99 160,94 Q200,90 240,95 Q280,98 320,94"/>
+    <path d="M0,120 Q50,117 100,121 Q150,124 200,119 Q250,116 320,120"/>
+  </g>
+
+  <!-- 左侧树 - 地面以上 -->
+  <g filter="url(#pencil)">
+    <rect x="35" y="38" width="10" height="42" rx="2" fill="#6b4f32"/>
+    <ellipse cx="40" cy="30" rx="22" ry="18" fill="#5a8a3a"/>
+    <ellipse cx="28" cy="38" rx="16" ry="12" fill="#6b9a4a"/>
+    <ellipse cx="52" cy="36" rx="14" ry="10" fill="#4a7a2a"/>
+  </g>
+
+  <!-- 右侧树 - 地面以上 -->
+  <g filter="url(#pencil)">
+    <rect x="265" y="42" width="9" height="38" rx="2" fill="#6b4f32"/>
+    <ellipse cx="270" cy="34" rx="20" ry="16" fill="#5a8a3a"/>
+    <ellipse cx="258" cy="40" rx="14" ry="11" fill="#6b9a4a"/>
+    <ellipse cx="282" cy="38" rx="13" ry="9" fill="#4a7a2a"/>
+  </g>
+
+  <!-- 左侧树根系 -->
+  <g filter="url(#pencil)" stroke="url(#rootGrad)" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M40,80 Q38,95 30,105 Q22,112 15,118"/>
+    <path d="M40,80 Q42,98 50,108 Q56,114 60,120"/>
+    <path d="M40,80 Q35,100 38,115 Q40,125 35,135"/>
+    <path d="M40,80 Q45,95 52,100 Q58,104 65,110"/>
+  </g>
+
+  <!-- 右侧树根系 -->
+  <g filter="url(#pencil)" stroke="url(#rootGrad)" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M270,80 Q268,95 260,105 Q252,112 245,118"/>
+    <path d="M270,80 Q272,98 280,108 Q286,114 290,120"/>
+    <path d="M270,80 Q265,100 268,115 Q270,125 265,135"/>
+    <path d="M270,80 Q275,95 282,100 Q288,104 295,110"/>
+  </g>
+
+  <!-- 菌丝网络 - 连接两棵树的根系 -->
+  <g filter="url(#pencil)" stroke="#d4a860" stroke-width="1.2" fill="none" opacity="0.8">
+    <path d="M65,110 Q100,100 130,108 Q160,115 190,105 Q220,98 245,110"/>
+    <path d="M60,120 Q110,115 150,122 Q190,128 230,118 Q260,112 280,118"/>
+    <path d="M15,118 Q50,125 80,130 Q120,138 160,130 Q200,122 245,118"/>
+    <path d="M35,135 Q80,140 120,145 Q160,148 200,140 Q240,132 265,135"/>
+    <path d="M65,110 Q70,125 60,120"/>
+    <path d="M130,108 Q140,120 150,122"/>
+    <path d="M190,105 Q200,118 210,120"/>
+  </g>
+
+  <!-- 菌丝节点 - 小圆点 -->
+  <g filter="url(#pencil)" fill="#e8c880">
+    <circle cx="65" cy="110" r="2.5"/>
+    <circle cx="130" cy="108" r="2.5"/>
+    <circle cx="190" cy="105" r="2.5"/>
+    <circle cx="245" cy="110" r="2.5"/>
+    <circle cx="100" cy="120" r="2"/>
+    <circle cx="160" cy="130" r="2"/>
+    <circle cx="210" cy="120" r="2"/>
+  </g>
+
+  <!-- 糖分子 - 沿菌丝移动 -->
+  <g filter="url(#pencil)">
+    <circle cx="140" cy="115" r="4" fill="#f0d060" stroke="#c8a030" stroke-width="0.8"/>
+    <circle cx="140" cy="115" r="1.5" fill="#fff8d0"/>
+  </g>
+
+  <!-- 小石头 -->
+  <g filter="url(#pencil)">
+    <ellipse cx="120" cy="145" rx="10" ry="6" fill="#9a8a6a"/>
+    <ellipse cx="200" cy="150" rx="8" ry="5" fill="#8a7a5a"/>
+    <ellipse cx="85" cy="155" rx="6" ry="4" fill="#a09070"/>
+    <ellipse cx="230" cy="142" rx="7" ry="4.5" fill="#988868"/>
+  </g>
+
+  <!-- 地下小生物 -->
+  <g filter="url(#pencil)">
+    <ellipse cx="175" cy="148" rx="8" ry="4" fill="#7a5a3a"/>
+    <circle cx="168" cy="146" r="2.5" fill="#7a5a3a"/>
+    <circle cx="168" cy="146" r="0.8" fill="#3a2a1a"/>
+  </g>
+
+  <!-- 标签 -->
+  <g filter="url(#pencil)">
+    <rect x="10" y="88" width="52" height="16" rx="2" fill="#f5edd8" stroke="#c8b890" stroke-width="0.8"/>
+    <text x="16" y="99" font-family="Georgia, serif" font-size="7" fill="#5a4a30" font-style="italic">菌丝网络</text>
+  </g>
+
+  <g filter="url(#pencil)">
+    <rect x="258" y="95" width="52" height="16" rx="2" fill="#f5edd8" stroke="#c8b890" stroke-width="0.8"/>
+    <text x="264" y="106" font-family="Georgia, serif" font-size="7" fill="#5a4a30" font-style="italic">糖分子</text>
+  </g>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="140" width="80" height="40" fill="url(#soil)" opacity="0.3"/>
+</svg>

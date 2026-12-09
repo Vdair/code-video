@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8c8e8"/>
+      <stop offset="60%" stop-color="#d8e4f0"/>
+      <stop offset="100%" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#555"/>
+      <stop offset="100%" stop-color="#444"/>
+    </linearGradient>
+    <linearGradient id="bldg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9b896"/>
+      <stop offset="100%" stop-color="#a89070"/>
+    </linearGradient>
+    <linearGradient id="bldg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b0a8a0"/>
+      <stop offset="100%" stop-color="#8a7a6a"/>
+    </linearGradient>
+    <linearGradient id="bldg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d0b8a0"/>
+      <stop offset="100%" stop-color="#b09880"/>
+    </linearGradient>
+    <linearGradient id="bldg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c0a090"/>
+      <stop offset="100%" stop-color="#a08070"/>
+    </linearGradient>
+    <filter id="blurTop">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="blurBottom">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#00000044"/>
+    </filter>
+    <pattern id="windows1" x="0" y="0" width="6" height="8" patternUnits="userSpaceOnUse">
+      <rect width="5" height="6" fill="#7088a0" opacity="0.7"/>
+    </pattern>
+    <pattern id="windows2" x="0" y="0" width="7" height="9" patternUnits="userSpaceOnUse">
+      <rect width="5" height="6" fill="#8898a8" opacity="0.6"/>
+    </pattern>
+    <linearGradient id="maskGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="25%" stop-color="white" stop-opacity="0"/>
+      <stop offset="45%" stop-color="white" stop-opacity="1"/>
+      <stop offset="70%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 远处的云影 -->
+  <ellipse cx="80" cy="30" rx="60" ry="18" fill="white" opacity="0.5"/>
+  <ellipse cx="220" cy="25" rx="50" ry="14" fill="white" opacity="0.4"/>
+
+  <!-- 远景建筑群（模糊） -->
+  <g filter="url(#blurTop)" opacity="0.85">
+    <rect x="10" y="60" width="28" height="50" fill="url(#bldg2)"/>
+    <rect x="42" y="50" width="22" height="60" fill="url(#bldg3)"/>
+    <rect x="68" y="55" width="30" height="55" fill="url(#bldg1)"/>
+    <rect x="102" y="45" width="18" height="65" fill="url(#bldg4)"/>
+    <rect x="124" y="58" width="26" height="52" fill="url(#bldg2)"/>
+    <rect x="155" y="52" width="20" height="58" fill="url(#bldg1)"/>
+    <rect x="180" y="48" width="24" height="62" fill="url(#bldg3)"/>
+    <rect x="210" y="56" width="28" height="54" fill="url(#bldg2)"/>
+    <rect x="245" y="50" width="22" height="60" fill="url(#bldg4)"/>
+    <rect x="272" y="58" width="25" height="52" fill="url(#bldg1)"/>
+    <rect x="300" y="62" width="20" height="48" fill="url(#bldg3)"/>
+  </g>
+
+  <!-- 中景建筑（部分模糊，部分清晰） -->
+  <g filter="url(#softShadow)">
+    <!-- 左侧建筑群 -->
+    <rect x="20" y="75" width="35" height="55" fill="url(#bldg1)"/>
+    <rect x="22" y="78" width="31" height="50" fill="url(#windows1)"/>
+    <rect x="58" y="68" width="30" height="62" fill="url(#bldg3)"/>
+    <rect x="60" y="71" width="26" height="56" fill="url(#windows2)"/>
+    <rect x="92" y="72" width="25" height="58" fill="url(#bldg4)"/>
+    <rect x="94" y="75" width="21" height="52" fill="url(#windows1)"/>
+
+    <!-- 右侧建筑群 -->
+    <rect x="195" y="70" width="32" height="60" fill="url(#bldg2)"/>
+    <rect x="197" y="73" width="28" height="54" fill="url(#windows2)"/>
+    <rect x="232" y="65" width="28" height="65" fill="url(#bldg1)"/>
+    <rect x="234" y="68" width="24" height="59" fill="url(#windows1)"/>
+    <rect x="265" y="74" width="30" height="56" fill="url(#bldg3)"/>
+    <rect x="267" y="77" width="26" height="50" fill="url(#windows2)"/>
+  </g>
+
+  <!-- 中心道路 -->
+  <polygon points="140,180 160,180 175,70 145,70" fill="url(#road)"/>
+  <!-- 道路中线 -->
+  <line x1="158" y1="78" x2="152" y2="175" stroke="#e8d060" stroke-width="2" stroke-dasharray="6,6" opacity="0.8"/>
+
+  <!-- 道路两侧人行道 -->
+  <polygon points="138,180 142,180 147,70 138,70" fill="#b8b0a0"/>
+  <polygon points="162,180 166,180 172,70 162,70" fill="#b8b0a0"/>
+
+  <!-- 车辆（微缩模型感） -->
+  <!-- 黄色出租车 -->
+  <rect x="148" y="130" width="8" height="5" rx="1" fill="#e8b020"/>
+  <rect x="149" y="129" width="6" height="3" rx="1" fill="#f0c040"/>
+  <!-- 红色轿车 -->
+  <rect x="154" y="145" width="7" height="4" rx="1" fill="#c04030"/>
+  <rect x="155" y="144" width="5" height="3" rx="1" fill="#d05040"/>
+  <!-- 蓝色轿车 -->
+  <rect x="143" y="152" width="6" height="4" rx="1" fill="#4060a0"/>
+  <rect x="144" y="151" width="4" height="3" rx="1" fill="#5070b0"/>
+  <!-- 白色面包车 -->
+  <rect x="158" y="118" width="9" height="6" rx="1" fill="#d8d8d0"/>
+  <rect x="159" y="117" width="7" height="4" rx="1" fill="#e8e8e0"/>
+
+  <!-- 路边树木（微缩感） -->
+  <circle cx="130" cy="95" r="6" fill="#5a8a3a"/>
+  <rect x="128" y="100" width="3" height="8" fill="#6a5a3a"/>
+  <circle cx="175" cy="88" r="5" fill="#4a7a30"/>
+  <rect x="173" y="92" width="3" height="7" fill="#6a5a3a"/>
+  <circle cx="185" cy="105" r="7" fill="#5a8a3a"/>
+  <rect x="183" y="111" width="3" height="8" fill="#6a5a3a"/>
+  <circle cx="125" cy="115" r="5" fill="#4a7a30"/>
+  <rect x="123" y="119" width="3" height="7" fill="#6a5a3a"/>
+
+  <!-- 行人（微缩小人） -->
+  <circle cx="138" cy="140" r="1.5" fill="#303030"/>
+  <line x1="138" y1="142" x2="138" y2="146" stroke="#303030" stroke-width="1"/>
+  <circle cx="168" cy="135" r="1.5" fill="#a03030"/>
+  <line x1="168" y1="137" x2="168" y2="141" stroke="#a03030" stroke-width="1"/>
+  <circle cx="132" cy="128" r="1.3" fill="#3030a0"/>
+  <line x1="132" y1="130" x2="132" y2="134" stroke="#3030a0" stroke-width="1"/>
+
+  <!-- 近景建筑（更清晰） -->
+  <g filter="url(#softShadow)">
+    <rect x="0" y="110" width="40" height="70" fill="url(#bldg2)"/>
+    <rect x="2" y="113" width="36" height="64" fill="url(#windows1)"/>
+    <rect x="280" y="105" width="40" height="75" fill="url(#bldg1)"/>
+    <rect x="282" y="108" width="36" height="69" fill="url(#windows2)"/>
+  </g>
+
+  <!-- 近景道路细节 -->
+  <rect x="130" y="170" width="40" height="10" fill="#666" opacity="0.5"/>
+
+  <!-- 模糊遮罩（模拟移轴效果） -->
+  <rect width="320" height="180" fill="url(#maskGrad)" opacity="0.3"/>
+
+  <!-- 顶部模糊遮罩 -->
+  <rect x="0" y="0" width="320" height="45" fill="#a8c8e8" opacity="0.4" filter="url(#blurTop)"/>
+  <!-- 底部模糊遮罩 -->
+  <rect x="0" y="145" width="320" height="35" fill="#887a6a" opacity="0.35" filter="url(#blurBottom)"/>
+
+  <!-- 暗角渐变 -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+    <stop offset="60%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.25"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+</svg>

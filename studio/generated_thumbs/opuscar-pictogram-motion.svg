@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b3a55"/>
+      <stop offset="60%" stop-color="#4a6274"/>
+      <stop offset="100%" stop-color="#6d8a96"/>
+    </linearGradient>
+    <linearGradient id="shelfGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b7355"/>
+      <stop offset="100%" stop-color="#5c4a32"/>
+    </linearGradient>
+    <linearGradient id="umbrellaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5c842"/>
+      <stop offset="100%" stop-color="#d49a1f"/>
+    </linearGradient>
+    <linearGradient id="umbrellaRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e05a5a"/>
+      <stop offset="100%" stop-color="#b83232"/>
+    </linearGradient>
+    <linearGradient id="umbrellaBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a9bd4"/>
+      <stop offset="100%" stop-color="#3a6e9e"/>
+    </linearGradient>
+    <linearGradient id="umbrellaGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6bbf6b"/>
+      <stop offset="100%" stop-color="#3e8a3e"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="none"/>
+      <circle cx="6" cy="6" r="1.2" fill="#ffffff" opacity="0.15"/>
+      <circle cx="0" cy="0" r="0.8" fill="#ffffff" opacity="0.08"/>
+      <circle cx="12" cy="0" r="0.8" fill="#ffffff" opacity="0.08"/>
+      <circle cx="0" cy="12" r="0.8" fill="#ffffff" opacity="0.08"/>
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1a2e" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="shelfClip">
+      <rect x="30" y="85" width="260" height="45" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+
+  <!-- 点阵纹理 -->
+  <rect width="320" height="180" fill="url(#gridPattern)"/>
+
+  <!-- 顶部信息栏 -->
+  <rect x="20" y="18" width="100" height="10" rx="5" fill="#ffffff" opacity="0.7"/>
+  <rect x="130" y="18" width="60" height="10" rx="5" fill="#ffffff" opacity="0.4"/>
+  <rect x="200" y="18" width="40" height="10" rx="5" fill="#f5c842" opacity="0.8"/>
+
+  <!-- 天气图标：太阳（晴天） -->
+  <circle cx="270" cy="28" r="10" fill="#f5c842" opacity="0.9"/>
+  <circle cx="270" cy="28" r="14" fill="none" stroke="#f5c842" stroke-width="2" opacity="0.5"/>
+  <line x1="270" y1="8" x2="270" y2="4" stroke="#f5c842" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="270" y1="48" x2="270" y2="52" stroke="#f5c842" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="250" y1="28" x2="246" y2="28" stroke="#f5c842" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="290" y1="28" x2="294" y2="28" stroke="#f5c842" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- 货架主体 -->
+  <rect x="30" y="85" width="260" height="45" rx="3" fill="url(#shelfGrad)" filter="url(#softShadow)"/>
+  <rect x="30" y="85" width="260" height="45" rx="3" fill="none" stroke="#3a2f1e" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 货架分隔线 -->
+  <line x1="95" y1="85" x2="95" y2="130" stroke="#3a2f1e" stroke-width="1.5" opacity="0.4"/>
+  <line x1="160" y1="85" x2="160" y2="130" stroke="#3a2f1e" stroke-width="1.5" opacity="0.4"/>
+  <line x1="225" y1="85" x2="225" y2="130" stroke="#3a2f1e" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- 货架上的伞群 -->
+  <g clip-path="url(#shelfClip)">
+    <!-- 第一排伞 -->
+    <g transform="translate(40,75)">
+      <rect x="-2" y="15" width="4" height="25" rx="2" fill="#3a2f1e"/>
+      <path d="M-12,18 Q0,-8 12,18 Z" fill="url(#umbrellaGrad)" stroke="#a07020" stroke-width="0.8"/>
+      <circle cx="0" cy="-6" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(58,78)">
+      <rect x="-2" y="15" width="4" height="22" rx="2" fill="#3a2f1e"/>
+      <path d="M-10,18 Q0,-6 10,18 Z" fill="url(#umbrellaRed)" stroke="#8a2020" stroke-width="0.8"/>
+      <circle cx="0" cy="-4" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(76,73)">
+      <rect x="-2" y="15" width="4" height="27" rx="2" fill="#3a2f1e"/>
+      <path d="M-13,18 Q0,-10 13,18 Z" fill="url(#umbrellaBlue)" stroke="#2a5070" stroke-width="0.8"/>
+      <circle cx="0" cy="-8" r="2" fill="#3a2f1e"/>
+    </g>
+
+    <!-- 第二排伞 -->
+    <g transform="translate(110,72)">
+      <rect x="-2" y="15" width="4" height="28" rx="2" fill="#3a2f1e"/>
+      <path d="M-14,18 Q0,-12 14,18 Z" fill="url(#umbrellaGrad)" stroke="#a07020" stroke-width="0.8"/>
+      <circle cx="0" cy="-10" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(135,76)">
+      <rect x="-2" y="15" width="4" height="24" rx="2" fill="#3a2f1e"/>
+      <path d="M-11,18 Q0,-8 11,18 Z" fill="url(#umbrellaGreen)" stroke="#2a5a2a" stroke-width="0.8"/>
+      <circle cx="0" cy="-6" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(152,79)">
+      <rect x="-2" y="15" width="4" height="21" rx="2" fill="#3a2f1e"/>
+      <path d="M-9,18 Q0,-5 9,18 Z" fill="url(#umbrellaRed)" stroke="#8a2020" stroke-width="0.8"/>
+      <circle cx="0" cy="-3" r="2" fill="#3a2f1e"/>
+    </g>
+
+    <!-- 第三排伞 -->
+    <g transform="translate(178,70)">
+      <rect x="-2" y="15" width="4" height="30" rx="2" fill="#3a2f1e"/>
+      <path d="M-15,18 Q0,-14 15,18 Z" fill="url(#umbrellaBlue)" stroke="#2a5070" stroke-width="0.8"/>
+      <circle cx="0" cy="-12" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(200,75)">
+      <rect x="-2" y="15" width="4" height="25" rx="2" fill="#3a2f1e"/>
+      <path d="M-12,18 Q0,-9 12,18 Z" fill="url(#umbrellaGrad)" stroke="#a07020" stroke-width="0.8"/>
+      <circle cx="0" cy="-7" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(218,78)">
+      <rect x="-2" y="15" width="4" height="22" rx="2" fill="#3a2f1e"/>
+      <path d="M-10,18 Q0,-6 10,18 Z" fill="url(#umbrellaGreen)" stroke="#2a5a2a" stroke-width="0.8"/>
+      <circle cx="0" cy="-4" r="2" fill="#3a2f1e"/>
+    </g>
+
+    <!-- 第四排伞 -->
+    <g transform="translate(248,73)">
+      <rect x="-2" y="15" width="4" height="27" rx="2" fill="#3a2f1e"/>
+      <path d="M-13,18 Q0,-10 13,18 Z" fill="url(#umbrellaRed)" stroke="#8a2020" stroke-width="0.8"/>
+      <circle cx="0" cy="-8" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(268,77)">
+      <rect x="-2" y="15" width="4" height="23" rx="2" fill="#3a2f1e"/>
+      <path d="M-11,18 Q0,-7 11,18 Z" fill="url(#umbrellaBlue)" stroke="#2a5070" stroke-width="0.8"/>
+      <circle cx="0" cy="-5" r="2" fill="#3a2f1e"/>
+    </g>
+    <g transform="translate(286,74)">
+      <rect x="-2" y="15" width="4" height="26" rx="2" fill="#3a2f1e"/>
+      <path d="M-12,18 Q0,-9 12,18 Z" fill="url(#umbrellaGrad)" stroke="#a07020" stroke-width="0.8"/>
+      <circle cx="0" cy="-7" r="2" fill="#3a2f1e"/>
+    </g>
+  </g>
+
+  <!-- 货架底部阴影 -->
+  <rect x="30" y="128" width="260" height="4" rx="2" fill="#1a1a2e" opacity="0.3"/>
+
+  <!-- 标签 -->
+  <rect x="135" y="138" width="50" height="14" rx="3" fill="#f5c842" opacity="0.9"/>
+  <rect x="137" y="140" width="46" height="10" rx="2" fill="none" stroke="#a07020" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- 地面点阵 -->
+  <circle cx="50" cy="155" r="2" fill="#ffffff" opacity="0.2"/>
+  <circle cx="80" cy="158" r="1.5" fill="#ffffff" opacity="0.15"/>
+  <circle cx="120" cy="155" r="2" fill="#ffffff" opacity="0.2"/>
+  <circle cx="160" cy="158" r="1.5" fill="#ffffff" opacity="0.15"/>
+  <circle cx="200" cy="155" r="2" fill="#ffffff" opacity="0.2"/>
+  <circle cx="240" cy="158" r="1.5" fill="#ffffff" opacity="0.15"/>
+  <circle cx="280" cy="155" r="2" fill="#ffffff" opacity="0.2"/>
+
+  <!-- 左下角几何装饰 -->
+  <circle cx="18" cy="165" r="6" fill="none" stroke="#f5c842" stroke-width="2" opacity="0.5"/>
+  <circle cx="18" cy="165" r="2" fill="#f5c842" opacity="0.7"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="220" y="130" width="100" height="50" fill="url(#bgGrad)" opacity="0.6"/>
+  <rect x="220" y="130" width="100" height="50" fill="url(#bgGrad)" opacity="0.4"/>
+
+  <!-- 右下角文字提示 -->
+  <rect x="230" y="150" width="70" height="8" rx="4" fill="#ffffff" opacity="0.5"/>
+  <rect x="240" y="162" width="50" height="6" rx="3" fill="#f5c842" opacity="0.6"/>
+</svg>

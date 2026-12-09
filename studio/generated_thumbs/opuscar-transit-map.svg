@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f3e8"/>
+      <stop offset="1" stop-color="#e8e0cc"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c8e8"/>
+      <stop offset="1" stop-color="#7ba8c8"/>
+    </linearGradient>
+    <linearGradient id="glow1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b35" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ff6b35" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff6b35" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="penGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="1" dy="1" stdDeviation="0.8" flood-color="#333" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 纸张 -->
+  <rect width="320" height="180" fill="url(#paper)" filter="url(#shadow)"/>
+  
+  <!-- 纸张边缘 -->
+  <rect x="2" y="2" width="316" height="176" fill="none" stroke="#d8d0bc" stroke-width="1" rx="2"/>
+
+  <!-- 河流/水体 -->
+  <path d="M30,95 Q80,85 120,100 Q160,115 200,95 Q240,78 290,90 L290,105 Q240,93 200,110 Q160,130 120,115 Q80,100 30,110 Z" fill="url(#water)" opacity="0.7"/>
+
+  <!-- 地铁线路 - 1993年第一条线（红色，6公里） -->
+  <polyline points="45,140 70,140 95,135 120,130 145,125 170,120" fill="none" stroke="#e63946" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#penGlow)"/>
+  
+  <!-- 线路2 - 蓝色 -->
+  <polyline points="50,50 80,60 110,70 140,80 170,90 200,100 230,110 260,115 285,118" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#penGlow)"/>
+  
+  <!-- 线路3 - 绿色 -->
+  <polyline points="40,75 70,65 100,58 130,52 160,48 190,45 220,43 250,42 280,40" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 线路4 - 橙色 -->
+  <polyline points="35,120 65,115 95,110 125,105 155,100 185,95 215,90 245,85 275,80" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 线路5 - 紫色 -->
+  <polyline points="55,155 85,148 115,140 145,132 175,124 205,116 235,108 265,100 290,92" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 线路6 - 金色 -->
+  <polyline points="60,30 90,35 120,42 150,50 180,58 210,66 240,74 270,80 295,84" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 线路7 - 青色 -->
+  <polyline points="40,160 70,155 100,148 130,140 160,132 190,124 220,116 250,108 280,100" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- 线路8 - 粉色 -->
+  <polyline points="50,20 80,25 110,32 140,40 170,48 200,56 230,64 260,70 290,74" fill="none" stroke="#db2777" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 站点 - 白色圆点 -->
+  <circle cx="45" cy="140" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="70" cy="140" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="95" cy="135" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="120" cy="130" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="145" cy="125" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="170" cy="120" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  
+  <circle cx="50" cy="50" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="80" cy="60" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="110" cy="70" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="140" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="170" cy="90" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="200" cy="100" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="230" cy="110" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="260" cy="115" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="285" cy="118" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  
+  <circle cx="40" cy="75" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="70" cy="65" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="58" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="130" cy="52" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="160" cy="48" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="190" cy="45" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="220" cy="43" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="250" cy="42" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="280" cy="40" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+
+  <circle cx="35" cy="120" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="65" cy="115" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="95" cy="110" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="125" cy="105" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="155" cy="100" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="185" cy="95" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="215" cy="90" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="245" cy="85" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="275" cy="80" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+
+  <circle cx="55" cy="155" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="85" cy="148" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="115" cy="140" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="145" cy="132" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="175" cy="124" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="205" cy="116" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="235" cy="108" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="265" cy="100" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <circle cx="290" cy="92" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+
+  <!-- 换乘站 - 黑框胶囊 -->
+  <rect x="117" y="127" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="167" y="87" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="197" y="97" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="152" y="97" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="142" y="77" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="172" y="118" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="232" y="107" width="10" height="6" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="262" y="97" width="10" height="6" rx="3" fill="#333" stroke="#111" stroke-width="2"/>
+
+  <!-- 发光笔尖 - 正在绘制 -->
+  <circle cx="170" cy="120" r="6" fill="none" stroke="#ff6b35" stroke-width="2" opacity="0.8"/>
+  <circle cx="170" cy="120" r="2.5" fill="#ff6b35" filter="url(#penGlow)"/>
+  
+  <!-- 第二个发光笔尖 -->
+  <circle cx="200" cy="100" r="5" fill="none" stroke="#ff6b35" stroke-width="1.8" opacity="0.6"/>
+  <circle cx="200" cy="100" r="2" fill="#ff6b35" filter="url(#penGlow)" opacity="0.7"/>
+
+  <!-- 图例 -->
+  <rect x="8" y="8" width="55" height="28" rx="3" fill="#f7f3e8" stroke="#c8c0a8" stroke-width="0.8" opacity="0.9"/>
+  <text x="14" y="20" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#333" font-weight="bold">METRO</text>
+  <text x="14" y="30" font-family="Helvetica, Arial, sans-serif" font-size="6" fill="#555">1993 → 2024</text>
+
+  <!-- 右下角遮罩 -->
+  <rect x="240" y="140" width="80" height="40" fill="url(#glow1)" opacity="0.15" rx="2"/>
+</svg>

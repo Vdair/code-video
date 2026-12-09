@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="4"/>
+    </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8d8f0"/>
+      <stop offset="55%" stop-color="#e8f0d0"/>
+      <stop offset="100%" stop-color="#f0e8c8"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5efdc"/>
+      <stop offset="100%" stop-color="#e8ddc0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.75" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#fff8d0" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#ffe880" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffe880" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="crayonTex" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#000" stroke-width="0.3" opacity="0.15"/>
+      <line x1="1" y1="0" x2="1" y2="4" stroke="#000" stroke-width="0.2" opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸面背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+  <rect width="320" height="180" fill="url(#crayonTex)"/>
+
+  <!-- 天空 -->
+  <rect width="320" height="120" fill="url(#sky)" filter="url(#rough)"/>
+  <circle cx="238" cy="32" r="45" fill="url(#sunGlow)"/>
+  <circle cx="238" cy="30" r="14" fill="#ffe040" opacity="0.7" filter="url(#rough)"/>
+
+  <!-- 蜡笔云朵 -->
+  <g filter="url(#rough)">
+    <ellipse cx="70" cy="38" rx="28" ry="12" fill="#fff" opacity="0.75"/>
+    <ellipse cx="88" cy="30" rx="20" ry="10" fill="#fff" opacity="0.7"/>
+    <ellipse cx="52" cy="30" rx="16" ry="9" fill="#fff" opacity="0.65"/>
+    <ellipse cx="160" cy="52" rx="22" ry="10" fill="#fff" opacity="0.6"/>
+    <ellipse cx="145" cy="45" rx="15" ry="8" fill="#fff" opacity="0.55"/>
+  </g>
+
+  <!-- 远景山丘 -->
+  <path d="M0,105 Q40,75 80,95 Q120,70 160,90 Q200,72 240,88 Q280,75 320,92 L320,125 L0,125 Z" fill="#8ca858" opacity="0.65" filter="url(#rough)"/>
+  <path d="M0,112 Q60,88 110,102 Q160,84 200,100 Q250,86 320,100 L320,130 L0,130 Z" fill="#6d8c3c" opacity="0.7" filter="url(#rough)"/>
+
+  <!-- 蜡笔村庄 - 房子 -->
+  <g filter="url(#crayon)">
+    <!-- 房子1 -->
+    <rect x="38" y="92" width="30" height="24" fill="#d87840" stroke="#a05020" stroke-width="1.2" rx="1"/>
+    <polygon points="34,92 53,76 72,92" fill="#c05030" stroke="#8a3010" stroke-width="1.2"/>
+    <rect x="49" y="100" width="8" height="16" fill="#5a3018"/>
+    <rect x="42" y="96" width="6" height="6" fill="#a0d8e8" opacity="0.8"/>
+
+    <!-- 房子2 -->
+    <rect x="95" y="85" width="36" height="28" fill="#e8c860" stroke="#b09030" stroke-width="1.2" rx="1"/>
+    <polygon points="90,85 113,66 136,85" fill="#c85038" stroke="#903018" stroke-width="1.2"/>
+    <rect x="108" y="95" width="9" height="18" fill="#6a4020"/>
+    <rect x="99" y="89" width="7" height="7" fill="#a0d8e8" opacity="0.8"/>
+
+    <!-- 房子3 -->
+    <rect x="155" y="90" width="28" height="22" fill="#78b8d8" stroke="#4080a0" stroke-width="1.2" rx="1"/>
+    <polygon points="151,90 169,72 187,90" fill="#a06030" stroke="#703818" stroke-width="1.2"/>
+    <rect x="165" y="98" width="7" height="14" fill="#4a2810"/>
+
+    <!-- 房子4 -->
+    <rect x="210" y="88" width="32" height="24" fill="#d8a050" stroke="#a87030" stroke-width="1.2" rx="1"/>
+    <polygon points="206,88 226,70 246,88" fill="#b04030" stroke="#802018" stroke-width="1.2"/>
+    <rect x="221" y="96" width="8" height="16" fill="#5a3518"/>
+  </g>
+
+  <!-- 蜡笔树 -->
+  <g filter="url(#crayon)">
+    <rect x="82" y="98" width="4" height="22" fill="#7a5020"/>
+    <ellipse cx="84" cy="90" rx="12" ry="14" fill="#4a8020" opacity="0.85"/>
+    <ellipse cx="78" cy="86" rx="8" ry="10" fill="#5a9830" opacity="0.7"/>
+
+    <rect x="195" y="100" width="3" height="18" fill="#7a5020"/>
+    <ellipse cx="197" cy="92" rx="10" ry="12" fill="#3a7018" opacity="0.85"/>
+
+    <rect x="270" y="95" width="4" height="20" fill="#7a5020"/>
+    <ellipse cx="272" cy="87" rx="11" ry="13" fill="#4a8020" opacity="0.8"/>
+  </g>
+
+  <!-- 花园区域 - 前景 -->
+  <path d="M0,130 Q40,118 80,128 Q120,115 160,125 Q200,112 240,122 Q280,110 320,120 L320,180 L0,180 Z" fill="#7a9830" filter="url(#rough)"/>
+  <path d="M0,142 Q60,132 120,140 Q180,128 240,138 Q280,130 320,136 L320,180 L0,180 Z" fill="#5a7a20" filter="url(#rough)"/>
+
+  <!-- 花朵 -->
+  <g filter="url(#crayon)">
+    <!-- 花1 -->
+    <line x1="140" y1="145" x2="140" y2="125" stroke="#4a8020" stroke-width="2"/>
+    <circle cx="140" cy="122" r="7" fill="#f0a0b0" stroke="#c07080" stroke-width="1"/>
+    <circle cx="140" cy="122" r="3" fill="#f8d040"/>
+    <ellipse cx="134" cy="118" rx="4" ry="3" fill="#f0b0c0" opacity="0.7"/>
+    <ellipse cx="146" cy="118" rx="4" ry="3" fill="#f0b0c0" opacity="0.7"/>
+
+    <!-- 花2 -->
+    <line x1="165" y1="148" x2="165" y2="130" stroke="#4a8020" stroke-width="1.8"/>
+    <circle cx="165" cy="127" r="6" fill="#d8e840" stroke="#a0b020" stroke-width="1"/>
+    <circle cx="165" cy="127" r="2.5" fill="#f8d040"/>
+
+    <!-- 花3 -->
+    <line x1="118" y1="150" x2="118" y2="135" stroke="#4a8020" stroke-width="1.5"/>
+    <circle cx="118" cy="132" r="5" fill="#e880a0" stroke="#b05070" stroke-width="1"/>
+    <circle cx="118" cy="132" r="2" fill="#f8d040"/>
+
+    <!-- 花4 -->
+    <line x1="185" y1="146" x2="185" y2="128" stroke="#4a8020" stroke-width="1.5"/>
+    <circle cx="185" cy="125" r="5.5" fill="#a0d8f0" stroke="#6090b0" stroke-width="1"/>
+    <circle cx="185" cy="125" r="2.2" fill="#f8d040"/>
+  </g>
+
+  <!-- 老人剪影 - 坐在花园里 -->
+  <g filter="url(#crayon)">
+    <!-- 身体 -->
+    <ellipse cx="255" cy="152" rx="12" ry="10" fill="#6a5028"/>
+    <!-- 头 -->
+    <circle cx="255" cy="138" r="8" fill="#d8b080" stroke="#a08050" stroke-width="1"/>
+    <!-- 帽子 -->
+    <ellipse cx="255" cy="133" rx="10" ry="3" fill="#8a6028"/>
+    <path d="M247,133 Q255,122 263,133" fill="#7a5020"/>
+    <!-- 手臂 -->
+    <line x1="245" y1="150" x2="232" y2="142" stroke="#6a5028" stroke-width="3" stroke-linecap="round"/>
+    <line x1="265" y1="150" x2="275" y2="145" stroke="#6a5028" stroke-width="3" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <line x1="250" y1="160" x2="248" y2="170" stroke="#5a4020" stroke-width="3" stroke-linecap="round"/>
+    <line x1="260" y1="160" x2="262" y2="170" stroke="#5a4020" stroke-width="3" stroke-linecap="round"/>
+    <!-- 手杖 -->
+    <line x1="232" y1="142" x2="228" y2="168" stroke="#8a6028" stroke-width="1.5"/>
+  </g>
+
+  <!-- 第一人称飞行轨迹暗示 - 蜡笔螺旋线 -->
+  <g filter="url(#crayon)" opacity="0.45">
+    <path d="M30,50 Q60,25 90,40 Q120,55 110,75 Q100,90 75,85 Q50,78 55,60 Q60,45 80,50" fill="none" stroke="#d06040" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <path d="M20,60 Q45,35 75,48 Q100,60 92,78 Q82,92 60,88 Q40,82 45,65 Q50,50 70,55" fill="none" stroke="#e89030" stroke-width="1.5" stroke-dasharray="3,4"/>
+  </g>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <linearGradient id="vignette" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1a1008" stop-opacity="0.35"/>
+    <stop offset="40%" stop-color="#1a1008" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#1a1008" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+
+  <!-- 蜡笔纹理叠加层 -->
+  <rect width="320" height="180" fill="url(#crayonTex)" opacity="0.5"/>
+</svg>

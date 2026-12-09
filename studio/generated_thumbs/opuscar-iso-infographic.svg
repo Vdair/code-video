@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f3e8"/>
+      <stop offset="100%" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a8f3c"/>
+      <stop offset="100%" stop-color="#3d6b28"/>
+    </linearGradient>
+    <linearGradient id="bean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5e3c"/>
+      <stop offset="100%" stop-color="#5c3a1e"/>
+    </linearGradient>
+    <linearGradient id="roast" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c47a3a"/>
+      <stop offset="100%" stop-color="#8b4513"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8d5b7"/>
+      <stop offset="100%" stop-color="#c4a882"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b3a2a"/>
+      <stop offset="100%" stop-color="#3e1f14"/>
+    </linearGradient>
+    <linearGradient id="truck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e07040"/>
+      <stop offset="100%" stop-color="#b8452a"/>
+    </linearGradient>
+    <linearGradient id="factory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7a9eb1"/>
+      <stop offset="100%" stop-color="#4a6d7c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4c5a9"/>
+      <stop offset="100%" stop-color="#b8a88a"/>
+    </linearGradient>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0L0 8" stroke="#c0b8a0" stroke-width="0.3" fill="none"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#grid)" opacity="0.4"/>
+
+  <!-- 等距地面平台 -->
+  <polygon points="160,155 260,105 160,55 60,105" fill="url(#ground)" stroke="#a89878" stroke-width="0.8"/>
+  <polygon points="160,155 260,105 260,115 160,165" fill="#c8b898" stroke="#a89878" stroke-width="0.5"/>
+  <polygon points="160,155 60,105 60,115 160,165" fill="#b8a888" stroke="#a89878" stroke-width="0.5"/>
+
+  <!-- 阶段1：种植园 - 咖啡树 -->
+  <polygon points="80,95 95,85 110,95 95,105" fill="url(#leaf)" stroke="#2d5a1a" stroke-width="0.5"/>
+  <polygon points="95,85 110,75 125,85 110,95" fill="#6aa84f" stroke="#2d5a1a" stroke-width="0.5"/>
+  <polygon points="95,85 80,75 65,85 80,95" fill="#4d7c30" stroke="#2d5a1a" stroke-width="0.5"/>
+  <rect x="93" y="105" width="4" height="12" fill="#6b4c2a"/>
+  <!-- 咖啡果 -->
+  <circle cx="90" cy="92" r="2.5" fill="#c0392b"/>
+  <circle cx="100" cy="90" r="2.5" fill="#c0392b"/>
+  <circle cx="95" cy="96" r="2.5" fill="#e74c3c"/>
+
+  <!-- 标签1 -->
+  <text x="95" y="130" font-family="monospace" font-size="5" fill="#5c4a3a" text-anchor="middle">FARM</text>
+  <text x="95" y="137" font-family="monospace" font-size="4" fill="#8a7a6a" text-anchor="middle">2,500m</text>
+
+  <!-- 阶段2：运输卡车 -->
+  <polygon points="145,95 160,85 175,95 160,105" fill="url(#truck)" stroke="#8b3a1a" stroke-width="0.5"/>
+  <polygon points="145,95 160,85 160,95 145,105" fill="#d06030" stroke="#8b3a1a" stroke-width="0.5"/>
+  <polygon points="160,85 175,95 175,105 160,95" fill="#c05028" stroke="#8b3a1a" stroke-width="0.5"/>
+  <!-- 车轮 -->
+  <circle cx="150" cy="102" r="3" fill="#333"/>
+  <circle cx="170" cy="102" r="3" fill="#333"/>
+  <!-- 货物 -->
+  <rect x="152" y="88" width="6" height="4" fill="#8b5e3c" transform="skewY(15)"/>
+
+  <!-- 标签2 -->
+  <text x="160" y="120" font-family="monospace" font-size="5" fill="#5c4a3a" text-anchor="middle">SHIP</text>
+  <text x="160" y="127" font-family="monospace" font-size="4" fill="#8a7a6a" text-anchor="middle">14 days</text>
+
+  <!-- 阶段3：烘焙工厂 -->
+  <polygon points="210,95 230,80 250,95 230,110" fill="url(#factory)" stroke="#3a5a6a" stroke-width="0.5"/>
+  <polygon points="210,95 230,80 230,90 210,105" fill="#6a8ea0" stroke="#3a5a6a" stroke-width="0.5"/>
+  <polygon points="230,80 250,95 250,105 230,90" fill="#5a7a8a" stroke="#3a5a6a" stroke-width="0.5"/>
+  <!-- 烟囱 -->
+  <rect x="235" y="72" width="4" height="10" fill="#8a6a5a"/>
+  <polygon points="235,72 239,72 241,66 233,66" fill="#a08070"/>
+  <!-- 烟雾 -->
+  <circle cx="237" cy="62" r="3" fill="#ddd" opacity="0.6"/>
+  <circle cx="240" cy="57" r="2.5" fill="#ddd" opacity="0.4"/>
+  <!-- 烘焙豆 -->
+  <ellipse cx="225" cy="100" rx="3" ry="2" fill="url(#roast)"/>
+  <ellipse cx="235" cy="98" rx="3" ry="2" fill="url(#roast)"/>
+  <ellipse cx="230" cy="103" rx="3" ry="2" fill="url(#roast)"/>
+
+  <!-- 标签3 -->
+  <text x="230" y="125" font-family="monospace" font-size="5" fill="#5c4a3a" text-anchor="middle">ROAST</text>
+  <text x="230" y="132" font-family="monospace" font-size="4" fill="#8a7a6a" text-anchor="middle">220°C</text>
+
+  <!-- 阶段4：咖啡杯 -->
+  <polygon points="265,95 280,85 295,95 280,105" fill="url(#cup)" stroke="#a08060" stroke-width="0.5"/>
+  <polygon points="265,95 280,85 280,95 265,105" fill="#d4c0a0" stroke="#a08060" stroke-width="0.5"/>
+  <polygon points="280,85 295,95 295,105 280,95" fill="#c0a880" stroke="#a08060" stroke-width="0.5"/>
+  <!-- 杯内液体 -->
+  <ellipse cx="280" cy="92" rx="6" ry="3" fill="url(#water)"/>
+  <!-- 杯柄 -->
+  <path d="M295,97 Q302,97 302,102 Q302,107 295,107" fill="none" stroke="#c4a882" stroke-width="2.5"/>
+  <!-- 蒸汽 -->
+  <path d="M278,88 Q276,82 280,78" fill="none" stroke="#ccc" stroke-width="0.8" opacity="0.5"/>
+  <path d="M282,87 Q284,80 281,76" fill="none" stroke="#ccc" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- 标签4 -->
+  <text x="280" y="120" font-family="monospace" font-size="5" fill="#5c4a3a" text-anchor="middle">BREW</text>
+  <text x="280" y="127" font-family="monospace" font-size="4" fill="#8a7a6a" text-anchor="middle">93°C</text>
+
+  <!-- 连接箭头 -->
+  <path d="M112,100 L140,100" stroke="#8a7a6a" stroke-width="1" marker-end="url(#arrow)"/>
+  <path d="M178,100 L205,100" stroke="#8a7a6a" stroke-width="1"/>
+  <path d="M252,100 L260,100" stroke="#8a7a6a" stroke-width="1"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="#8a7a6a"/>
+    </marker>
+  </defs>
+
+  <!-- 等距数字标注 -->
+  <text x="30" y="25" font-family="monospace" font-size="7" fill="#5c4a3a" font-weight="bold">COFFEE JOURNEY</text>
+  <text x="30" y="35" font-family="monospace" font-size="5" fill="#8a7a6a">FROM FARM TO CUP</text>
+
+  <!-- 底部信息条 -->
+  <rect x="0" y="170" width="320" height="10" fill="#5c4a3a" opacity="0.15"/>
+  <text x="160" y="178" font-family="monospace" font-size="4" fill="#5c4a3a" text-anchor="middle" opacity="0.7">ISOGRAPHIC · SUPPLY CHAIN · 4 STAGES</text>
+</svg>

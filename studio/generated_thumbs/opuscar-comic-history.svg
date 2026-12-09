@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6d3"/>
+      <stop offset="100%" stop-color="#d4a574"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf5e6"/>
+      <stop offset="100%" stop-color="#f0d9b5"/>
+    </linearGradient>
+    <linearGradient id="germany" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#333"/>
+      <stop offset="33%" stop-color="#333"/>
+      <stop offset="33%" stop-color="#c00"/>
+      <stop offset="66%" stop-color="#c00"/>
+      <stop offset="66%" stop-color="#fc0"/>
+      <stop offset="100%" stop-color="#fc0"/>
+    </linearGradient>
+    <linearGradient id="france" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0055a4"/>
+      <stop offset="33%" stop-color="#0055a4"/>
+      <stop offset="33%" stop-color="#fff"/>
+      <stop offset="66%" stop-color="#fff"/>
+      <stop offset="66%" stop-color="#ef4135"/>
+      <stop offset="100%" stop-color="#ef4135"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#00000044"/>
+    </filter>
+    <filter id="paperShadow" x="-3%" y="-3%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#00000033"/>
+    </filter>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d4a57422" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- 桌面背景 -->
+  <rect width="320" height="180" fill="url(#table)"/>
+  <rect width="320" height="180" fill="url(#grid)"/>
+
+  <!-- 地图纸张 -->
+  <rect x="15" y="15" width="290" height="150" rx="3" fill="url(#paper)" filter="url(#paperShadow)" stroke="#c4a882" stroke-width="1"/>
+
+  <!-- 地图上的欧洲轮廓（简化） -->
+  <path d="M 60 55 Q 80 40 120 45 Q 150 42 170 50 Q 190 45 210 55 Q 230 60 240 80 Q 245 100 235 120 Q 220 135 200 140 Q 170 145 140 140 Q 110 138 90 130 Q 65 120 55 100 Q 48 80 60 55 Z" fill="#e8dcc8" stroke="#8b7355" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- 阿尔萨斯-洛林区域（被撕贴的纸片） -->
+  <g filter="url(#shadow)">
+    <!-- 当前贴着的纸片（德国色） -->
+    <polygon points="155,65 185,58 195,78 175,90 150,85" fill="url(#germany)" stroke="#222" stroke-width="1.2" stroke-dasharray="2,1"/>
+    <!-- 纸片上的胶带痕迹 -->
+    <rect x="160" y="68" width="12" height="6" rx="1" fill="#ffffff88" transform="rotate(-15 166 71)"/>
+    <rect x="178" y="72" width="10" height="5" rx="1" fill="#ffffff88" transform="rotate(10 183 74)"/>
+  </g>
+
+  <!-- 被撕掉的旧纸片（法国色，丢在一边） -->
+  <g filter="url(#shadow)">
+    <polygon points="200,100 225,95 232,112 210,118" fill="url(#france)" stroke="#222" stroke-width="1" stroke-dasharray="2,1" transform="rotate(25 216 106)"/>
+    <!-- 旧纸片上的胶带残留 -->
+    <rect x="208" y="102" width="8" height="4" rx="1" fill="#ffffff66" transform="rotate(25 212 104)"/>
+  </g>
+
+  <!-- 德国纸偶（站在右侧，手拿胶棒） -->
+  <g filter="url(#shadow)">
+    <!-- 身体 -->
+    <rect x="240" y="55" width="22" height="35" rx="3" fill="url(#germany)" stroke="#222" stroke-width="1.2"/>
+    <!-- 头 -->
+    <circle cx="251" cy="45" r="12" fill="#f5d0a9" stroke="#222" stroke-width="1.2"/>
+    <!-- 眼睛 -->
+    <circle cx="247" cy="43" r="2" fill="#222"/>
+    <circle cx="255" cy="43" r="2" fill="#222"/>
+    <!-- 嘴（得意） -->
+    <path d="M 247 50 Q 251 54 255 50" fill="none" stroke="#222" stroke-width="1.2"/>
+    <!-- 手臂（拿着胶棒） -->
+    <line x1="240" y1="65" x2="215" y2="70" stroke="#f5d0a9" stroke-width="4" stroke-linecap="round"/>
+    <!-- 胶棒 -->
+    <rect x="208" y="66" width="8" height="12" rx="2" fill="#ff6b6b" stroke="#222" stroke-width="1"/>
+    <rect x="210" y="64" width="4" height="4" rx="1" fill="#ff9999" stroke="#222" stroke-width="0.8"/>
+    <!-- 另一只手 -->
+    <line x1="262" y1="65" x2="275" y2="55" stroke="#f5d0a9" stroke-width="4" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <line x1="245" y1="90" x2="243" y2="105" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="257" y1="90" x2="259" y2="105" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 黄铜分脚钉 -->
+    <circle cx="243" cy="105" r="3" fill="#d4a017" stroke="#8b6914" stroke-width="0.8"/>
+    <circle cx="259" cy="105" r="3" fill="#d4a017" stroke="#8b6914" stroke-width="0.8"/>
+  </g>
+
+  <!-- 法国纸偶（站在左侧，叉腰生气） -->
+  <g filter="url(#shadow)">
+    <!-- 身体 -->
+    <rect x="70" y="55" width="22" height="35" rx="3" fill="url(#france)" stroke="#222" stroke-width="1.2"/>
+    <!-- 头 -->
+    <circle cx="81" cy="45" r="12" fill="#f5d0a9" stroke="#222" stroke-width="1.2"/>
+    <!-- 眼睛（生气） -->
+    <line x1="76" y1="41" x2="80" y2="44" stroke="#222" stroke-width="1.5"/>
+    <line x1="86" y1="41" x2="82" y2="44" stroke="#222" stroke-width="1.5"/>
+    <!-- 嘴（撇嘴） -->
+    <path d="M 77 50 Q 81 47 85 50" fill="none" stroke="#222" stroke-width="1.2"/>
+    <!-- 手臂（叉腰） -->
+    <path d="M 70 65 L 58 60 L 62 72" fill="none" stroke="#f5d0a9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- 另一只手（指着地图） -->
+    <line x1="92" y1="65" x2="130" y2="72" stroke="#f5d0a9" stroke-width="4" stroke-linecap="round"/>
+    <!-- 腿 -->
+    <line x1="75" y1="90" x2="73" y2="105" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="87" y1="90" x2="89" y2="105" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 黄铜分脚钉 -->
+    <circle cx="73" cy="105" r="3" fill="#d4a017" stroke="#8b6914" stroke-width="0.8"/>
+    <circle cx="89" cy="105" r="3" fill="#d4a017" stroke="#8b6914" stroke-width="0.8"/>
+  </g>
+
+  <!-- 阿尔萨斯-洛林上的小人（一步没挪） -->
+  <g filter="url(#shadow)">
+    <!-- 身体（裙子） -->
+    <path d="M 168 78 L 164 95 L 176 95 L 172 78 Z" fill="#e8a0bf" stroke="#222" stroke-width="1"/>
+    <!-- 头 -->
+    <circle cx="170" cy="72" r="7" fill="#f5d0a9" stroke="#222" stroke-width="1"/>
+    <!-- 头发 -->
+    <path d="M 163 70 Q 170 62 177 70" fill="#8b4513" stroke="#222" stroke-width="0.8"/>
+    <!-- 眼睛（无奈） -->
+    <line x1="167" y1="71" x2="169" y2="71" stroke="#222" stroke-width="1.2"/>
+    <line x1="173" y1="71" x2="171" y2="71" stroke="#222" stroke-width="1.2"/>
+    <!-- 嘴（无奈） -->
+    <path d="M 168 76 Q 170 74 172 76" fill="none" stroke="#222" stroke-width="0.8"/>
+    <!-- 手臂（摊手） -->
+    <line x1="164" y1="80" x2="155" y2="85" stroke="#f5d0a9" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="176" y1="80" x2="185" y2="85" stroke="#f5d0a9" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 对话气泡（德国） -->
+  <g filter="url(#shadow)">
+    <path d="M 220 30 Q 215 15 235 15 L 275 15 Q 290 15 290 28 L 290 38 Q 290 48 275 48 L 245 48 L 235 58 L 238 48 L 235 48 Q 220 48 220 38 Z" fill="#fff" stroke="#222" stroke-width="1.2"/>
+    <text x="230" y="32" font-family="Comic Sans MS, cursive, sans-serif" font-size="8" fill="#222" font-weight="bold">MEINS!</text>
+  </g>
+
+  <!-- 对话气泡（法国） -->
+  <g filter="url(#shadow)">
+    <path d="M 40 30 Q 35 15 55 15 L 95 15 Q 110 15 110 28 L 110 38 Q 110 48 95 48 L 65 48 L 55 58 L 58 48 L 55 48 Q 40 48 40 38 Z" fill="#fff" stroke="#222" stroke-width="1.2"/>
+    <text x="50" y="32" font-family="Comic Sans MS, cursive, sans-serif" font-size="8" fill="#222" font-weight="bold">NON! À MOI!</text>
+  </g>
+
+  <!-- 年份标签 -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="130" width="55" height="16" rx="2" fill="#fff9e6" stroke="#8b7355" stroke-width="0.8"/>
+    <text x="137" y="142" font-family="Courier New, monospace" font-size="9" fill="#5c4033" font-weight="bold">1871→1945</text>
+  </g>
+
+  <!-- 撕纸痕迹（地图上的虚线） -->
+  <path d="M 155 65 L 150 85" fill="none" stroke="#8b7355" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <path d="M 195 78 L 175 90" fill="none" stroke="#8b7355" stroke-width="0.8" stroke-dasharray="2,2"/>
+
+  <!-- 桌面纹理（木纹） -->
+  <path d="M 0 20 Q 80 18 160 22 Q 240 26 320 20" fill="none" stroke="#c4a07033" stroke-width="1"/>
+  <path d="M 0 50 Q 100 48 200 52 Q 280 56 320 50" fill="none" stroke="#c4a07033" stroke-width="1"/>
+  <path d="M 0 160 Q 120 158 220 162 Q 280 164 320 160" fill="none" stroke="#c4a07033" stroke-width="1"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="250" y="130" width="70" height="50" fill="url(#table)" opacity="0.6"/>
+  <text x="260" y="155" font-family="Georgia, serif" font-size="7" fill="#5c4033" opacity="0.7">COMIC HISTORY</text>
+  <text x="260" y="165" font-family="Georgia, serif" font-size="6" fill="#5c4033" opacity="0.5">paper puppets</text>
+</svg>

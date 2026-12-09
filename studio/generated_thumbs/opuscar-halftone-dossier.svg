@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f5e6c8"/>
+      <circle cx="3" cy="3" r="1.4" fill="#c73e1d" opacity="0.55"/>
+    </pattern>
+    <pattern id="dotsSmall" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <circle cx="2" cy="2" r="0.9" fill="#1a1a2e" opacity="0.5"/>
+    </pattern>
+    <pattern id="dotsYellow" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="none"/>
+      <circle cx="2.5" cy="2.5" r="1.2" fill="#e8a820" opacity="0.7"/>
+    </pattern>
+    <filter id="misreg">
+      <feOffset in="SourceGraphic" dx="2.5" dy="1.5" result="shift"/>
+      <feMerge>
+        <feMergeNode in="shift"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 档案纸背景 -->
+  <rect width="320" height="180" fill="#f5e6c8"/>
+  <rect width="320" height="180" fill="url(#dots)" opacity="0.4"/>
+
+  <!-- 纸张做旧边缘 -->
+  <rect x="0" y="0" width="320" height="8" fill="#dcc9a0" opacity="0.6"/>
+  <rect x="0" y="172" width="320" height="8" fill="#dcc9a0" opacity="0.6"/>
+  <rect x="0" y="0" width="8" height="180" fill="#dcc9a0" opacity="0.4"/>
+  <rect x="312" y="0" width="8" height="180" fill="#dcc9a0" opacity="0.4"/>
+
+  <!-- 标题：立案审查 -->
+  <text x="20" y="38" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#1a1a2e" letter-spacing="1">橘猫立案审查</text>
+  <text x="22.5" y="39.5" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" fill="#c73e1d" opacity="0.7" letter-spacing="1">橘猫立案审查</text>
+
+  <!-- 副标题 -->
+  <text x="20" y="56" font-family="Courier New, monospace" font-size="9" fill="#1a1a2e" opacity="0.8">CASE FILE #042: ORANGE TABBY</text>
+
+  <!-- 印章：无罪释放 -->
+  <g transform="translate(235,28) rotate(-12)">
+    <rect x="-45" y="-18" width="90" height="36" rx="3" fill="none" stroke="#c73e1d" stroke-width="3"/>
+    <text x="0" y="4" font-family="Arial Black, Impact, sans-serif" font-size="12" font-weight="900" fill="#c73e1d" text-anchor="middle">无罪释放</text>
+  </g>
+  <g transform="translate(237,30) rotate(-12)" opacity="0.5">
+    <rect x="-45" y="-18" width="90" height="36" rx="3" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
+    <text x="0" y="4" font-family="Arial Black, Impact, sans-serif" font-size="12" font-weight="900" fill="#1a1a2e" text-anchor="middle">无罪释放</text>
+  </g>
+
+  <!-- 橘猫主体 - 胖橘坐姿 -->
+  <g transform="translate(95,95)">
+    <!-- 身体 -->
+    <ellipse cx="0" cy="25" rx="42" ry="38" fill="#e8922e" stroke="#1a1a2e" stroke-width="3"/>
+    <!-- 身体网点阴影 -->
+    <ellipse cx="-8" cy="28" rx="28" ry="28" fill="url(#dotsSmall)" opacity="0.6"/>
+    <!-- 肚皮 -->
+    <ellipse cx="0" cy="35" rx="25" ry="22" fill="#f5d9a8" stroke="#1a1a2e" stroke-width="2"/>
+    <!-- 头 -->
+    <circle cx="0" cy="-15" r="30" fill="#e8922e" stroke="#1a1a2e" stroke-width="3"/>
+    <!-- 头部网点 -->
+    <circle cx="-5" cy="-18" r="20" fill="url(#dotsSmall)" opacity="0.5"/>
+    <!-- 耳朵 -->
+    <polygon points="-22,-38 -12,-52 -2,-36" fill="#e8922e" stroke="#1a1a2e" stroke-width="2.5"/>
+    <polygon points="22,-38 12,-52 2,-36" fill="#e8922e" stroke="#1a1a2e" stroke-width="2.5"/>
+    <polygon points="-18,-40 -12,-48 -6,-38" fill="#f5b06a"/>
+    <polygon points="18,-40 12,-48 6,-38" fill="#f5b06a"/>
+    <!-- 眼睛 -->
+    <ellipse cx="-10" cy="-18" rx="6" ry="7" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+    <ellipse cx="10" cy="-18" rx="6" ry="7" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+    <circle cx="-9" cy="-17" r="3.5" fill="#1a1a2e"/>
+    <circle cx="11" cy="-17" r="3.5" fill="#1a1a2e"/>
+    <circle cx="-8" cy="-18" r="1.2" fill="#fff"/>
+    <circle cx="12" cy="-18" r="1.2" fill="#fff"/>
+    <!-- 鼻子 -->
+    <polygon points="0,-11 -3,-8 3,-8" fill="#c73e1d"/>
+    <!-- 嘴 -->
+    <path d="M0,-8 Q-5,-4 -8,-6 M0,-8 Q5,-4 8,-6" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
+    <!-- 胡须 -->
+    <line x1="-16" y1="-12" x2="-35" y2="-18" stroke="#1a1a2e" stroke-width="1.2"/>
+    <line x1="-16" y1="-9" x2="-36" y2="-8" stroke="#1a1a2e" stroke-width="1.2"/>
+    <line x1="16" y1="-12" x2="35" y2="-18" stroke="#1a1a2e" stroke-width="1.2"/>
+    <line x1="16" y1="-9" x2="36" y2="-8" stroke="#1a1a2e" stroke-width="1.2"/>
+    <!-- 前腿 -->
+    <rect x="-28" y="30" width="14" height="30" rx="6" fill="#e8922e" stroke="#1a1a2e" stroke-width="2.5"/>
+    <rect x="14" y="30" width="14" height="30" rx="6" fill="#e8922e" stroke="#1a1a2e" stroke-width="2.5"/>
+    <!-- 爪子 -->
+    <ellipse cx="-21" cy="60" rx="8" ry="4" fill="#f5d9a8" stroke="#1a1a2e" stroke-width="2"/>
+    <ellipse cx="21" cy="60" rx="8" ry="4" fill="#f5d9a8" stroke="#1a1a2e" stroke-width="2"/>
+    <!-- 尾巴 -->
+    <path d="M40,40 Q55,25 50,10 Q48,0 40,5" fill="none" stroke="#e8922e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M40,40 Q55,25 50,10 Q48,0 40,5" fill="none" stroke="#1a1a2e" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+    <!-- 斑纹 -->
+    <path d="M-12,-35 Q-8,-30 -4,-35" fill="none" stroke="#c73e1d" stroke-width="2" opacity="0.6"/>
+    <path d="M-8,-40 Q-4,-36 0,-40" fill="none" stroke="#c73e1d" stroke-width="2" opacity="0.6"/>
+    <path d="M4,-35 Q8,-30 12,-35" fill="none" stroke="#c73e1d" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- 证据标签 -->
+  <g transform="translate(185,95)">
+    <rect x="0" y="0" width="52" height="70" fill="#f5e6c8" stroke="#1a1a2e" stroke-width="2" rx="2"/>
+    <rect x="0" y="0" width="52" height="18" fill="#1a1a2e"/>
+    <text x="26" y="13" font-family="Courier New, monospace" font-size="7" fill="#f5e6c8" text-anchor="middle" font-weight="bold">EXHIBIT A</text>
+    <text x="8" y="32" font-family="Courier New, monospace" font-size="6" fill="#1a1a2e">重力测试</text>
+    <text x="8" y="44" font-family="Courier New, monospace" font-size="6" fill="#1a1a2e">凌晨跑酷</text>
+    <text x="8" y="56" font-family="Courier New, monospace" font-size="6" fill="#c73e1d" font-weight="bold">全部无罪</text>
+    <!-- 小爪印 -->
+    <circle cx="40" cy="50" r="3" fill="#c73e1d" opacity="0.6"/>
+    <circle cx="36" cy="46" r="2" fill="#c73e1d" opacity="0.5"/>
+    <circle cx="44" cy="46" r="2" fill="#c73e1d" opacity="0.5"/>
+  </g>
+
+  <!-- 黄色网点装饰条 -->
+  <rect x="0" y="140" width="320" height="12" fill="url(#dotsYellow)" opacity="0.8"/>
+  <rect x="0" y="140" width="320" height="2" fill="#1a1a2e"/>
+
+  <!-- 底部档案编号 -->
+  <text x="20" y="168" font-family="Courier New, monospace" font-size="7" fill="#1a1a2e" opacity="0.7">FILE: ORANGE-TABBY-042</text>
+  <text x="200" y="168" font-family="Courier New, monospace" font-size="7" fill="#1a1a2e" opacity="0.7">STATUS: CLEARED</text>
+
+  <!-- 左上角红色网点装饰 -->
+  <circle cx="15" cy="15" r="4" fill="#c73e1d" opacity="0.5"/>
+  <circle cx="15" cy="15" r="2" fill="#c73e1d"/>
+</svg>

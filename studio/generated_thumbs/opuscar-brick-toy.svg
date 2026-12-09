@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a3e"/>
+      <stop offset="60%" stop-color="#2d2d6b"/>
+      <stop offset="100%" stop-color="#4a3a6e"/>
+    </linearGradient>
+    <linearGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5" fx="0.3" fy="0.3" gradientUnits="objectBoundingBox" spreadMethod="pad">
+      <stop offset="0%" stop-color="#fffde0"/>
+      <stop offset="70%" stop-color="#f5d76e"/>
+      <stop offset="100%" stop-color="#d4a017"/>
+    </linearGradient>
+    <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8e8e8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#c0c0c0"/>
+    </linearGradient>
+    <linearGradient id="rocketRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#a93226"/>
+    </linearGradient>
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b6f47"/>
+      <stop offset="100%" stop-color="#5c4033"/>
+    </linearGradient>
+    <radialGradient id="deskLight" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="studs" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#d0d0d0" stroke="#a0a0a0" stroke-width="0.5"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 星星 -->
+  <circle cx="30" cy="25" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="80" cy="15" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="150" cy="30" r="1.8" fill="#fff" opacity="0.9"/>
+  <circle cx="250" cy="20" r="1.2" fill="#fff" opacity="0.7"/>
+  <circle cx="290" cy="45" r="1" fill="#fff" opacity="0.5"/>
+  <circle cx="55" cy="55" r="1.3" fill="#fff" opacity="0.7"/>
+  <circle cx="200" cy="10" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="270" cy="70" r="1.5" fill="#fff" opacity="0.8"/>
+
+  <!-- 积木月亮 -->
+  <g filter="url(#glow)">
+    <circle cx="260" cy="55" r="28" fill="url(#moonGlow)"/>
+    <!-- 月亮上的积木凸点 -->
+    <circle cx="252" cy="45" r="4" fill="#e8c84a" stroke="#c49b20" stroke-width="1"/>
+    <circle cx="268" cy="48" r="4" fill="#e8c84a" stroke="#c49b20" stroke-width="1"/>
+    <circle cx="260" cy="62" r="4" fill="#e8c84a" stroke="#c49b20" stroke-width="1"/>
+    <circle cx="246" cy="58" r="3.5" fill="#e8c84a" stroke="#c49b20" stroke-width="1"/>
+    <circle cx="274" cy="60" r="3.5" fill="#e8c84a" stroke="#c49b20" stroke-width="1"/>
+    <!-- 月球坑 -->
+    <circle cx="255" cy="52" r="5" fill="#d4a017" opacity="0.4"/>
+    <circle cx="268" cy="58" r="4" fill="#d4a017" opacity="0.3"/>
+  </g>
+
+  <!-- 桌面 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#tableTop)" rx="2"/>
+  <rect x="0" y="138" width="320" height="6" fill="#7a5c3a" rx="2"/>
+  <!-- 桌面上的散落积木 -->
+  <rect x="20" y="152" width="16" height="8" rx="2" fill="#e74c3c" stroke="#a93226" stroke-width="0.8"/>
+  <circle cx="24" cy="156" r="2" fill="#c0392b"/>
+  <circle cx="32" cy="156" r="2" fill="#c0392b"/>
+  <rect x="50" y="155" width="12" height="6" rx="1.5" fill="#3498db" stroke="#2471a3" stroke-width="0.8"/>
+  <circle cx="53" cy="158" r="1.5" fill="#2471a3"/>
+  <circle cx="59" cy="158" r="1.5" fill="#2471a3"/>
+  <rect x="280" y="154" width="14" height="7" rx="2" fill="#2ecc71" stroke="#1e8449" stroke-width="0.8"/>
+  <circle cx="284" cy="157" r="1.8" fill="#1e8449"/>
+  <circle cx="291" cy="157" r="1.8" fill="#1e8449"/>
+
+  <!-- 火箭 -->
+  <g filter="url(#softShadow)">
+    <!-- 火箭主体 -->
+    <rect x="128" y="55" width="22" height="50" rx="3" fill="url(#rocketBody)" stroke="#a0a0a0" stroke-width="1"/>
+    <!-- 火箭红色条纹 -->
+    <rect x="128" y="70" width="22" height="8" fill="url(#rocketRed)"/>
+    <rect x="128" y="90" width="22" height="6" fill="url(#rocketRed)"/>
+    <!-- 火箭头锥 -->
+    <polygon points="139,25 128,55 150,55" fill="#e74c3c" stroke="#a93226" stroke-width="1"/>
+    <!-- 火箭窗户 -->
+    <circle cx="139" cy="62" r="4" fill="#3498db" stroke="#2471a3" stroke-width="1"/>
+    <circle cx="139" cy="62" r="2" fill="#aed6f1"/>
+    <!-- 火箭尾翼 -->
+    <polygon points="128,95 118,108 128,105" fill="#e74c3c" stroke="#a93226" stroke-width="0.8"/>
+    <polygon points="150,95 160,108 150,105" fill="#e74c3c" stroke="#a93226" stroke-width="0.8"/>
+    <!-- 火箭底部喷口 -->
+    <rect x="132" y="103" width="14" height="4" rx="1" fill="#555" stroke="#333" stroke-width="0.5"/>
+    <!-- 火焰 -->
+    <ellipse cx="139" cy="112" rx="6" ry="8" fill="#ff9f43" opacity="0.9"/>
+    <ellipse cx="139" cy="115" rx="4" ry="6" fill="#ffdc00" opacity="0.9"/>
+    <ellipse cx="139" cy="118" rx="2.5" ry="4" fill="#fff" opacity="0.8"/>
+    <!-- 火箭上的积木凸点 -->
+    <circle cx="133" cy="58" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="145" cy="58" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="133" cy="84" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="145" cy="84" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+  </g>
+
+  <!-- 积木宇航员 -->
+  <g filter="url(#softShadow)">
+    <!-- 身体 -->
+    <rect x="75" y="100" width="20" height="25" rx="3" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="1"/>
+    <!-- 身体上的凸点 -->
+    <circle cx="80" cy="105" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="90" cy="105" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="80" cy="115" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <circle cx="90" cy="115" r="1.8" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.5"/>
+    <!-- 头盔 -->
+    <circle cx="85" cy="88" r="12" fill="#e8e8e8" stroke="#b0b0b0" stroke-width="1.5"/>
+    <!-- 头盔面罩 -->
+    <circle cx="85" cy="88" r="8" fill="#1a3a5c" stroke="#0f2440" stroke-width="1"/>
+    <circle cx="82" cy="86" r="2" fill="#fff" opacity="0.3"/>
+    <!-- 头盔凸点 -->
+    <circle cx="77" cy="80" r="1.5" fill="#c0c0c0" stroke="#a0a0a0" stroke-width="0.4"/>
+    <circle cx="93" cy="80" r="1.5" fill="#c0c0c0" stroke="#a0a0a0" stroke-width="0.4"/>
+    <!-- 手臂（举向火箭） -->
+    <rect x="95" y="92" width="18" height="6" rx="2" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="0.8" transform="rotate(-35 95 95)"/>
+    <circle cx="113" cy="87" r="2.5" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="0.8"/>
+    <!-- 另一只手臂 -->
+    <rect x="68" y="104" width="7" height="5" rx="1.5" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="0.8" transform="rotate(20 68 106)"/>
+    <!-- 腿 -->
+    <rect x="75" y="125" width="8" height="12" rx="2" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="0.8"/>
+    <rect x="87" y="125" width="8" height="12" rx="2" fill="#f0f0f0" stroke="#b0b0b0" stroke-width="0.8"/>
+    <!-- 腿上的凸点 -->
+    <circle cx="79" cy="129" r="1.3" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.4"/>
+    <circle cx="91" cy="129" r="1.3" fill="#d5d5d5" stroke="#a0a0a0" stroke-width="0.4"/>
+    <!-- 宇航员背包 -->
+    <rect x="65" y="105" width="8" height="15" rx="2" fill="#d0d0d0" stroke="#a0a0a0" stroke-width="0.8"/>
+  </g>
+
+  <!-- 宇航员手中正在拼装的积木块 -->
+  <rect x="112" y="82" width="8" height="6" rx="1.5" fill="#3498db" stroke="#2471a3" stroke-width="0.8"/>
+  <circle cx="114" cy="85" r="1.2" fill="#2471a3"/>
+  <circle cx="118" cy="85" r="1.2" fill="#2471a3"/>
+
+  <!-- 桌面反光 -->
+  <rect x="0" y="140" width="320" height="40" fill="url(#deskLight)"/>
+
+  <!-- 左下角暗色渐变遮罩 -->
+  <rect x="0" y="120" width="100" height="60" fill="url(#sky)" opacity="0.6"/>
+  <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.3"/>
+  </linearGradient>
+  <rect x="0" y="120" width="100" height="60" fill="url(#vignette)" opacity="0.5"/>
+</svg>

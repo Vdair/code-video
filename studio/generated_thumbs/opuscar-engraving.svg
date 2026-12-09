@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5a2b"/>
+      <stop offset="30%" stop-color="#b87333"/>
+      <stop offset="60%" stop-color="#c98a4b"/>
+      <stop offset="100%" stop-color="#7a4a20"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0e0"/>
+      <stop offset="100%" stop-color="#e8dcc0"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8a050" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#a07030" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="plateEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a2a10"/>
+      <stop offset="50%" stop-color="#6b3a18"/>
+      <stop offset="100%" stop-color="#3a1e08"/>
+    </linearGradient>
+    <filter id="engrave" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="engraved"/>
+    </filter>
+    <pattern id="hatch1" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#3a2010" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#2a1508" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="dotgrid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="0.5" fill="#3a2010" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- 纸张背景 -->
+  <rect width="320" height="180" fill="url(#paper)"/>
+
+  <!-- 铜版四周边缘 -->
+  <rect x="12" y="10" width="296" height="160" rx="2" ry="2" fill="none" stroke="url(#plateEdge)" stroke-width="6"/>
+  <rect x="18" y="16" width="284" height="148" rx="1" ry="1" fill="none" stroke="#8b5a2b" stroke-width="1.5" stroke-dasharray="8,3"/>
+
+  <!-- 铜版内凹痕迹 -->
+  <rect x="24" y="22" width="272" height="136" fill="none" stroke="#6b3a18" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- 雕刀痕迹（斜向刻线） -->
+  <g opacity="0.25">
+    <line x1="30" y1="155" x2="290" y2="30" stroke="#5a3010" stroke-width="0.8"/>
+    <line x1="40" y1="160" x2="300" y2="40" stroke="#5a3010" stroke-width="0.6"/>
+    <line x1="20" y1="150" x2="280" y2="20" stroke="#5a3010" stroke-width="0.5"/>
+    <line x1="50" y1="165" x2="310" y2="50" stroke="#5a3010" stroke-width="0.4"/>
+  </g>
+
+  <!-- 蜜蜂主体轮廓 -->
+  <g filter="url(#engrave)">
+    <!-- 蜜蜂身体 -->
+    <ellipse cx="160" cy="90" rx="55" ry="38" fill="url(#copper)" stroke="#2a1508" stroke-width="1.8"/>
+    <!-- 头部 -->
+    <circle cx="208" cy="75" r="22" fill="url(#copper)" stroke="#2a1508" stroke-width="1.8"/>
+    <!-- 眼睛 -->
+    <ellipse cx="216" cy="70" rx="7" ry="9" fill="#1a0e05" stroke="#0d0603" stroke-width="0.8"/>
+    <ellipse cx="216" cy="70" rx="3" ry="4" fill="#c8a050" opacity="0.6"/>
+    <!-- 触角 -->
+    <path d="M218 58 Q228 38 240 32" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M212 56 Q218 34 226 26" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <circle cx="240" cy="31" r="2.5" fill="#2a1508"/>
+    <circle cx="226" cy="25" r="2.5" fill="#2a1508"/>
+
+    <!-- 胸部条纹 -->
+    <path d="M180 58 Q175 90 180 122" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M165 55 Q158 90 165 125" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M150 54 Q142 90 150 126" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M135 56 Q126 90 135 125" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M120 60 Q112 90 120 120" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+
+    <!-- 腹部末端 -->
+    <ellipse cx="108" cy="90" rx="18" ry="14" fill="url(#copper)" stroke="#2a1508" stroke-width="1.5"/>
+    <!-- 螫针 -->
+    <path d="M92 90 L84 90" stroke="#2a1508" stroke-width="1.2"/>
+
+    <!-- 翅膀（透明状，用细线表现） -->
+    <ellipse cx="175" cy="55" rx="30" ry="18" fill="none" stroke="#4a2a10" stroke-width="1" transform="rotate(-15 175 55)"/>
+    <ellipse cx="185" cy="50" rx="25" ry="14" fill="none" stroke="#4a2a10" stroke-width="0.8" transform="rotate(-10 185 50)"/>
+    <ellipse cx="155" cy="58" rx="28" ry="16" fill="none" stroke="#4a2a10" stroke-width="1" transform="rotate(-20 155 58)"/>
+    <ellipse cx="165" cy="52" rx="22" ry="12" fill="none" stroke="#4a2a10" stroke-width="0.7" transform="rotate(-12 165 52)"/>
+
+    <!-- 翅膀纹理（细线） -->
+    <path d="M155 45 Q170 40 185 45" fill="none" stroke="#5a3010" stroke-width="0.5"/>
+    <path d="M150 55 Q168 48 188 52" fill="none" stroke="#5a3010" stroke-width="0.5"/>
+    <path d="M145 62 Q160 55 180 58" fill="none" stroke="#5a3010" stroke-width="0.4"/>
+
+    <!-- 腿部 -->
+    <path d="M165 115 Q155 135 140 145" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M150 120 Q140 140 125 148" fill="none" stroke="#2a1508" stroke-width="1.3"/>
+    <path d="M135 122 Q125 142 110 150" fill="none" stroke="#2a1508" stroke-width="1.2"/>
+    <path d="M175 110 Q180 130 190 142" fill="none" stroke="#2a1508" stroke-width="1.5"/>
+    <path d="M185 105 Q195 125 205 135" fill="none" stroke="#2a1508" stroke-width="1.3"/>
+    <path d="M195 100 Q208 118 218 128" fill="none" stroke="#2a1508" stroke-width="1.2"/>
+
+    <!-- 阴影线（斜纹） -->
+    <g opacity="0.4">
+      <path d="M130 70 L145 85 M140 65 L155 80 M150 62 L165 77 M160 60 L175 75 M170 58 L185 73" stroke="#2a1508" stroke-width="0.5"/>
+      <path d="M125 95 L140 110 M135 90 L150 105 M145 88 L160 103 M155 85 L170 100 M165 83 L180 98" stroke="#2a1508" stroke-width="0.5"/>
+    </g>
+  </g>
+
+  <!-- 手工水彩上色区域 -->
+  <g opacity="0.35">
+    <ellipse cx="160" cy="90" rx="55" ry="38" fill="url(#wash)"/>
+    <circle cx="208" cy="75" r="22" fill="url(#wash)"/>
+    <ellipse cx="108" cy="90" rx="18" ry="14" fill="url(#wash)"/>
+    <ellipse cx="175" cy="55" rx="30" ry="18" fill="#c8a050" opacity="0.2" transform="rotate(-15 175 55)"/>
+    <ellipse cx="155" cy="58" rx="28" ry="16" fill="#c8a050" opacity="0.2" transform="rotate(-20 155 58)"/>
+  </g>
+
+  <!-- 雕刀工具图形 -->
+  <g transform="translate(260,130) rotate(-35)">
+    <rect x="-2" y="-30" width="4" height="50" rx="1" fill="#6b3a18" stroke="#3a1e08" stroke-width="0.8"/>
+    <path d="M-3 -30 L0 -45 L3 -30 Z" fill="#c0c0c0" stroke="#808080" stroke-width="0.5"/>
+    <rect x="-4" y="20" width="8" height="12" rx="2" fill="#8b5a2b" stroke="#4a2a10" stroke-width="0.8"/>
+  </g>
+
+  <!-- 刻出的文字 -->
+  <g fill="#2a1508" font-family="serif" font-size="8" font-style="italic">
+    <text x="50" y="155" opacity="0.7">Apis mellifera</text>
+    <text x="240" y="155" opacity="0.7">Plate VII</text>
+  </g>
+
+  <!-- 编号圆标 -->
+  <circle cx="45" cy="35" r="8" fill="none" stroke="#2a1508" stroke-width="0.8"/>
+  <text x="42" y="38" font-family="serif" font-size="7" fill="#2a1508" text-anchor="middle">1</text>
+  <circle cx="275" cy="35" r="8" fill="none" stroke="#2a1508" stroke-width="0.8"/>
+  <text x="272" y="38" font-family="serif" font-size="7" fill="#2a1508" text-anchor="middle">2</text>
+
+  <!-- 放大细节圆框 -->
+  <circle cx="45" cy="145" r="12" fill="none" stroke="#4a2a10" stroke-width="0.8"/>
+  <circle cx="45" cy="145" r="9" fill="url(#copper)" opacity="0.5"/>
+  <path d="M40 140 Q45 135 50 140 M42 145 Q45 141 48 145 M44 150 Q45 147 46 150" fill="none" stroke="#2a1508" stroke-width="0.4"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#1a0e05" stop-opacity="0.35"/>
+  </linearGradient>
+  <rect width="320" height="180" fill="url(#vignette)"/>
+</svg>

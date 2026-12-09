@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="markerBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="markerRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="markerGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="markerBlack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="markerBlur" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="0.4"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="1.5" flood-color="#00000022"/>
+    </filter>
+  </defs>
+
+  <!-- 白板背景 -->
+  <rect width="320" height="180" fill="url(#board)" rx="2"/>
+  <!-- 白板高光 -->
+  <rect x="0" y="0" width="320" height="180" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>
+  <!-- 板擦痕迹 -->
+  <path d="M20 30 Q80 25 140 32 Q200 38 260 28" stroke="#cbd5e1" stroke-width="12" fill="none" opacity="0.3" filter="url(#markerBlur)"/>
+
+  <!-- 手机轮廓 -->
+  <rect x="30" y="45" width="52" height="95" rx="6" fill="none" stroke="url(#markerBlue)" stroke-width="2.5" filter="url(#softShadow)"/>
+  <rect x="36" y="52" width="40" height="80" rx="3" fill="none" stroke="url(#markerBlue)" stroke-width="1.2"/>
+  <circle cx="56" cy="132" r="3" fill="url(#markerBlue)"/>
+
+  <!-- GPS卫星 -->
+  <g transform="translate(150,50)">
+    <rect x="-8" y="-4" width="16" height="8" rx="2" fill="url(#markerBlack)" stroke="#1e293b" stroke-width="0.5"/>
+    <rect x="-12" y="-10" width="8" height="20" rx="1" fill="none" stroke="url(#markerBlue)" stroke-width="1.5"/>
+    <rect x="4" y="-10" width="8" height="20" rx="1" fill="none" stroke="url(#markerBlue)" stroke-width="1.5"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#1e293b" stroke-width="0.8"/>
+    <!-- 信号波 -->
+    <path d="M-2 14 Q-20 25 -35 30" stroke="url(#markerBlue)" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+    <path d="M2 14 Q20 25 35 30" stroke="url(#markerBlue)" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+    <path d="M0 14 Q0 22 0 30" stroke="url(#markerBlue)" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- 原子钟 -->
+  <g transform="translate(230,50)">
+    <circle cx="0" cy="0" r="16" fill="none" stroke="url(#markerRed)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="10" fill="none" stroke="url(#markerRed)" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+    <circle cx="0" cy="0" r="3" fill="url(#markerRed)"/>
+    <!-- 电子轨道 -->
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="url(#markerRed)" stroke-width="1" transform="rotate(-20)" stroke-dasharray="1.5,2"/>
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="url(#markerRed)" stroke-width="1" transform="rotate(40)" stroke-dasharray="1.5,2"/>
+    <circle cx="19" cy="-6" r="2.5" fill="url(#markerRed)"/>
+    <circle cx="-15" cy="13" r="2.5" fill="url(#markerRed)"/>
+  </g>
+
+  <!-- 相对论公式 -->
+  <text x="105" y="115" font-family="Georgia, serif" font-size="14" fill="#1e293b" font-style="italic">E=mc</text>
+  <text x="152" y="108" font-family="Georgia, serif" font-size="9" fill="#1e293b">2</text>
+
+  <!-- 38微秒标注 -->
+  <g transform="translate(250,100)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="url(#markerGreen)">38μs</text>
+    <path d="M-5 5 Q0 10 5 5" stroke="url(#markerGreen)" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- 连接线：手机到卫星 -->
+  <path d="M82 70 Q110 55 138 52" stroke="url(#markerBlue)" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+  <!-- 连接线：卫星到原子钟 -->
+  <path d="M166 55 Q195 50 212 50" stroke="url(#markerRed)" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+
+  <!-- 地面站 -->
+  <g transform="translate(150,140)">
+    <path d="M-10 0 L-15 -8 L-5 -8 L0 0" fill="none" stroke="url(#markerBlack)" stroke-width="1.5"/>
+    <path d="M10 0 L15 -8 L5 -8 L0 0" fill="none" stroke="url(#markerBlack)" stroke-width="1.5"/>
+    <line x1="0" y1="-8" x2="0" y2="-18" stroke="url(#markerBlack)" stroke-width="1.5"/>
+    <circle cx="0" cy="-20" r="3" fill="url(#markerRed)"/>
+  </g>
+
+  <!-- 地面站到手机的虚线 -->
+  <path d="M140 140 Q100 138 62 140" stroke="url(#markerBlack)" stroke-width="1" fill="none" stroke-dasharray="4,3"/>
+
+  <!-- 漂浮的马克笔（无手） -->
+  <g transform="translate(280,35) rotate(25)">
+    <rect x="0" y="0" width="6" height="30" rx="2" fill="#1e40af"/>
+    <rect x="0" y="30" width="6" height="8" rx="1" fill="#1e293b"/>
+    <polygon points="3,38 0,45 6,45" fill="#1e293b"/>
+  </g>
+  <g transform="translate(15,155) rotate(-15)">
+    <rect x="0" y="0" width="5" height="25" rx="2" fill="#b91c1c"/>
+    <rect x="0" y="25" width="5" height="7" rx="1" fill="#1e293b"/>
+    <polygon points="2.5,32 0,38 5,38" fill="#1e293b"/>
+  </g>
+
+  <!-- 磁铁 -->
+  <g transform="translate(195,140)">
+    <rect x="-8" y="-4" width="16" height="8" rx="1" fill="#dc2626" opacity="0.8"/>
+    <rect x="-8" y="-4" width="8" height="8" rx="1" fill="#b91c1c"/>
+    <text x="-4" y="2" font-family="Arial" font-size="5" fill="white" text-anchor="middle">N</text>
+    <text x="4" y="2" font-family="Arial" font-size="5" fill="white" text-anchor="middle">S</text>
+  </g>
+
+  <!-- 底部暗色渐隐 -->
+  <rect x="0" y="160" width="320" height="20" fill="url(#board)" opacity="0.8"/>
+  <rect x="0" y="170" width="320" height="10" fill="#1e293b" opacity="0.15"/>
+
+  <!-- 手写文字 -->
+  <text x="30" y="175" font-family="'Comic Sans MS', 'Segoe Script', cursive" font-size="9" fill="#334155" opacity="0.85">GPS · 相对论 · 38μs</text>
+</svg>

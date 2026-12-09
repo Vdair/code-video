@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f0f8"/>
+      <stop offset="100%" stop-color="#d4e0ec"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9d7e4"/>
+      <stop offset="100%" stop-color="#b0c4d4"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0e6"/>
+      <stop offset="100%" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8b8c8"/>
+      <stop offset="100%" stop-color="#8a9aaa"/>
+    </linearGradient>
+    <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f4f8"/>
+      <stop offset="100%" stop-color="#d8e0e8"/>
+    </linearGradient>
+    <linearGradient id="darkMask" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#b8c8d8" stroke-width="0.4" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 地面等距网格 -->
+  <rect width="320" height="180" fill="url(#grid)" opacity="0.4"/>
+
+  <!-- 等距地面菱形 -->
+  <polygon points="160,120 280,155 160,190 40,155" fill="url(#floor)" stroke="#a0b0c0" stroke-width="1"/>
+
+  <!-- 后方墙壁（登机口建筑） -->
+  <polygon points="40,155 100,132 220,132 280,155 220,178 100,178" fill="url(#wallGrad)" stroke="#b0a890" stroke-width="0.8"/>
+
+  <!-- 墙面上方被掀开的屋顶（纸片翻起效果） -->
+  <polygon points="100,132 220,132 240,105 120,105" fill="url(#roofGrad)" stroke="#7a8a9a" stroke-width="1"/>
+  <polygon points="120,105 240,105 230,90 130,90" fill="#9aabba" stroke="#7a8a9a" stroke-width="0.8"/>
+  <line x1="130" y1="90" x2="230" y2="90" stroke="#c0ccd8" stroke-width="0.5"/>
+  <!-- 纸片翻起折痕 -->
+  <line x1="100" y1="132" x2="130" y2="90" stroke="#8a9aaa" stroke-width="0.5" stroke-dasharray="2,2"/>
+
+  <!-- 登机口门框 -->
+  <rect x="145" y="110" width="30" height="35" fill="#6a5a40" rx="1" transform="skewY(14.5)"/>
+  <rect x="148" y="113" width="24" height="30" fill="#4a3a28" rx="1" transform="skewY(14.5)"/>
+
+  <!-- 登机桥（等距走廊） -->
+  <polygon points="160,140 200,150 200,165 160,155" fill="#c8d4e0" stroke="#a0b0c0" stroke-width="0.8"/>
+  <polygon points="200,150 260,125 260,140 200,165" fill="#b8c8d8" stroke="#a0b0c0" stroke-width="0.8"/>
+
+  <!-- 飞机机身（右侧等距） -->
+  <polygon points="250,118 310,95 310,130 250,152" fill="url(#planeBody)" stroke="#b0c0d0" stroke-width="0.8"/>
+  <!-- 飞机窗户 -->
+  <circle cx="268" cy="112" r="2" fill="#a0c0e0"/>
+  <circle cx="278" cy="107" r="2" fill="#a0c0e0"/>
+  <circle cx="288" cy="102" r="2" fill="#a0c0e0"/>
+  <!-- 机翼 -->
+  <polygon points="250,135 220,148 220,158 250,145" fill="#d0d8e0" stroke="#a0b0c0" stroke-width="0.8"/>
+  <!-- 尾翼 -->
+  <polygon points="310,95 318,80 318,95" fill="#e05050" stroke="#c04040" stroke-width="0.5"/>
+
+  <!-- 排队小人（从登机口到飞机） -->
+  <!-- 小人1 - 已在机舱内 -->
+  <circle cx="292" cy="100" r="3.5" fill="#3a3a3a"/>
+  <rect x="289" y="104" width="6" height="10" rx="1.5" fill="#5a7a9a"/>
+
+  <!-- 小人2 - 在登机桥中段 -->
+  <circle cx="248" cy="122" r="3.5" fill="#3a3a3a"/>
+  <rect x="245" y="126" width="6" height="10" rx="1.5" fill="#7aa0c0"/>
+
+  <!-- 小人3 - 在登机桥入口 -->
+  <circle cx="210" cy="138" r="3.5" fill="#3a3a3a"/>
+  <rect x="207" y="142" width="6" height="10" rx="1.5" fill="#e0a050"/>
+
+  <!-- 小人4 - 在登机口 -->
+  <circle cx="170" cy="148" r="3.5" fill="#3a3a3a"/>
+  <rect x="167" y="152" width="6" height="10" rx="1.5" fill="#60a060"/>
+
+  <!-- 小人5 - 排队第一（最前） -->
+  <circle cx="135" cy="152" r="3.5" fill="#3a3a3a"/>
+  <rect x="132" y="156" width="6" height="10" rx="1.5" fill="#a06060"/>
+
+  <!-- 小人6 - 排队第二 -->
+  <circle cx="105" cy="160" r="3.5" fill="#3a3a3a"/>
+  <rect x="102" y="164" width="6" height="10" rx="1.5" fill="#6060a0"/>
+
+  <!-- 小人7 - 排队第三 -->
+  <circle cx="75" cy="167" r="3.5" fill="#3a3a3a"/>
+  <rect x="72" y="171" width="6" height="10" rx="1.5" fill="#a0a060"/>
+
+  <!-- 地面文字：登机顺序说明 -->
+  <text x="80" y="150" font-family="Georgia, serif" font-size="7" fill="#4a5a6a" opacity="0.8" transform="skewX(-15)">1 → 2 → 3 → 4</text>
+  <text x="200" y="160" font-family="Georgia, serif" font-size="6" fill="#4a5a6a" opacity="0.7" transform="skewX(-15)">队列前进</text>
+  <text x="260" y="145" font-family="Georgia, serif" font-size="6" fill="#3a4a5a" opacity="0.7" transform="skewX(-15)">入座</text>
+
+  <!-- 地面方向箭头 -->
+  <polygon points="145,158 155,153 155,163" fill="#607080" opacity="0.6"/>
+  <polygon points="230,135 240,130 240,140" fill="#607080" opacity="0.6"/>
+
+  <!-- 右下角暗色遮罩 -->
+  <rect x="240" y="130" width="80" height="50" fill="url(#darkMask)" opacity="0.5"/>
+</svg>

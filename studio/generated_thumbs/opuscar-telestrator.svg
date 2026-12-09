@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a4a1a"/>
+      <stop offset="100%" stop-color="#0d2b0d"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="100%" stop-color="#0d1f33"/>
+    </linearGradient>
+    <linearGradient id="redzone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3333" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#cc0000" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="scanlines" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="transparent"/>
+      <rect width="1" height="1" fill="#000" opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 球场草地 -->
+  <rect x="0" y="40" width="320" height="140" fill="url(#pitch)"/>
+
+  <!-- 球场线条 -->
+  <g stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.7">
+    <!-- 边线 -->
+    <line x1="10" y1="40" x2="310" y2="40"/>
+    <line x1="10" y1="180" x2="310" y2="180"/>
+    <line x1="10" y1="40" x2="10" y2="180"/>
+    <line x1="310" y1="40" x2="310" y2="180"/>
+    <!-- 中线 -->
+    <line x1="160" y1="40" x2="160" y2="180"/>
+    <!-- 中圈 -->
+    <circle cx="160" cy="110" r="18"/>
+    <!-- 禁区 -->
+    <rect x="10" y="70" width="35" height="80"/>
+    <rect x="275" y="70" width="35" height="80"/>
+    <!-- 小禁区 -->
+    <rect x="10" y="88" width="15" height="44"/>
+    <rect x="295" y="88" width="15" height="44"/>
+  </g>
+
+  <!-- 红色未防守区域 -->
+  <ellipse cx="120" cy="105" rx="30" ry="22" fill="url(#redzone)" stroke="#ff4444" stroke-width="1.5" stroke-dasharray="4,3" filter="url(#glow)"/>
+  <text x="120" y="108" font-family="Arial, sans-serif" font-size="7" fill="#ff6666" text-anchor="middle" font-weight="bold" letter-spacing="0.5">NO COVER</text>
+
+  <!-- 扫描线叠加 -->
+  <rect width="320" height="180" fill="url(#scanlines)"/>
+
+  <!-- 球员标记环 - 进攻方 -->
+  <g filter="url(#glow)">
+    <!-- 球员1：持球者 -->
+    <circle cx="95" cy="95" r="10" fill="none" stroke="#ffff00" stroke-width="2.5"/>
+    <circle cx="95" cy="95" r="3" fill="#ffff00"/>
+    <text x="95" y="92" font-family="Arial, sans-serif" font-size="6" fill="#ffff00" text-anchor="middle" font-weight="bold">10</text>
+
+    <!-- 球员2：跑位 -->
+    <circle cx="140" cy="120" r="10" fill="none" stroke="#ffff00" stroke-width="2.5"/>
+    <circle cx="140" cy="120" r="3" fill="#ffff00"/>
+    <text x="140" y="117" font-family="Arial, sans-serif" font-size="6" fill="#ffff00" text-anchor="middle" font-weight="bold">9</text>
+
+    <!-- 球员3：远端 -->
+    <circle cx="180" cy="75" r="10" fill="none" stroke="#ffff00" stroke-width="2"/>
+    <circle cx="180" cy="75" r="3" fill="#ffff00"/>
+    <text x="180" y="72" font-family="Arial, sans-serif" font-size="6" fill="#ffff00" text-anchor="middle" font-weight="bold">7</text>
+  </g>
+
+  <!-- 防守方球员 -->
+  <g>
+    <circle cx="115" cy="110" r="9" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="115" cy="110" r="2.5" fill="#ffffff"/>
+    <text x="115" y="107" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+
+    <circle cx="155" cy="130" r="9" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="155" cy="130" r="2.5" fill="#ffffff"/>
+    <text x="155" y="127" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+
+    <circle cx="200" cy="95" r="9" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="200" cy="95" r="2.5" fill="#ffffff"/>
+    <text x="200" y="92" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+  </g>
+
+  <!-- 传球路线箭头 -->
+  <g stroke="#00ff00" stroke-width="2" fill="none" filter="url(#glow)">
+    <line x1="100" y1="92" x2="138" y2="117"/>
+    <polygon points="138,117 132,112 136,120" fill="#00ff00" stroke="none"/>
+  </g>
+  <g stroke="#ff9900" stroke-width="2" fill="none" filter="url(#glow)">
+    <line x1="145" y1="118" x2="178" y2="78"/>
+    <polygon points="178,78 172,82 176,74" fill="#ff9900" stroke="none"/>
+  </g>
+
+  <!-- 射门轨迹 -->
+  <path d="M 180 75 Q 220 60 260 85" stroke="#ff0000" stroke-width="2.5" fill="none" stroke-dasharray="6,4" filter="url(#glow)"/>
+  <polygon points="260,85 252,80 256,90" fill="#ff0000" stroke="none"/>
+
+  <!-- 球 -->
+  <circle cx="260" cy="85" r="5" fill="#ffffff" stroke="#000" stroke-width="1"/>
+  <circle cx="260" cy="85" r="2" fill="#000"/>
+
+  <!-- 比分板 -->
+  <rect x="220" y="8" width="90" height="28" rx="4" fill="#111111" stroke="#333333" stroke-width="1"/>
+  <text x="230" y="24" font-family="Arial, sans-serif" font-size="11" fill="#ffffff" font-weight="bold">0 – 3</text>
+  <text x="248" y="24" font-family="Arial, sans-serif" font-size="7" fill="#ffcc00" font-weight="bold">12'</text>
+  <text x="230" y="33" font-family="Arial, sans-serif" font-size="6" fill="#aaaaaa">FENERBAHÇE</text>
+
+  <!-- 冻结帧标签 -->
+  <rect x="8" y="8" width="70" height="18" rx="3" fill="#cc0000" opacity="0.85"/>
+  <text x="14" y="20" font-family="Arial, sans-serif" font-size="8" fill="#ffffff" font-weight="bold" letter-spacing="1">⏸ FREEZE</text>
+
+  <!-- 分屏线 -->
+  <line x1="160" y1="40" x2="160" y2="180" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="8,6" opacity="0.6"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#sky)" opacity="0.4"/>
+</svg>

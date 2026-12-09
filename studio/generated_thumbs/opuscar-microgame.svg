@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a2e"/>
+      <stop offset="60%" stop-color="#1a1a4e"/>
+      <stop offset="100%" stop-color="#2a1a3e"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4fc3f7"/>
+      <stop offset="40%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#80deea" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00bcd4" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffeb3b" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffeb3b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pixelate">
+      <feFlood x="0" y="0" width="4" height="4"/>
+      <feComposite width="4" height="4"/>
+      <feTile result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+      <feMorphology operator="dilate" radius="1"/>
+    </filter>
+    <pattern id="stars" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="0.8" fill="#fff" opacity="0.7"/>
+      <circle cx="15" cy="12" r="0.5" fill="#fff" opacity="0.4"/>
+      <circle cx="8" cy="18" r="0.6" fill="#fff" opacity="0.5"/>
+    </pattern>
+    <pattern id="grid" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none" stroke="#ffeb3b" stroke-width="0.3" opacity="0.15"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="url(#stars)"/>
+
+  <!-- 速度线 -->
+  <g opacity="0.3">
+    <line x1="20" y1="30" x2="80" y2="30" stroke="#fff" stroke-width="1"/>
+    <line x1="240" y1="50" x2="300" y2="50" stroke="#fff" stroke-width="0.8"/>
+    <line x1="10" y1="90" x2="60" y2="90" stroke="#fff" stroke-width="0.6"/>
+    <line x1="260" y1="110" x2="310" y2="110" stroke="#fff" stroke-width="0.7"/>
+    <line x1="30" y1="140" x2="70" y2="140" stroke="#fff" stroke-width="0.5"/>
+    <line x1="250" y1="150" x2="290" y2="150" stroke="#fff" stroke-width="0.6"/>
+  </g>
+
+  <!-- 计时器网格 -->
+  <rect x="10" y="10" width="300" height="160" fill="url(#grid)" rx="4"/>
+
+  <!-- 地球（右下角目标） -->
+  <circle cx="270" cy="140" r="28" fill="url(#earth)" stroke="#4fc3f7" stroke-width="1.5"/>
+  <ellipse cx="270" cy="140" rx="28" ry="8" fill="none" stroke="#1b5e20" stroke-width="0.8" opacity="0.5"/>
+  <path d="M255 130 Q265 125 275 130" fill="none" stroke="#81c784" stroke-width="1.5" opacity="0.7"/>
+  <path d="M260 145 Q270 140 280 145" fill="none" stroke="#81c784" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- 宇航员主体 -->
+  <g transform="translate(140, 85)">
+    <!-- 喷气火焰 -->
+    <g opacity="0.8">
+      <ellipse cx="-18" cy="5" rx="12" ry="5" fill="#ff6d00" opacity="0.6"/>
+      <ellipse cx="-22" cy="5" rx="8" ry="3" fill="#ffab00" opacity="0.8"/>
+      <ellipse cx="-26" cy="5" rx="5" ry="2" fill="#ffeb3b" opacity="0.9"/>
+    </g>
+
+    <!-- 身体（宇航服） -->
+    <rect x="-12" y="-5" width="24" height="28" rx="6" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="1.2"/>
+    <rect x="-10" y="-3" width="20" height="24" rx="4" fill="#f5f5f5"/>
+
+    <!-- 背包 -->
+    <rect x="-16" y="-2" width="6" height="18" rx="2" fill="#bdbdbd" stroke="#9e9e9e" stroke-width="0.8"/>
+
+    <!-- 头盔 -->
+    <circle cx="0" cy="-12" r="10" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="1.2"/>
+    <circle cx="0" cy="-12" r="8" fill="url(#visor)"/>
+    <!-- 面罩反光 -->
+    <ellipse cx="-3" cy="-14" rx="3" ry="2" fill="#fff" opacity="0.4"/>
+
+    <!-- 天线 -->
+    <line x1="5" y1="-20" x2="8" y2="-28" stroke="#9e9e9e" stroke-width="1"/>
+    <circle cx="8" cy="-29" r="2" fill="#ff1744"/>
+
+    <!-- 手臂 -->
+    <rect x="10" y="-2" width="10" height="5" rx="2" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="0.8" transform="rotate(-15, 10, 0)"/>
+    <rect x="-20" y="2" width="10" height="5" rx="2" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="0.8" transform="rotate(10, -20, 4)"/>
+
+    <!-- 腿 -->
+    <rect x="-8" y="22" width="7" height="10" rx="2" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="0.8"/>
+    <rect x="1" y="22" width="7" height="10" rx="2" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="0.8"/>
+
+    <!-- 靴子 -->
+    <rect x="-9" y="30" width="9" height="4" rx="2" fill="#757575"/>
+    <rect x="0" y="30" width="9" height="4" rx="2" fill="#757575"/>
+  </g>
+
+  <!-- 五秒倒计时环 -->
+  <g transform="translate(140, 85)">
+    <circle cx="0" cy="0" r="42" fill="none" stroke="#ffeb3b" stroke-width="2" opacity="0.6"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="#ff6d00" stroke-width="2.5" stroke-dasharray="264" stroke-dashoffset="80" opacity="0.9" transform="rotate(-90)"/>
+  </g>
+
+  <!-- 关卡标记点 -->
+  <g opacity="0.8">
+    <circle cx="60" cy="50" r="4" fill="#ff1744"/>
+    <circle cx="100" cy="35" r="4" fill="#ff9100"/>
+    <circle cx="180" cy="30" r="4" fill="#ffea00"/>
+    <circle cx="220" cy="55" r="4" fill="#76ff03"/>
+    <circle cx="250" cy="90" r="4" fill="#00e5ff"/>
+  </g>
+
+  <!-- 路径虚线 -->
+  <path d="M60 50 Q80 40 100 35 Q140 28 180 30 Q200 40 220 55 Q235 70 250 90 Q260 110 270 140" fill="none" stroke="#ffeb3b" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+
+  <!-- 底部遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#bg)" opacity="0.7"/>
+
+  <!-- 文字标签 -->
+  <text x="15" y="170" font-family="monospace" font-size="9" fill="#ffeb3b" opacity="0.9" font-weight="bold">MICROGAME FRENZY</text>
+  <text x="15" y="178" font-family="monospace" font-size="7" fill="#80deea" opacity="0.7">5-SEC TRAINING CAMP</text>
+
+  <!-- 像素化 Boss 关标记 -->
+  <g transform="translate(270, 140)" filter="url(#pixelate)" opacity="0.7">
+    <rect x="-6" y="-6" width="12" height="12" fill="none" stroke="#ff1744" stroke-width="2"/>
+    <text x="-4" y="4" font-family="monospace" font-size="8" fill="#ff1744" font-weight="bold">!</text>
+  </g>
+</svg>

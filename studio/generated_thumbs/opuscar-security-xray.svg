@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="screenGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#0d1520" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#050a12"/>
+    </radialGradient>
+    <filter id="xrayGlow">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="crabGlow">
+      <feGaussianBlur stdDeviation="0.8" result="blur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="1.5"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="scanline" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.01"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a8c4a" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#1e6b38" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2a8c4a" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="powerbankGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a5a8c" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#2a4060" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a2a40" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="scanStripes" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <rect width="4" height="1" y="0" fill="#ffffff" fill-opacity="0.025"/>
+    </pattern>
+  </defs>
+
+  <!-- 屏幕背景 -->
+  <rect width="320" height="180" fill="#050a12"/>
+  <rect width="320" height="180" fill="url(#screenGlow)"/>
+
+  <!-- 扫描线纹理 -->
+  <rect width="320" height="180" fill="url(#scanStripes)"/>
+
+  <!-- 屏幕边框 -->
+  <rect x="4" y="4" width="312" height="172" rx="4" fill="none" stroke="#2a3a4a" stroke-width="2"/>
+  <rect x="6" y="6" width="308" height="168" rx="3" fill="none" stroke="#1a2a3a" stroke-width="1"/>
+
+  <!-- 屏幕内发光 -->
+  <rect x="10" y="10" width="300" height="160" rx="2" fill="none" stroke="#0d1520" stroke-width="1" filter="url(#softGlow)"/>
+
+  <!-- ===== 充电宝（金属蓝/深色） ===== -->
+  <g filter="url(#xrayGlow)" transform="translate(30, 45)">
+    <rect x="0" y="0" width="80" height="55" rx="4" fill="url(#powerbankGrad)" stroke="#4a6a9c" stroke-width="1.2" stroke-opacity="0.6"/>
+    <!-- 内部电池芯 -->
+    <rect x="8" y="8" width="64" height="39" rx="2" fill="none" stroke="#5a7aac" stroke-width="0.8" stroke-opacity="0.5"/>
+    <rect x="14" y="14" width="52" height="27" rx="1" fill="#1a2a40" fill-opacity="0.6" stroke="#3a5a8c" stroke-width="0.6" stroke-opacity="0.4"/>
+    <!-- 电路板 -->
+    <rect x="55" y="18" width="20" height="12" rx="1" fill="#0d1520" fill-opacity="0.8" stroke="#4a6a9c" stroke-width="0.5" stroke-opacity="0.5"/>
+    <circle cx="60" cy="22" r="1.5" fill="#6a8ab0" fill-opacity="0.7"/>
+    <circle cx="68" cy="26" r="1" fill="#6a8ab0" fill-opacity="0.6"/>
+    <!-- USB 接口 -->
+    <rect x="78" y="20" width="6" height="15" rx="1" fill="#0a0a0a" stroke="#3a5a8c" stroke-width="0.8" stroke-opacity="0.5"/>
+    <rect x="80" y="24" width="3" height="7" fill="#050a12"/>
+    <!-- 螺丝孔 -->
+    <circle cx="5" cy="5" r="1.5" fill="none" stroke="#5a7aac" stroke-width="0.5" stroke-opacity="0.5"/>
+    <circle cx="75" cy="5" r="1.5" fill="none" stroke="#5a7aac" stroke-width="0.5" stroke-opacity="0.5"/>
+    <circle cx="5" cy="50" r="1.5" fill="none" stroke="#5a7aac" stroke-width="0.5" stroke-opacity="0.5"/>
+    <circle cx="75" cy="50" r="1.5" fill="none" stroke="#5a7aac" stroke-width="0.5" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- ===== 水瓶（有机橙色） ===== -->
+  <g filter="url(#xrayGlow)" transform="translate(145, 35)">
+    <!-- 瓶身 -->
+    <rect x="0" y="10" width="45" height="70" rx="6" fill="url(#bottleGrad)" stroke="#3a9c5a" stroke-width="1.5" stroke-opacity="0.7"/>
+    <!-- 瓶颈 -->
+    <rect x="12" y="0" width="20" height="14" rx="2" fill="#1e6b38" fill-opacity="0.6" stroke="#3a9c5a" stroke-width="1" stroke-opacity="0.6"/>
+    <!-- 瓶盖 -->
+    <rect x="14" y="-4" width="16" height="6" rx="1" fill="#0d1520" fill-opacity="0.85" stroke="#3a9c5a" stroke-width="0.8" stroke-opacity="0.5"/>
+    <!-- 水位线 -->
+    <rect x="3" y="30" width="39" height="45" rx="4" fill="#1e6b38" fill-opacity="0.65" stroke="none"/>
+    <line x1="3" y1="30" x2="42" y2="30" stroke="#5ac87a" stroke-width="0.8" stroke-opacity="0.6"/>
+    <!-- 瓶底 -->
+    <rect x="4" y="76" width="37" height="4" rx="2" fill="#1e6b38" fill-opacity="0.5"/>
+    <!-- 标签 -->
+    <rect x="5" y="45" width="35" height="15" rx="1" fill="none" stroke="#3a9c5a" stroke-width="0.7" stroke-opacity="0.45"/>
+    <line x1="8" y1="50" x2="37" y2="50" stroke="#3a9c5a" stroke-width="0.5" stroke-opacity="0.35"/>
+    <line x1="8" y1="55" x2="37" y2="55" stroke="#3a9c5a" stroke-width="0.5" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- ===== 六只活蟹（有机橙色/混合绿色） ===== -->
+  <!-- 蟹1 - 大蟹 -->
+  <g filter="url(#crabGlow)" transform="translate(210, 50)">
+    <ellipse cx="0" cy="0" rx="22" ry="16" fill="#c87830" fill-opacity="0.55" stroke="#e8a050" stroke-width="1" stroke-opacity="0.7"/>
+    <!-- 蟹壳纹理 -->
+    <ellipse cx="0" cy="-2" rx="14" ry="9" fill="none" stroke="#d89040" stroke-width="0.6" stroke-opacity="0.5"/>
+    <!-- 眼睛 -->
+    <circle cx="-8" cy="-12" r="2" fill="#e8a050" fill-opacity="0.8"/>
+    <circle cx="8" cy="-12" r="2" fill="#e8a050" fill-opacity="0.8"/>
+    <!-- 螯 -->
+    <path d="M-20,-5 L-30,-12 L-26,-4 L-32,-2" fill="none" stroke="#d89040" stroke-width="1.5" stroke-opacity="0.6"/>
+    <path d="M20,-5 L30,-12 L26,-4 L32,-2" fill="none" stroke="#d89040" stroke-width="1.5" stroke-opacity="0.6"/>
+    <!-- 腿（动了） -->
+    <path d="M-18,8 L-28,18 L-24,22" fill="none" stroke="#c87830" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M-14,12 L-22,22 L-18,26" fill="none" stroke="#c87830" stroke-width="1" stroke-opacity="0.5"/>
+    <path d="M-10,14 L-15,24 L-11,28" fill="none" stroke="#c87830" stroke-width="0.9" stroke-opacity="0.45"/>
+    <path d="M18,8 L28,18 L24,22" fill="none" stroke="#c87830" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M14,12 L22,22 L18,26" fill="none" stroke="#c87830" stroke-width="1" stroke-opacity="0.5"/>
+    <path d="M10,14 L15,24 L11,28" fill="none" stroke="#c87830" stroke-width="0.9" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 蟹2 -->
+  <g filter="url(#crabGlow)" transform="translate(255, 65)">
+    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#b86828" fill-opacity="0.5" stroke="#d89040" stroke-width="0.9" stroke-opacity="0.65"/>
+    <circle cx="-6" cy="-9" r="1.5" fill="#e8a050" fill-opacity="0.7"/>
+    <circle cx="6" cy="-9" r="1.5" fill="#e8a050" fill-opacity="0.7"/>
+    <path d="M-13,-3 L-20,-8 L-17,-2" fill="none" stroke="#d89040" stroke-width="1.1" stroke-opacity="0.55"/>
+    <path d="M13,-3 L20,-8 L17,-2" fill="none" stroke="#d89040" stroke-width="1.1" stroke-opacity="0.55"/>
+    <path d="M-12,6 L-19,13 L-15,16" fill="none" stroke="#c87830" stroke-width="0.9" stroke-opacity="0.5"/>
+    <path d="M12,6 L19,13 L15,16" fill="none" stroke="#c87830" stroke-width="0.9" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- 蟹3 -->
+  <g filter="url(#crabGlow)" transform="translate(230, 95)">
+    <ellipse cx="0" cy="0" rx="14" ry="10" fill="#a86020" fill-opacity="0.5" stroke="#c87830" stroke-width="0.9" stroke-opacity="0.6"/>
+    <circle cx="-5" cy="-8" r="1.3" fill="#e8a050" fill-opacity="0.65"/>
+    <circle cx="5" cy="-8" r="1.3" fill="#e8a050" fill-opacity="0.65"/>
+    <path d="M-11,-2 L-17,-7 L-14,-1" fill="none" stroke="#c87830" stroke-width="1" stroke-opacity="0.5"/>
+    <path d="M11,-2 L17,-7 L14,-1" fill="none" stroke="#c87830" stroke-width="1" stroke-opacity="0.5"/>
+    <path d="M-10,5 L-16,11 L-12,14" fill="none" stroke="#b86828" stroke-width="0.8" stroke-opacity="0.45"/>
+    <path d="M10,5 L16,11 L12,14" fill="none" stroke="#b86828" stroke-width="0.8" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 蟹4 - 小蟹 -->
+  <g filter="url(#crabGlow)" transform="translate(270, 100)">
+    <ellipse cx="0" cy="0" rx="10" ry="7" fill="#a05818" fill-opacity="0.45" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.55"/>
+    <circle cx="-4" cy="-6" r="1" fill="#e8a050" fill-opacity="0.6"/>
+    <circle cx="4" cy="-6" r="1" fill="#e8a050" fill-opacity="0.6"/>
+    <path d="M-8,-1 L-12,-5 L-10,0" fill="none" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.45"/>
+    <path d="M8,-1 L12,-5 L10,0" fill="none" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.45"/>
+    <path d="M-7,4 L-11,8 L-8,10" fill="none" stroke="#b86828" stroke-width="0.7" stroke-opacity="0.4"/>
+    <path d="M7,4 L11,8 L8,10" fill="none" stroke="#b86828" stroke-width="0.7" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- 蟹5 - 正在移动腿 -->
+  <g filter="url(#crabGlow)" transform="translate(200, 110)">
+    <ellipse cx="0" cy="0" rx="12" ry="9" fill="#a86020" fill-opacity="0.5" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.6"/>
+    <circle cx="-5" cy="-7" r="1.2" fill="#e8a050" fill-opacity="0.6"/>
+    <circle cx="5" cy="-7" r="1.2" fill="#e8a050" fill-opacity="0.6"/>
+    <!-- 动腿效果 - 多重线条 -->
+    <path d="M-9,5 L-16,12 L-12,15" fill="none" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.5"/>
+    <path d="M-9,5 L-14,14 L-10,17" fill="none" stroke="#c87830" stroke-width="0.6" stroke-opacity="0.35"/>
+    <path d="M9,5 L16,12 L12,15" fill="none" stroke="#c87830" stroke-width="0.8" stroke-opacity="0.5"/>
+    <path d="M9,5 L14,14 L10,17" fill="none" stroke="#c87830" stroke-width="0.6" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- 蟹6 - 最远 -->
+  <g filter="url(#crabGlow)" transform="translate(250, 125)">
+    <ellipse cx="0" cy="0" rx="9" ry="6" fill="#985018" fill-opacity="0.4" stroke="#c87830" stroke-width="0.7" stroke-opacity="0.5"/>
+    <circle cx="-3" cy="-5" r="0.9" fill="#e8a050" fill-opacity="0.55"/>
+    <circle cx="3" cy="-5" r="0.9" fill="#e8a050" fill-opacity="0.55"/>
+    <path d="M-7,3 L-11,7 L-8,9" fill="none" stroke="#b86828" stroke-width="0.6" stroke-opacity="0.4"/>
+    <path d="M7,3 L11,7 L8,9" fill="none" stroke="#b86828" stroke-width="0.6" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- ===== 操作员操作框（绿色高亮框） ===== -->
+  <g transform="translate(195, 42)">
+    <rect x="0" y="0" width="85" height="90" rx="2" fill="none" stroke="#40e080" stroke-width="1.2" stroke-opacity="0.8" stroke-dasharray="4 2"/>
+    <!-- 角落手柄 -->
+    <rect x="-3" y="-3" width="6" height="6" fill="none" stroke="#40e080" stroke-width="1.5" stroke-opacity="0.9"/>
+    <rect x="82" y="-3" width="6" height="6" fill="none" stroke="#40e080" stroke-width="1.5" stroke-opacity="0.9"/>
+    <rect x="-3" y="87" width="6" height="6" fill="none" stroke="#40e080" stroke-width="1.5" stroke-opacity="0.9"/>
+    <rect x="82" y="87" width="6" height="6" fill="none" stroke="#40e080" stroke-width="1.5" stroke-opacity="0.9"/>
+  </g>
+
+  <!-- ===== 测量标注 ===== -->
+  <g transform="translate(195, 135)">
+    <line x1="0" y1="0" x2="85" y2="0" stroke="#40e080" stroke-width="0.8" stroke-opacity="0.7"/>
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#40e080" stroke-width="0.8" stroke-opacity="0.7"/>
+    <line x1="85" y1="-4" x2="85" y2="4" stroke="#40e080" stroke-width="0.8" stroke-opacity="0.7"/>
+    <text x="42" y="-3" font-family="monospace" font-size="6" fill="#40e080" fill-opacity="0.8" text-anchor="middle">85 mm</text>
+  </g>
+
+  <!-- ===== 材料滤镜指示器 ===== -->
+  <g transform="translate(12, 140)">
+    <rect x="0" y="0" width="100" height="28" rx="2" fill="#0a1220" fill-opacity="0.7" stroke="#2a3a4a" stroke-width="0.8"/>
+    <text x="8" y="10" font-family="monospace" font-size="5" fill="#5a8aaa" fill-opacity="0.8">MATERIAL FILTER</text>
+    <circle cx="15" cy="20" r="3" fill="#c87830" fill-opacity="0.7"/>
+    <text x="22" y="22" font-family="monospace" font-size="5" fill="#c87830" fill-opacity="0.8">ORG</text>
+    <circle cx="50" cy="20" r="3" fill="#3a9c5a" fill-opacity="0.7"/>
+    <text x="57" y="22" font-family="monospace" font-size="5" fill="#3a9c5a" fill-opacity="0.8">MIX</text>
+    <circle cx="82" cy="20" r="3" fill="#4a6a9c" fill-opacity="0.7"/>
+    <text x="89" y="22" font-family="monospace" font-size="5" fill="#4a6a9c" fill-opacity="0.8">MET</text>
+  </g>
+
+  <!-- 顶部状态栏 -->
+  <g transform="translate(8, 8)">
+    <text x="0" y="0" font-family="monospace" font-size="6" fill="#4a6a8a" fill-opacity="0.7">SECURITY X-RAY — CT SLICE 07/22</text>
+    <text x="200" y="0" font-family="monospace" font-size="6" fill="#4a6a8a" fill-opacity="0.6">OP: NIGHT SHIFT</text>
+  </g>
+
+  <!-- 底部坐标信息 -->
+  <g transform="translate(8, 170)">
+    <text x="0" y="0" font-family="monospace" font-size="5" fill="#3a5a7a" fill-opacity="0.6">X: 128.4 Y: 67.2 Z: 0.0 | DUAL-ENERGY | 160kV</text>
+  </g>
+
+  <!-- 轻微暗角 -->
+  <rect width="320" height="180" fill="url(#scanline)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0533"/>
+      <stop offset="35%" stop-color="#ff4d6d"/>
+      <stop offset="60%" stop-color="#ff8c42"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8c42" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#c0392b"/>
+      <stop offset="100%" stop-color="#1a0533"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5" gradientUnits="objectBoundingBox" spreadMethod="pad">
+      <stop offset="0%" stop-color="#fff7e6" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#ffd166" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff8c42" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sunDisc" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff7e6"/>
+      <stop offset="70%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ff8c42"/>
+    </radialGradient>
+    <filter id="ripple" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.08" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+
+  <!-- 太阳 -->
+  <circle cx="160" cy="105" r="38" fill="url(#sunDisc)" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="160" cy="105" r="55" fill="url(#sunGlow)" opacity="0.5"/>
+
+  <!-- 水面 -->
+  <rect y="115" width="320" height="65" fill="url(#water)"/>
+
+  <!-- 水面太阳倒影 -->
+  <ellipse cx="160" cy="135" rx="45" ry="10" fill="#ffd166" opacity="0.35"/>
+  <ellipse cx="160" cy="145" rx="30" ry="6" fill="#ffb347" opacity="0.2"/>
+
+  <!-- 火烈鸟群 - 剪影（踩着拍子） -->
+  <!-- 火烈鸟1：低头啄水，左 -->
+  <g fill="#0a0a0a">
+    <path d="M55,98 Q58,85 70,80 Q75,78 78,82 Q80,86 76,90 Q72,94 65,95 Q58,96 55,98Z" />
+    <ellipse cx="62" cy="97" rx="8" ry="5"/>
+    <path d="M62,97 Q60,105 58,112 L54,118 Q52,120 50,118 L48,112 Q50,105 52,100Z"/>
+    <path d="M58,112 L60,118 Q61,120 63,118 L62,112Z"/>
+    <!-- 细腿 -->
+    <line x1="56" y1="116" x2="54" y2="128" stroke="#0a0a0a" stroke-width="1.5"/>
+    <line x1="60" y1="116" x2="62" y2="128" stroke="#0a0a0a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 火烈鸟2：昂首挺立，中左 -->
+  <g fill="#0a0a0a">
+    <path d="M100,85 Q103,72 115,68 Q120,66 123,70 Q125,74 121,78 Q117,82 110,84 Q103,86 100,85Z"/>
+    <ellipse cx="107" cy="86" rx="9" ry="6"/>
+    <path d="M107,86 Q105,96 103,104 L99,112 Q97,114 95,112 L93,106 Q95,98 97,92Z"/>
+    <path d="M103,104 L105,112 Q106,114 108,112 L107,104Z"/>
+    <line x1="101" y1="110" x2="99" y2="124" stroke="#0a0a0a" stroke-width="1.5"/>
+    <line x1="105" y1="110" x2="107" y2="124" stroke="#0a0a0a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 火烈鸟3：展翅跃起，中 -->
+  <g fill="#0a0a0a">
+    <path d="M145,78 Q148,65 158,60 Q163,58 166,62 Q168,66 164,70 Q160,74 153,76 Q147,78 145,78Z"/>
+    <ellipse cx="152" cy="79" rx="9" ry="6"/>
+    <!-- 展开的翅膀 -->
+    <path d="M152,79 Q140,70 130,65 Q125,62 128,60 Q135,58 145,62 Q150,65 152,79Z"/>
+    <path d="M152,79 Q165,68 175,63 Q180,60 177,58 Q170,56 160,60 Q155,63 152,79Z"/>
+    <path d="M152,79 Q150,92 148,102 L144,110 Q142,112 140,110 L138,104 Q140,96 142,90Z"/>
+    <line x1="146" y1="108" x2="144" y2="122" stroke="#0a0a0a" stroke-width="1.5"/>
+    <line x1="150" y1="108" x2="152" y2="122" stroke="#0a0a0a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 火烈鸟4：低头啄水，中右 -->
+  <g fill="#0a0a0a">
+    <path d="M190,96 Q193,83 205,78 Q210,76 213,80 Q215,84 211,88 Q207,92 200,94 Q193,96 190,96Z"/>
+    <ellipse cx="197" cy="95" rx="8" ry="5"/>
+    <path d="M197,95 Q195,103 193,110 L189,116 Q187,118 185,116 L183,110 Q185,103 187,98Z"/>
+    <path d="M193,110 L195,116 Q196,118 198,116 L197,110Z"/>
+    <line x1="191" y1="114" x2="189" y2="126" stroke="#0a0a0a" stroke-width="1.5"/>
+    <line x1="195" y1="114" x2="197" y2="126" stroke="#0a0a0a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 火烈鸟5：昂首挺立，右 -->
+  <g fill="#0a0a0a">
+    <path d="M235,88 Q238,75 250,71 Q255,69 258,73 Q260,77 256,81 Q252,85 245,87 Q238,89 235,88Z"/>
+    <ellipse cx="242" cy="89" rx="9" ry="6"/>
+    <path d="M242,89 Q240,99 238,107 L234,115 Q232,117 230,115 L228,109 Q230,101 232,95Z"/>
+    <path d="M238,107 L240,115 Q241,117 243,115 L242,107Z"/>
+    <line x1="236" y1="113" x2="234" y2="127" stroke="#0a0a0a" stroke-width="1.5"/>
+    <line x1="240" y1="113" x2="242" y2="127" stroke="#0a0a0a" stroke-width="1.5"/>
+  </g>
+
+  <!-- 小火烈鸟：慢半拍，在右侧，姿势与大家不同 -->
+  <g fill="#0a0a0a">
+    <path d="M275,100 Q278,90 288,86 Q293,84 295,87 Q297,90 294,93 Q290,96 284,98 Q278,100 275,100Z"/>
+    <ellipse cx="282" cy="99" rx="6" ry="4"/>
+    <path d="M282,99 Q281,106 280,112 L277,117 Q276,119 274,117 L273,112 Q274,107 276,103Z"/>
+    <line x1="279" y1="115" x2="278" y2="126" stroke="#0a0a0a" stroke-width="1.2"/>
+    <line x1="282" y1="115" x2="283" y2="126" stroke="#0a0a0a" stroke-width="1.2"/>
+  </g>
+
+  <!-- 水面涟漪 - 火烈鸟倒影 -->
+  <g filter="url(#ripple)" opacity="0.45">
+    <ellipse cx="62" cy="130" rx="12" ry="4" fill="#0a0a0a"/>
+    <ellipse cx="107" cy="130" rx="13" ry="4" fill="#0a0a0a"/>
+    <ellipse cx="152" cy="130" rx="14" ry="5" fill="#0a0a0a"/>
+    <ellipse cx="197" cy="130" rx="12" ry="4" fill="#0a0a0a"/>
+    <ellipse cx="242" cy="130" rx="13" ry="4" fill="#0a0a0a"/>
+    <ellipse cx="282" cy="130" rx="9" ry="3" fill="#0a0a0a"/>
+  </g>
+
+  <!-- 涟漪扩散环 -->
+  <g stroke="#ffd166" stroke-width="1" fill="none" opacity="0.4">
+    <ellipse cx="152" cy="132" rx="20" ry="6"/>
+    <ellipse cx="152" cy="132" rx="30" ry="9" opacity="0.25"/>
+    <ellipse cx="107" cy="132" rx="18" ry="5"/>
+    <ellipse cx="197" cy="132" rx="18" ry="5"/>
+  </g>
+
+  <!-- 水面高光 -->
+  <line x1="100" y1="118" x2="130" y2="118" stroke="#ffd166" stroke-width="0.8" opacity="0.5"/>
+  <line x1="180" y1="120" x2="210" y2="120" stroke="#ffd166" stroke-width="0.8" opacity="0.4"/>
+  <line x1="60" y1="122" x2="85" y2="122" stroke="#ffd166" stroke-width="0.7" opacity="0.35"/>
+  <line x1="240" y1="121" x2="265" y2="121" stroke="#ffd166" stroke-width="0.7" opacity="0.35"/>
+
+  <!-- 左上角暗角 -->
+  <rect width="320" height="180" fill="url(#sky)" opacity="0" />
+  <path d="M0,0 L320,0 L320,30 Q160,15 0,30Z" fill="#0a0a0a" opacity="0.25"/>
+</svg>

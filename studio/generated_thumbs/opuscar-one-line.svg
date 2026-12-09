@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#e8e0d0"/>
+    </linearGradient>
+    <linearGradient id="lineFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a1a2e" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#1a1a2e" stop-opacity="0.9"/>
+      <stop offset="85%" stop-color="#1a1a2e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1a1a2e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#2d2d44"/>
+    </linearGradient>
+    <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 纸张背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect width="320" height="180" fill="#f5f0e8" opacity="0.3"/>
+
+  <!-- 纸面轻微纹理 -->
+  <g opacity="0.15">
+    <line x1="0" y1="45" x2="320" y2="45" stroke="#c0b8a0" stroke-width="0.5"/>
+    <line x1="0" y1="90" x2="320" y2="90" stroke="#c0b8a0" stroke-width="0.5"/>
+    <line x1="0" y1="135" x2="320" y2="135" stroke="#c0b8a0" stroke-width="0.5"/>
+    <line x1="80" y1="0" x2="80" y2="180" stroke="#c0b8a0" stroke-width="0.5"/>
+    <line x1="160" y1="0" x2="160" y2="180" stroke="#c0b8a0" stroke-width="0.5"/>
+    <line x1="240" y1="0" x2="240" y2="180" stroke="#c0b8a0" stroke-width="0.5"/>
+  </g>
+
+  <!-- 一笔画主线：从摇篮到拐杖再到孩子 -->
+  <g filter="url(#rough)" fill="none" stroke="url(#ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 起点：摇篮/婴儿曲线 -->
+    <path d="M 30 100 
+             C 28 85, 32 72, 40 65 
+             C 48 58, 58 56, 65 60 
+             C 72 64, 74 72, 70 80 
+             C 66 88, 55 92, 48 88 
+             C 42 84, 40 76, 45 70
+             C 50 64, 58 62, 62 66
+             
+             C 68 72, 66 82, 60 88
+             C 54 94, 44 96, 38 92
+             C 32 88, 30 80, 34 74
+             
+             C 38 68, 46 65, 52 68
+             C 58 71, 60 78, 56 83
+             
+             C 52 88, 44 90, 40 86
+             C 36 82, 36 76, 40 72
+             
+             C 44 68, 50 67, 54 70
+             C 58 73, 58 78, 55 81
+             
+             C 52 84, 46 85, 43 82
+             C 40 79, 41 75, 44 72"
+          stroke-dasharray="300" stroke-dashoffset="0"/>
+
+    <!-- 连接：从摇篮上升为儿童 -->
+    <path d="M 44 72
+             C 50 66, 60 62, 68 58
+             C 76 54, 84 52, 90 50
+             C 96 48, 102 48, 108 50
+             C 114 52, 118 56, 120 60
+             C 122 64, 121 68, 118 70
+             C 115 72, 110 72, 107 70
+             C 104 68, 103 64, 105 60
+             C 107 56, 111 54, 115 55
+             C 119 56, 121 60, 120 64"/>
+
+    <!-- 少年/青年：奔跑的轮廓 -->
+    <path d="M 120 64
+             C 118 58, 120 50, 126 46
+             C 132 42, 140 42, 145 46
+             C 150 50, 152 58, 150 64
+             C 148 70, 142 74, 136 73
+             C 130 72, 126 68, 125 63
+             C 124 58, 126 53, 130 50
+             C 134 47, 139 47, 142 50
+             C 145 53, 146 58, 144 62"/>
+
+    <!-- 成年：弯腰工作/行走 -->
+    <path d="M 144 62
+             C 142 56, 144 48, 150 44
+             C 156 40, 164 40, 168 44
+             C 172 48, 173 54, 170 58
+             C 167 62, 161 64, 156 62
+             C 151 60, 148 56, 149 52
+             C 150 48, 154 46, 157 47
+             C 160 48, 161 51, 159 54"/>
+
+    <!-- 中年：负重/责任 -->
+    <path d="M 159 54
+             C 158 48, 160 42, 165 39
+             C 170 36, 176 36, 179 39
+             C 182 42, 183 47, 181 51
+             C 179 55, 174 57, 170 55
+             C 166 53, 164 49, 165 45
+             C 166 41, 170 39, 173 40"/>
+
+    <!-- 老年：拐杖与弯曲的背 -->
+    <path d="M 173 40
+             C 172 34, 174 28, 178 25
+             C 182 22, 187 22, 189 25
+             C 191 28, 191 33, 189 37
+             C 187 41, 183 43, 179 41
+             C 175 39, 173 35, 174 31
+             C 175 27, 178 25, 180 26
+             C 182 27, 182 30, 181 32"/>
+
+    <!-- 拐杖 -->
+    <path d="M 181 32
+             C 180 28, 181 22, 184 18
+             C 187 14, 191 12, 194 13
+             C 197 14, 198 18, 196 22
+             C 194 26, 190 28, 187 27
+             C 184 26, 183 23, 184 20"/>
+
+    <!-- 拐杖落地 -->
+    <path d="M 184 20
+             C 185 16, 188 12, 192 10
+             C 196 8, 200 9, 202 12
+             C 204 15, 203 19, 200 21
+             C 197 23, 193 23, 191 21"/>
+
+    <!-- 笔交给孩子：从拐杖延伸出小手和笔 -->
+    <path d="M 191 21
+             C 190 18, 191 14, 194 12
+             C 197 10, 201 10, 203 12
+             C 205 14, 205 18, 203 20
+             C 201 22, 197 22, 195 20"/>
+
+    <!-- 孩子的手 -->
+    <path d="M 195 20
+             C 197 16, 201 13, 205 12
+             C 209 11, 213 12, 215 15
+             C 217 18, 216 22, 213 24
+             C 210 26, 206 25, 204 23"/>
+
+    <!-- 笔尖 -->
+    <path d="M 204 23
+             C 207 20, 211 18, 215 17
+             C 219 16, 223 17, 225 19
+             C 227 21, 226 24, 223 25
+             C 220 26, 216 25, 214 23"/>
+
+    <!-- 新的一笔开始 -->
+    <path d="M 214 23
+             C 217 20, 221 18, 225 17
+             C 229 16, 233 17, 235 19
+             C 237 21, 236 24, 233 25
+             C 230 26, 226 25, 224 23
+             C 222 21, 223 18, 226 17"
+          stroke-dasharray="200" stroke-dashoffset="0"/>
+  </g>
+
+  <!-- 笔的实体 -->
+  <g transform="translate(214,23) rotate(-35)">
+    <rect x="0" y="-2" width="28" height="4" rx="1.5" fill="#1a1a2e" opacity="0.85"/>
+    <polygon points="28,-2 33,0 28,2" fill="#1a1a2e" opacity="0.85"/>
+  </g>
+
+  <!-- 笔尖墨水点 -->
+  <circle cx="233" cy="19" r="1.5" fill="#1a1a2e" opacity="0.7"/>
+
+  <!-- 右下角暗色渐变遮罩 -->
+  <rect x="240" y="130" width="80" height="50" fill="url(#lineFade)" opacity="0.15" rx="4"/>
+
+  <!-- 极简文字暗示 -->
+  <text x="250" y="165" font-family="Georgia, serif" font-size="7" fill="#1a1a2e" opacity="0.35" letter-spacing="1.5">ONE LINE</text>
+</svg>

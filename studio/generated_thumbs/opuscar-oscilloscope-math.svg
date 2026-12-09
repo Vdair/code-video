@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="graticule" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.7" fill="#0a3a2a" opacity="0.9"/>
+    </pattern>
+    <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020804" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020804" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff88" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#66ffbb" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#00ff88" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="#020804"/>
+  <rect width="320" height="180" fill="url(#graticule)" opacity="0.35"/>
+
+  <!-- 坐标轴 -->
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#0d4d30" stroke-width="0.6" opacity="0.5"/>
+  <line x1="160" y1="10" x2="160" y2="170" stroke="#0d4d30" stroke-width="0.6" opacity="0.5"/>
+
+  <!-- 方波基础波形（背景较大，暗绿色） -->
+  <polyline points="30,90 30,40 90,40 90,140 150,140 150,40 210,40 210,140 270,140 270,90"
+    fill="none" stroke="#0a5a35" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- 圆滚出方波的示意：多个圆叠加 -->
+  <g filter="url(#glow)" opacity="0.5">
+    <circle cx="90" cy="90" r="50" fill="none" stroke="#00cc66" stroke-width="0.6" stroke-dasharray="3,3"/>
+    <circle cx="150" cy="90" r="50" fill="none" stroke="#00cc66" stroke-width="0.6" stroke-dasharray="3,3"/>
+    <circle cx="210" cy="90" r="50" fill="none" stroke="#00cc66" stroke-width="0.6" stroke-dasharray="3,3"/>
+  </g>
+
+  <!-- 谐波叠加示意线 -->
+  <g filter="url(#glow)" opacity="0.55">
+    <path d="M30,90 Q60,40 90,90 T150,90 T210,90 T270,90" fill="none" stroke="#00ff88" stroke-width="0.7"/>
+  </g>
+
+  <!-- 主方波（亮绿色，带辉光） -->
+  <g filter="url(#glowStrong)">
+    <polyline points="60,90 60,50 110,50 110,130 160,130 160,50 210,50 210,130 260,130 260,90"
+      fill="none" stroke="#66ffbb" stroke-width="1.6" stroke-linejoin="miter"/>
+  </g>
+
+  <!-- 吉布斯尖角区域：放大框 -->
+  <rect x="215" y="20" width="70" height="50" fill="none" stroke="#00ff88" stroke-width="0.5" stroke-dasharray="4,2" opacity="0.7"/>
+  <line x1="215" y1="45" x2="285" y2="45" stroke="#00ff88" stroke-width="0.3" opacity="0.4"/>
+  <line x1="250" y1="20" x2="250" y2="70" stroke="#00ff88" stroke-width="0.3" opacity="0.4"/>
+
+  <!-- 放大区域内的尖角波形 -->
+  <g filter="url(#glowStrong)">
+    <path d="M220,45 L220,35 L230,35 L230,55 L240,55 L240,35 L250,35 L250,55 L260,55 L260,35 L270,35 L270,45"
+      fill="none" stroke="#aaffdd" stroke-width="1.2"/>
+    <!-- 9% 尖角 -->
+    <path d="M250,35 L252,28 L254,35" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+  </g>
+
+  <!-- 尖角标注 -->
+  <text x="255" y="24" font-family="monospace" font-size="5" fill="#aaffdd" opacity="0.9">9%</text>
+  <line x1="252" y1="28" x2="255" y2="24" stroke="#aaffdd" stroke-width="0.3" opacity="0.7"/>
+
+  <!-- 公式 -->
+  <text x="20" y="16" font-family="monospace" font-size="6" fill="#00ff88" opacity="0.85">f(x)=Σ(4/π)·sin((2k−1)x)/(2k−1)</text>
+  <text x="20" y="168" font-family="monospace" font-size="5.5" fill="#00cc66" opacity="0.7">k=1,3,5,...  Gibbs: 9% overshoot</text>
+
+  <!-- 频率/幅度读数 -->
+  <text x="270" y="16" font-family="monospace" font-size="5" fill="#66ffbb" opacity="0.8">CH1: 1kHz</text>
+  <text x="270" y="23" font-family="monospace" font-size="5" fill="#66ffbb" opacity="0.8">Vpp: 5.0V</text>
+
+  <!-- 底部遮罩 -->
+  <rect width="320" height="180" fill="url(#fadeBottom)" opacity="0.5"/>
+
+  <!-- 扫描线效果 -->
+  <line x1="0" y1="89" x2="320" y2="89" stroke="#00ff88" stroke-width="0.2" opacity="0.3"/>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0a00"/>
+      <stop offset="1" stop-color="#3d1a00"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0a0500" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0a0500" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/>
+      <circle cx="1" cy="1" r="0.5" fill="#ffffff" opacity="0.03"/>
+      <circle cx="3" cy="2" r="0.4" fill="#000000" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bg)"/>
+
+  <!-- 背景几何碎片（远处建筑/城市剪影） -->
+  <polygon points="0,180 0,120 40,105 75,130 110,95 150,115 190,85 230,110 270,90 320,120 320,180" fill="#2a1200" opacity="0.6"/>
+  <polygon points="0,180 0,140 30,130 60,145 100,125 140,140 180,120 220,138 260,118 300,135 320,125 320,180" fill="#1f0d00" opacity="0.8"/>
+
+  <!-- 前景：奔跑的间谍剪影（持枪） -->
+  <g fill="#000000">
+    <!-- 身体 -->
+    <ellipse cx="155" cy="145" rx="18" ry="22" transform="rotate(-15,155,145)"/>
+    <!-- 头 -->
+    <circle cx="138" cy="118" r="12"/>
+    <!-- 帽子 -->
+    <path d="M128,112 Q138,102 148,112 L145,108 Q138,104 131,108 Z" fill="#000000"/>
+    <!-- 持枪手臂 -->
+    <path d="M150,135 L175,120 L185,118 L182,124 L170,128 L155,140" fill="#000000"/>
+    <!-- 手枪细节 -->
+    <rect x="180" y="116" width="8" height="4" rx="1" fill="#000000"/>
+    <!-- 奔跑的腿 -->
+    <path d="M145,160 L160,175 L165,175 L155,158" fill="#000000"/>
+    <path d="M155,158 L130,175 L125,175 L148,155" fill="#000000"/>
+  </g>
+
+  <!-- 被偷的钥匙（金色，悬空） -->
+  <g transform="translate(210,85) rotate(25)">
+    <circle cx="0" cy="0" r="6" fill="#c8a020" stroke="#8a6a10" stroke-width="1.5"/>
+    <rect x="4" y="-1.5" width="14" height="3" rx="1" fill="#c8a020" stroke="#8a6a10" stroke-width="0.8"/>
+    <rect x="16" y="-3" width="3" height="6" rx="1" fill="#c8a020"/>
+    <rect x="19" y="-1.5" width="3" height="3" rx="1" fill="#c8a020"/>
+  </g>
+
+  <!-- 几何碎片（拼成片名的过程） -->
+  <!-- 碎片1：T的竖条 -->
+  <polygon points="240,60 252,55 248,95 235,98" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片2：T的横条 -->
+  <polygon points="228,52 262,48 260,58 226,62" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片3：H的左竖 -->
+  <polygon points="270,55 278,53 276,95 268,97" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片4：H的横 -->
+  <polygon points="268,72 286,70 285,76 267,78" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片5：H的右竖 -->
+  <polygon points="286,53 294,55 292,97 284,95" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片6：E的竖 -->
+  <polygon points="300,53 308,55 306,97 298,95" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片7：E的横1 -->
+  <polygon points="298,52 316,50 315,57 297,59" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片8：E的横2 -->
+  <polygon points="298,72 316,70 315,76 297,78" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+  <!-- 碎片9：E的横3 -->
+  <polygon points="298,92 316,90 315,97 297,99" fill="#d4af37" stroke="#8a6a10" stroke-width="1"/>
+
+  <!-- 飘浮的几何碎片（未拼上的） -->
+  <polygon points="50,40 58,35 55,55 47,58" fill="#c8a020" opacity="0.5" transform="rotate(-20,52,45)"/>
+  <polygon points="90,60 100,55 97,75 87,78" fill="#c8a020" opacity="0.4" transform="rotate(15,95,65)"/>
+  <polygon points="120,30 128,25 125,45 117,48" fill="#c8a020" opacity="0.3" transform="rotate(-10,123,35)"/>
+  <polygon points="180,45 188,40 185,60 177,63" fill="#c8a020" opacity="0.35" transform="rotate(30,183,50)"/>
+
+  <!-- 动态速度线（表现追逐感） -->
+  <line x1="20" y1="50" x2="70" y2="50" stroke="#c8a020" stroke-width="1.5" opacity="0.4"/>
+  <line x1="10" y1="70" x2="55" y2="70" stroke="#c8a020" stroke-width="1" opacity="0.3"/>
+  <line x1="30" y1="90" x2="65" y2="90" stroke="#c8a020" stroke-width="1.2" opacity="0.25"/>
+  <line x1="200" y1="35" x2="240" y2="35" stroke="#c8a020" stroke-width="1" opacity="0.3"/>
+  <line x1="210" y1="50" x2="255" y2="50" stroke="#c8a020" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect width="320" height="180" fill="url(#fade)"/>
+
+  <!-- 片名文字（在遮罩上方，保持清晰） -->
+  <text x="160" y="168" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" letter-spacing="8" fill="#e8d48a" opacity="0.95">THE KEY</text>
+
+  <!-- 副标题 -->
+  <text x="160" y="155" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6" letter-spacing="3" fill="#c8a020" opacity="0.7">A FILM BY OPUSCAR</text>
+
+  <!-- 颗粒纹理 -->
+  <rect width="320" height="180" fill="url(#grain)"/>
+</svg>

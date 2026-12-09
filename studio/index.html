@@ -58,12 +58,20 @@
       }
       .cat-bar {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 6px;
-        padding: 12px 16px;
+        padding: 10px 14px;
         border-bottom: 1px solid var(--hairline);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cat-bar::-webkit-scrollbar {
+        display: none;
       }
       .cat-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
         cursor: pointer;
         border: 1px solid var(--hairline);
         background: transparent;
@@ -972,6 +980,15 @@
         });
         const cats = ["全部", ...new Set(catalog.styles.map((s) => s.category))];
         const bar = document.getElementById("cat-bar");
+        if (!bar._wheelBound) {
+          bar.addEventListener("wheel", (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              e.preventDefault();
+              bar.scrollLeft += e.deltaY;
+            }
+          }, { passive: false });
+          bar._wheelBound = true;
+        }
         bar.innerHTML = cats
           .map((c) => {
             const cnt = c === "全部" ? catalog.styles.length : (counts[c] || 0);

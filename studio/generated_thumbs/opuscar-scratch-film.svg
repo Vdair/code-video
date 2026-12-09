@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="deepSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a12"/>
+      <stop offset="40%" stop-color="#050510"/>
+      <stop offset="100%" stop-color="#000004"/>
+    </linearGradient>
+    <radialGradient id="glowRing" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe8a0" stop-opacity="0.9"/>
+      <stop offset="30%" stop-color="#ffcc44" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#aa6600" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smallGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#4466aa" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tinyGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffccaa" stop-opacity="0.7"/>
+      <stop offset="60%" stop-color="#cc8844" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="scratchTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="textured"/>
+      <feComposite in="textured" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="boil1">
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="scratchLines" width="3" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="3" y2="6" stroke="#ffffff" stroke-width="0.3" opacity="0.08"/>
+      <line x1="1" y1="0" x2="4" y2="6" stroke="#ffcc66" stroke-width="0.2" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景：黑暗的深海 -->
+  <rect width="320" height="180" fill="url(#deepSea)"/>
+
+  <!-- 划痕纹理层 -->
+  <rect width="320" height="180" fill="url(#scratchLines)" opacity="0.6"/>
+
+  <!-- 远处微小光点群（其他升起的动物） -->
+  <g filter="url(#boil1)">
+    <circle cx="45" cy="55" r="6" fill="url(#tinyGlow)" opacity="0.5"/>
+    <circle cx="80" cy="30" r="4" fill="url(#tinyGlow)" opacity="0.4"/>
+    <circle cx="130" cy="75" r="5" fill="url(#tinyGlow)" opacity="0.45"/>
+    <circle cx="195" cy="48" r="3" fill="url(#tinyGlow)" opacity="0.35"/>
+    <circle cx="260" cy="65" r="7" fill="url(#tinyGlow)" opacity="0.5"/>
+    <circle cx="290" cy="35" r="4" fill="url(#tinyGlow)" opacity="0.4"/>
+    <circle cx="155" cy="110" r="3" fill="url(#tinyGlow)" opacity="0.3"/>
+    <circle cx="235" cy="95" r="5" fill="url(#tinyGlow)" opacity="0.35"/>
+    <circle cx="310" cy="120" r="3" fill="url(#tinyGlow)" opacity="0.3"/>
+    <circle cx="25" cy="100" r="4" fill="url(#tinyGlow)" opacity="0.35"/>
+    <circle cx="110" cy="135" r="3" fill="url(#tinyGlow)" opacity="0.25"/>
+  </g>
+
+  <!-- 主角灯笼鱼（手指长，向上游） -->
+  <g filter="url(#boil1)" transform="translate(150,105)">
+    <!-- 发光器（诱饵光球） -->
+    <circle cx="0" cy="-22" r="10" fill="url(#glowRing)"/>
+    <circle cx="0" cy="-22" r="3" fill="#fff8e0" opacity="0.95"/>
+    <!-- 发光器连接线 -->
+    <path d="M0,-14 L0,-19" stroke="#ffdd88" stroke-width="1.5" opacity="0.7" fill="none"/>
+
+    <!-- 身体 -->
+    <ellipse cx="0" cy="0" rx="10" ry="16" fill="#111122" stroke="#ffcc55" stroke-width="1.2" opacity="0.9"/>
+    <!-- 身体上的划痕高光 -->
+    <path d="M-5,-8 C-3,-4 -2,4 -4,10" stroke="#ffdd88" stroke-width="0.8" fill="none" opacity="0.6"/>
+    <path d="M4,-10 C5,-3 3,5 5,12" stroke="#ffcc55" stroke-width="0.6" fill="none" opacity="0.4"/>
+
+    <!-- 眼睛 -->
+    <circle cx="-4" cy="-6" r="3.5" fill="#000" stroke="#ffcc44" stroke-width="0.8"/>
+    <circle cx="4" cy="-6" r="3.5" fill="#000" stroke="#ffcc44" stroke-width="0.8"/>
+    <circle cx="-3" cy="-7" r="1.2" fill="#ffffee" opacity="0.9"/>
+    <circle cx="5" cy="-7" r="1.2" fill="#ffffee" opacity="0.9"/>
+
+    <!-- 嘴（微张，带划痕感） -->
+    <path d="M-5,2 C-2,5 2,5 5,2" stroke="#ffcc55" stroke-width="1" fill="none" opacity="0.7"/>
+
+    <!-- 鳍 -->
+    <path d="M-9,-2 L-16,1 L-10,4" fill="#111122" stroke="#ffcc55" stroke-width="0.8" opacity="0.7"/>
+    <path d="M9,-2 L16,1 L10,4" fill="#111122" stroke="#ffcc55" stroke-width="0.8" opacity="0.7"/>
+
+    <!-- 尾鳍 -->
+    <path d="M-3,14 L-8,22 L-2,19 L0,24 L2,19 L8,22 L3,14" fill="#111122" stroke="#ffcc55" stroke-width="1" opacity="0.8"/>
+
+    <!-- 身体划痕纹理 -->
+    <path d="M-7,3 L-5,7" stroke="#ffcc55" stroke-width="0.5" opacity="0.5"/>
+    <path d="M7,5 L5,9" stroke="#ffcc55" stroke-width="0.5" opacity="0.5"/>
+    <path d="M-2,8 L0,12" stroke="#ffdd88" stroke-width="0.4" opacity="0.4"/>
+  </g>
+
+  <!-- 中景光晕群（其他灯笼鱼或生物） -->
+  <g filter="url(#boil1)">
+    <circle cx="70" cy="85" r="8" fill="url(#smallGlow)" opacity="0.5"/>
+    <circle cx="240" cy="70" r="9" fill="url(#smallGlow)" opacity="0.45"/>
+    <circle cx="300" cy="50" r="6" fill="url(#smallGlow)" opacity="0.4"/>
+  </g>
+
+  <!-- 中景小型鱼剪影 -->
+  <g filter="url(#boil1)" opacity="0.6">
+    <path d="M68,82 L72,78 L76,82 L72,86 Z" fill="#111122" stroke="#aaccff" stroke-width="0.8"/>
+    <path d="M238,67 L242,63 L246,67 L242,71 Z" fill="#111122" stroke="#aaccff" stroke-width="0.8"/>
+  </g>
+
+  <!-- 上升气泡划痕 -->
+  <g filter="url(#boil1)" opacity="0.4">
+    <circle cx="148" cy="80" r="1.5" fill="none" stroke="#ffdd88" stroke-width="0.5"/>
+    <circle cx="155" cy="65" r="1" fill="none" stroke="#ffdd88" stroke-width="0.4"/>
+    <circle cx="143" cy="50" r="1.2" fill="none" stroke="#ffdd88" stroke-width="0.4"/>
+    <circle cx="160" cy="42" r="0.8" fill="none" stroke="#ffcc55" stroke-width="0.3"/>
+    <circle cx="150" cy="30" r="1" fill="none" stroke="#ffcc55" stroke-width="0.3"/>
+  </g>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect width="320" height="40" x="0" y="140" fill="url(#deepSea)" opacity="0.7"/>
+
+  <!-- 顶部微弱光晕（暗示水面方向） -->
+  <rect width="320" height="25" x="0" y="0" fill="#111133" opacity="0.3"/>
+  <path d="M0,25 Q80,15 160,22 Q240,28 320,18 L320,0 L0,0 Z" fill="#0a0a20" opacity="0.5"/>
+</svg>

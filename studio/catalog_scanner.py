@@ -135,7 +135,7 @@ STYLE_MEDIA: dict[str, dict[str, Any]] = {
         "caption_style": "museum-serif",
         "backdrop": "stopmotion",
         "preview_img": "/media/skills/lemo-animi/styles/clay/poster.jpg",
-        "preview_video": None,
+        "preview_video": "/media/skills/lemo-animi/styles/clay/preview.mp4",
         "best_for": "日常轻喜剧、角色寓言、亲子绘本短片",
         "visual_style": "油性黏土质感 + 一拍二定格帧率 + 夸张压扁拉长表演",
     },
@@ -238,8 +238,12 @@ def _resolve_thumb(sid: str, raw_url: str | None) -> str:
 def _resolve_video(raw_url: str | None) -> str | None:
     if not raw_url:
         return None
+    if raw_url.startswith(("https://", "http://")):
+        return raw_url
     rel = raw_url.lstrip("/")
     if rel.startswith("media/projects/") and (PROJECTS_DIR / rel[len("media/projects/"):]).exists():
+        return raw_url
+    if rel.startswith("media/skills/") and (SKILLS_DIR / rel[len("media/skills/"):]).exists():
         return raw_url
     return None
 
@@ -333,6 +337,7 @@ def _scan_art_motion_styles() -> list[dict[str, Any]]:
             )
             sid = f"art-{raw_id}"
             swatches = _infer_palette(raw_id, f"{name} {renderer}")
+            showcase_mp4 = SKILLS_DIR / "art-motion" / "showcase" / f"{raw_id}.mp4"
             items.append({
                 "id": sid,
                 "name": name,
@@ -349,7 +354,7 @@ def _scan_art_motion_styles() -> list[dict[str, Any]]:
                 "backdrop": _infer_backdrop(raw_id, f"{name} {renderer}"),
                 "motif": raw_id,
                 "preview_img": _resolve_thumb(sid, None),
-                "preview_video": None,
+                "preview_video": _resolve_video(f"/media/skills/art-motion/showcase/{raw_id}.mp4") if showcase_mp4.exists() else None,
                 "palette": _palette_obj(swatches),
             })
         elif len(cols) == 3:
@@ -467,6 +472,7 @@ def _scan_lemo_animi_styles() -> list[dict[str, Any]]:
 
         sid = f"lemo-{mat_id}"
         swatches = _infer_palette(mat_id, name)
+        preview_vid = f"/media/skills/lemo-animi/styles/{folder.name}/preview.mp4" if (folder / "preview.mp4").exists() else None
         items.append({
             "id": sid,
             "name": name,
@@ -483,7 +489,7 @@ def _scan_lemo_animi_styles() -> list[dict[str, Any]]:
             "backdrop": "stopmotion",
             "motif": f"stopmotion-{mat_id}",
             "preview_img": _resolve_thumb(sid, thumb),
-            "preview_video": None,
+            "preview_video": _resolve_video(preview_vid),
             "palette": _palette_obj(swatches),
         })
     return items
@@ -556,11 +562,66 @@ def _scan_extra_skill_styles() -> list[dict[str, Any]]:
     }]
 
 
+def _scan_lemo_opuscar_styles() -> list[dict[str, Any]]:
+    opus_dir = SKILLS_DIR / "lemo-opuscar" / "styles"
+    if not opus_dir.exists():
+        return []
+    uses_cn: dict[str, str] = {}
+    i18n_path = SKILLS_DIR / "lemo-opuscar" / "i18n.json"
+    if i18n_path.exists():
+        try:
+            uses_cn = json.loads(i18n_path.read_text(encoding="utf-8")).get("uses_cn", {})
+        except Exception:
+            pass
+    items: list[dict[str, Any]] = []
+    for sj in sorted(opus_dir.glob("*/style.json")):
+        folder = sj.parent
+        if folder.name.startswith("_"):
+            continue
+        try:
+            data = json.loads(sj.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        slug = str(data.get("slug") or folder.name)
+        num = str(data.get("num") or "").strip()
+        name = str(data.get("cn") or data.get("en") or slug).strip()
+        cat_cn = str(data.get("category_cn") or "电影风格").strip()
+        line_cn = str(data.get("line_cn") or data.get("line") or "").strip()
+        uses = data.get("uses") or []
+        cn_uses = [uses_cn.get(str(u), str(u)) for u in uses[:3]] if isinstance(uses, list) else []
+        best_for = "、".join(cn_uses) if cn_uses else cat_cn
+
+        sid = f"opuscar-{slug}"
+        swatches = _infer_palette(slug, f"{name} {cat_cn}")
+        preview_vid = f"https://github.com/lemomo-ai/lemo-opuscar/releases/download/films/{slug}.mp4"
+        items.append({
+            "id": sid,
+            "name": name,
+            "short_label": name,
+            "category": f"Opuscar · {cat_cn}",
+            "source_badge": f"opuscar · #{num}" if num else "opuscar",
+            "source_skill": "lemo-opuscar",
+            "pipeline": "lemo-opuscar",
+            "audio_preset": "art-warm",
+            "caption_style": "museum-serif",
+            "short_desc": f"擅长：{best_for}",
+            "best_for": best_for,
+            "visual_style": line_cn or f"{name}（{cat_cn}）",
+            "backdrop": _infer_backdrop(slug, f"{name} {cat_cn}"),
+            "motif": f"opuscar-{slug}",
+            "preview_img": _resolve_thumb(sid, None),
+            "preview_video": _resolve_video(preview_vid),
+            "palette": _palette_obj(swatches),
+        })
+    return items
+
+
 def scan_all_styles() -> list[dict[str, Any]]:
     """Aggregate all top-level styles and sub-styles from all imported skills."""
     all_items: list[dict[str, Any]] = []
     all_items.extend(_scan_yaml_styles())
     all_items.extend(_scan_lemo_animi_styles())
+    all_items.extend(_scan_lemo_opuscar_styles())
     all_items.extend(_scan_art_motion_styles())
     all_items.extend(_scan_hand_drawn_styles())
     all_items.extend(_scan_visual_style_gallery())

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <!-- Halftone dot patterns for each ink -->
+    <pattern id="dotsPink" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#ff4d7d" opacity="0.8"/>
+    </pattern>
+    <pattern id="dotsYellow" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.3" fill="#ffb800" opacity="0.85"/>
+    </pattern>
+    <pattern id="dotsBlue" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="1.8" fill="#1e6f9f" opacity="0.75"/>
+    </pattern>
+    <!-- Ink grain filter -->
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="noise" mode="multiply" result="grainy"/>
+    </filter>
+    <!-- Soft vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="60%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="#3a2a1a" stop-opacity="0.25"/>
+    </radialGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff5e0"/>
+      <stop offset="100%" stop-color="#fce8c0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm paper background -->
+  <rect width="320" height="180" fill="#f7ecd8"/>
+  <rect width="320" height="180" fill="url(#skyGrad)" opacity="0.4"/>
+
+  <!-- ===== PLATE 1: YELLOW INK (sun, path, bakery awning) ===== -->
+  <g filter="url(#grain)" opacity="0.9">
+    <!-- Sun -->
+    <circle cx="62" cy="38" r="22" fill="url(#dotsYellow)"/>
+    <!-- Sun rays -->
+    <circle cx="62" cy="38" r="30" fill="none" stroke="#ffb800" stroke-width="2" stroke-dasharray="3 5" opacity="0.5"/>
+    <!-- Cyclist path / road -->
+    <path d="M0 150 Q80 140 160 145 Q240 150 320 138" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="8 4" opacity="0.6"/>
+    <!-- Bakery awning stripes -->
+    <rect x="195" y="52" width="62" height="5" fill="#ffb800" opacity="0.7"/>
+    <rect x="195" y="61" width="62" height="5" fill="#ffb800" opacity="0.7"/>
+    <rect x="195" y="70" width="62" height="5" fill="#ffb800" opacity="0.7"/>
+  </g>
+
+  <!-- ===== PLATE 2: PINK INK (buildings, bridge, flowers) ===== -->
+  <g filter="url(#grain)" opacity="0.85">
+    <!-- Bakery building -->
+    <rect x="188" y="48" width="76" height="52" fill="url(#dotsPink)" opacity="0.75"/>
+    <rect x="188" y="48" width="76" height="8" fill="#ff4d7d" opacity="0.5"/>
+    <!-- Bakery window -->
+    <rect x="200" y="62" width="20" height="18" fill="#f7ecd8" opacity="0.9"/>
+    <rect x="226" y="62" width="20" height="18" fill="#f7ecd8" opacity="0.9"/>
+    <!-- Small bread sign -->
+    <circle cx="226" cy="56" r="4" fill="#ff4d7d" opacity="0.6"/>
+
+    <!-- Distant buildings -->
+    <rect x="40" y="68" width="28" height="45" fill="url(#dotsPink)" opacity="0.6"/>
+    <rect x="75" y="58" width="22" height="55" fill="url(#dotsPink)" opacity="0.55"/>
+    <rect x="105" y="75" width="30" height="38" fill="url(#dotsPink)" opacity="0.5"/>
+
+    <!-- Bridge over river -->
+    <path d="M230 118 Q260 100 290 118" fill="none" stroke="#ff4d7d" stroke-width="4" opacity="0.7"/>
+    <path d="M230 118 L230 128 M290 118 L290 128" stroke="#ff4d7d" stroke-width="3" opacity="0.6"/>
+
+    <!-- Park flowers -->
+    <circle cx="120" cy="142" r="5" fill="#ff4d7d" opacity="0.7"/>
+    <circle cx="133" cy="138" r="4" fill="#ff4d7d" opacity="0.65"/>
+    <circle cx="146" cy="144" r="5" fill="#ff4d7d" opacity="0.7"/>
+    <circle cx="158" cy="140" r="3.5" fill="#ff4d7d" opacity="0.6"/>
+  </g>
+
+  <!-- ===== PLATE 3: BLUE INK (river, trees, cyclist silhouette) ===== -->
+  <g filter="url(#grain)" opacity="0.8">
+    <!-- River -->
+    <path d="M225 128 Q250 135 275 128 Q300 122 320 126 L320 180 L225 180 Z" fill="url(#dotsBlue)" opacity="0.7"/>
+    <!-- River sparkle -->
+    <path d="M240 140 Q255 138 270 140" fill="none" stroke="#1e6f9f" stroke-width="1.5" opacity="0.4"/>
+
+    <!-- Trees in park -->
+    <rect x="115" y="110" width="5" height="30" fill="#1e6f9f" opacity="0.7"/>
+    <circle cx="117" cy="106" r="14" fill="url(#dotsBlue)" opacity="0.75"/>
+    <rect x="148" y="108" width="5" height="32" fill="#1e6f9f" opacity="0.65"/>
+    <circle cx="150" cy="104" r="16" fill="url(#dotsBlue)" opacity="0.7"/>
+    <rect x="175" y="115" width="4" height="25" fill="#1e6f9f" opacity="0.6"/>
+    <circle cx="177" cy="111" r="11" fill="url(#dotsBlue)" opacity="0.65"/>
+
+    <!-- Cyclist silhouette - small figure in large world -->
+    <g transform="translate(70,132)">
+      <!-- Wheels -->
+      <circle cx="0" cy="14" r="8" fill="none" stroke="#1e6f9f" stroke-width="2.5"/>
+      <circle cx="22" cy="14" r="8" fill="none" stroke="#1e6f9f" stroke-width="2.5"/>
+      <!-- Frame -->
+      <line x1="0" y1="14" x2="11" y2="2" stroke="#1e6f9f" stroke-width="2"/>
+      <line x1="11" y1="2" x2="22" y2="14" stroke="#1e6f9f" stroke-width="2"/>
+      <line x1="11" y1="2" x2="8" y2="14" stroke="#1e6f9f" stroke-width="1.5"/>
+      <!-- Handlebar -->
+      <line x1="11" y1="2" x2="15" y2="-2" stroke="#1e6f9f" stroke-width="1.5"/>
+      <!-- Rider body -->
+      <circle cx="13" cy="-6" r="3.5" fill="#1e6f9f" opacity="0.9"/>
+      <line x1="13" y1="-3" x2="11" y2="2" stroke="#1e6f9f" stroke-width="2"/>
+      <line x1="13" y1="-2" x2="16" y2="2" stroke="#1e6f9f" stroke-width="1.8"/>
+      <!-- Legs -->
+      <line x1="11" y1="2" x2="6" y2="10" stroke="#1e6f9f" stroke-width="1.8"/>
+      <line x1="11" y1="2" x2="14" y2="10" stroke="#1e6f9f" stroke-width="1.8"/>
+    </g>
+
+    <!-- Small birds -->
+    <path d="M95 50 Q98 46 101 50" fill="none" stroke="#1e6f9f" stroke-width="1.5" opacity="0.6"/>
+    <path d="M108 44 Q111 40 114 44" fill="none" stroke="#1e6f9f" stroke-width="1.5" opacity="0.5"/>
+  </g>
+
+  <!-- Overprint effect: pink+yellow = orange on bakery -->
+  <rect x="188" y="48" width="76" height="10" fill="#ff8c42" opacity="0.35"/>
+
+  <!-- Vignette overlay -->
+  <rect width="320" height="180" fill="url(#vignette)"/>
+
+  <!-- Subtle bottom-left dark gradient for identification -->
+  <linearGradient id="idGrad" x1="0" y1="1" x2="1" y2="1">
+    <stop offset="0%" stop-color="#2a1a0a" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#2a1a0a" stop-opacity="0"/>
+  </linearGradient>
+  <rect x="0" y="150" width="120" height="30" fill="url(#idGrad)"/>
+</svg>

@@ -62,6 +62,12 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
         if p.exists():
             recipe_path = p
             excerpt = _read_excerpt(p, 750)
+    elif sid.startswith("opuscar-"):
+        slug = sid[8:]
+        p = SKILLS_DIR / "lemo-opuscar" / "styles" / slug / "STYLE.md"
+        if p.exists():
+            recipe_path = p
+            excerpt = _read_excerpt(p, 750)
     elif sid.startswith("hd-"):
         num = sid[3:].replace("_", ".")
         st_md = SKILLS_DIR / "hand-drawn-styles" / "STYLES.md"
@@ -107,7 +113,29 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) -> list[dict[str, Any]] | None:
+def _load_shot_catalog_summary(max_per_cat: int = 5) -> str:
+    """Summarize available Shotcraft shot cards by category for scriptwriter reference."""
+    base = SKILLS_DIR / "shotcraft-shots" / "references" / "shots"
+    if not base.exists():
+        return ""
+    by_cat: dict[str, list[str]] = {}
+    for p in sorted(base.glob("*/*.md")):
+        cat = p.parent.name
+        if len(by_cat.get(cat, [])) >= max_per_cat:
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        m = re.match(r"^---\s*\n(.*?)\n---", txt, re.S)
+        name = p.stem
+        if m:
+            for line in m.group(1).splitlines():
+                if line.startswith("name:"):
+                    name = line.split(":", 1)[1].strip()
+                    break
+        by_cat.setdefault(cat, []).append(f"{p.stem}({name})")
+    return "\n".join(f"- {cat}: {', '.join(items)}" for cat, items in by_cat.items())
+
+
+def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) -> dict[str, Any] | None:
     env = _load_env_vars()
     base_url = env.get("STUDIO_LLM_BASE_URL", "").rstrip("/")
     api_key = env.get("STUDIO_LLM_API_KEY", "")
@@ -120,15 +148,18 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         if (duration_sec and duration_sec > 0)
         else "时长不限死，按内容自然节奏安排 4 到 6 个镜头（通常 25-60 秒，每句旁白语速约 4 字/秒）"
     )
+    shot_catalog = _load_shot_catalog_summary()
 
     system_prompt = (
-        "你是 OpenMontage 纯代码视频平台的顶级编剧与分镜导演。\n"
-        "你的任务是根据用户选定的【视觉风格配方】和【视频命题】，写出真正有知识深度、有反转张力、且画面描写完全贴合该风格媒介的分镜脚本。\n"
+        "你是 OpenMontage 纯代码视频平台的顶级编剧、分镜导演兼镜头语言架构师。\n"
+        "你的任务是根据用户选定的【视觉风格配方】、【视频命题】以及【底座镜头配方库】，写出真正有知识深度、有反转张力、且画面描写完全贴合该风格媒介的分镜脚本，并明确指出该脚本适配哪些底座镜头风格。\n"
         "铁律：\n"
         "1. 黄金前 3 秒必须用具体视觉动作/反直觉事实开场，严禁出现“大家好”“今天我们来学习”“欢迎来到”等废话，严禁纯白/黑底标题卡。\n"
         "2. 叙事遵循戏剧弧（HOOK 钩子 → SETUP 知识缺口 → BUILD 因此/但是因果推进 → CLIMAX 顿悟反转 → LANDING 一句话收束）。\n"
         "3. 画面描写（visual）必须使用所选风格的真实渲染手法与母题（禁止泛泛写“展示PPT文字”），文字主导帧 ≤30%。\n"
-        "4. 只输出严格合法的 JSON，格式为：{\"beats\": [{\"label\": \"HOOK · ...\", \"duration_sec\": 5, \"visual\": \"...\", \"narration\": \"...\"}]}"
+        "4. 必须结合【底座镜头配方库】，为每个分镜指定最匹配的 `shot_style`（如 `opening/letterspace-materialize` 或 `data/counter-up`），并在 `recommended_shots` 中总结本脚本最适配的 3-5 个镜头风格及原因。\n"
+        "5. 只输出严格合法的 JSON，格式为：\n"
+        "{\"beats\": [{\"label\": \"HOOK · ...\", \"duration_sec\": 5, \"shot_style\": \"category/shot-id\", \"visual\": \"...\", \"narration\": \"...\"}], \"recommended_shots\": [{\"shot_id\": \"category/shot-id\", \"reason\": \"...\"}]}"
     )
 
     user_prompt = (
@@ -139,6 +170,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         f"【该风格展示样式】{ctx['visual_style']}\n"
         f"【该风格创作铁律】{ctx['scene_craft_rules']}\n"
         f"【参考配方片段】\n{ctx['recipe_excerpt'][:600]}\n\n"
+        f"【底座镜头配方库（供适配参考）】\n{shot_catalog}\n\n"
         "请直接输出 JSON 对象（不要加 markdown 代码块以外的解释）。"
     )
 
@@ -171,7 +203,10 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
     raw_beats = parsed.get("beats")
     if not isinstance(raw_beats, list) or not raw_beats:
         return None
-    return raw_beats
+    return {
+        "beats": raw_beats,
+        "recommended_shots": parsed.get("recommended_shots") or [],
+    }
 
 
 def build_style_aware_script(
@@ -187,12 +222,13 @@ def build_style_aware_script(
     script_engine = "fallback-template"
     llm_error: str | None = None
     beats: list[dict[str, Any]] = []
+    recommended_shots: list[dict[str, Any]] = []
 
     try:
-        raw_beats = _call_studio_llm(ctx, topic, duration_sec)
-        if raw_beats:
+        llm_res = _call_studio_llm(ctx, topic, duration_sec)
+        if llm_res and llm_res.get("beats"):
             t = 0
-            for idx, b in enumerate(raw_beats):
+            for idx, b in enumerate(llm_res["beats"]):
                 dur = max(2, int(b.get("duration_sec") or 6))
                 start_s, end_s = t, t + dur
                 t = end_s
@@ -201,9 +237,12 @@ def build_style_aware_script(
                     "label": str(b.get("label") or f"SCENE {idx+1}"),
                     "time_range": f"{start_s:02d}s - {end_s:02d}s",
                     "duration_sec": dur,
+                    "shot_style": str(b.get("shot_style") or "").strip(),
                     "visual": str(b.get("visual") or "").strip(),
                     "narration": str(b.get("narration") or "").strip(),
                 })
+            if isinstance(llm_res.get("recommended_shots"), list):
+                recommended_shots = llm_res["recommended_shots"]
             script_engine = llm_model
     except Exception as exc:
         llm_error = str(exc)
@@ -286,9 +325,17 @@ def build_style_aware_script(
         "",
     ]
     for b in beats:
-        lines.append(f"[{b['time_range']}] {b['label']}（{b['duration_sec']}s）")
+        shot_tag = f" ｜ 适配镜头：{b['shot_style']}" if b.get("shot_style") else ""
+        lines.append(f"[{b['time_range']}] {b['label']}（{b['duration_sec']}s{shot_tag}）")
         lines.append(f"  画面：{b['visual']}")
         lines.append(f"  旁白：{b['narration']}")
+        lines.append("")
+
+    if recommended_shots:
+        lines.append("【本脚本适配的底座镜头风格推荐】")
+        for rs in recommended_shots:
+            if isinstance(rs, dict):
+                lines.append(f"  - {rs.get('shot_id', '')}：{rs.get('reason', '')}")
         lines.append("")
 
     return {
@@ -298,5 +345,6 @@ def build_style_aware_script(
         "pipeline_stages": ["idea", "script", "scene_plan", "assets(TTS+BGM)", "edit", "compose", "publish"],
         "style_context": ctx,
         "beats": beats,
+        "recommended_shots": recommended_shots,
         "script_text": "\n".join(lines).strip(),
     }

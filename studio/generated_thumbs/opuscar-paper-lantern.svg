@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a3e"/>
+      <stop offset="40%" stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#4a2040"/>
+    </linearGradient>
+    <linearGradient id="warmGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff8844" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="tunnelGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff9944" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#ffcc66" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff9944" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3355"/>
+      <stop offset="100%" stop-color="#0d1a2d"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="paperTexture" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="transparent"/>
+      <circle cx="2" cy="2" r="0.5" fill="#000" opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景夜空 -->
+  <rect width="320" height="180" fill="url(#skyGrad)"/>
+
+  <!-- 星星 -->
+  <circle cx="30" cy="25" r="1" fill="#ffe8a0" opacity="0.7"/>
+  <circle cx="80" cy="15" r="0.8" fill="#ffe8a0" opacity="0.5"/>
+  <circle cx="150" cy="30" r="1.2" fill="#ffe8a0" opacity="0.6"/>
+  <circle cx="260" cy="20" r="0.9" fill="#ffe8a0" opacity="0.5"/>
+  <circle cx="290" cy="40" r="1" fill="#ffe8a0" opacity="0.4"/>
+
+  <!-- 月亮 -->
+  <circle cx="270" cy="35" r="10" fill="#ffdd88" opacity="0.8" filter="url(#softGlow)"/>
+  <circle cx="274" cy="32" r="8" fill="url(#skyGrad)" opacity="0.7"/>
+
+  <!-- 远山层（第1层纸） -->
+  <path d="M0,100 L40,70 L80,85 L120,55 L160,75 L200,50 L240,70 L280,55 L320,80 L320,180 L0,180Z" fill="#1a1a35" opacity="0.9" filter="url(#paperShadow)"/>
+  <path d="M0,105 L50,80 L100,90 L140,65 L180,85 L220,60 L260,80 L300,65 L320,85 L320,180 L0,180Z" fill="#222244" opacity="0.85"/>
+
+  <!-- 雪山小站（第2层纸） -->
+  <rect x="30" y="75" width="50" height="25" fill="#2a2a4a" opacity="0.9" filter="url(#paperShadow)"/>
+  <polygon points="30,75 55,50 80,75" fill="#3a3a5a" opacity="0.9"/>
+  <rect x="40" y="82" width="8" height="10" fill="#ffcc66" opacity="0.8" filter="url(#softGlow)"/>
+  <rect x="60" y="82" width="8" height="10" fill="#ffcc66" opacity="0.6" filter="url(#softGlow)"/>
+  <text x="42" y="72" font-size="5" fill="#ffdd88" opacity="0.7" font-family="serif">終着駅</text>
+
+  <!-- 隧道入口（第3层纸） -->
+  <path d="M100,95 Q120,70 140,95 L140,120 L100,120Z" fill="#0d0d1a" opacity="0.95" filter="url(#paperShadow)"/>
+  <ellipse cx="120" cy="95" rx="18" ry="22" fill="#0a0a15"/>
+  <ellipse cx="120" cy="95" rx="14" ry="18" fill="url(#tunnelGlow)" opacity="0.5" filter="url(#softGlow)"/>
+
+  <!-- 隧道出口 -->
+  <path d="M180,95 Q200,70 220,95 L220,120 L180,120Z" fill="#0d0d1a" opacity="0.9"/>
+  <ellipse cx="200" cy="95" rx="18" ry="22" fill="#0a0a15"/>
+  <ellipse cx="200" cy="95" rx="14" ry="18" fill="url(#tunnelGlow)" opacity="0.4" filter="url(#softGlow)"/>
+
+  <!-- 老夜车（第4层纸） -->
+  <g filter="url(#paperShadow)">
+    <!-- 火车头 -->
+    <rect x="105" y="100" width="30" height="15" rx="2" fill="#3a2a1a" opacity="0.95"/>
+    <rect x="108" y="97" width="24" height="5" rx="1" fill="#4a3a2a"/>
+    <circle cx="112" cy="115" r="3" fill="#1a1a1a"/>
+    <circle cx="128" cy="115" r="3" fill="#1a1a1a"/>
+    <!-- 车厢1 -->
+    <rect x="138" y="100" width="25" height="15" rx="1" fill="#3a2a1a" opacity="0.9"/>
+    <rect x="141" y="103" width="6" height="6" fill="#ffcc66" opacity="0.9" filter="url(#softGlow)"/>
+    <rect x="150" y="103" width="6" height="6" fill="#ffcc66" opacity="0.9" filter="url(#softGlow)"/>
+    <circle cx="145" cy="115" r="3" fill="#1a1a1a"/>
+    <circle cx="158" cy="115" r="3" fill="#1a1a1a"/>
+    <!-- 车厢2 -->
+    <rect x="166" y="100" width="25" height="15" rx="1" fill="#3a2a1a" opacity="0.9"/>
+    <rect x="169" y="103" width="6" height="6" fill="#ffcc66" opacity="0.85" filter="url(#softGlow)"/>
+    <rect x="178" y="103" width="6" height="6" fill="#ffcc66" opacity="0.85" filter="url(#softGlow)"/>
+    <circle cx="173" cy="115" r="3" fill="#1a1a1a"/>
+    <circle cx="186" cy="115" r="3" fill="#1a1a1a"/>
+    <!-- 车厢3 -->
+    <rect x="194" y="100" width="25" height="15" rx="1" fill="#3a2a1a" opacity="0.9"/>
+    <rect x="197" y="103" width="6" height="6" fill="#ffcc66" opacity="0.8" filter="url(#softGlow)"/>
+    <rect x="206" y="103" width="6" height="6" fill="#ffcc66" opacity="0.8" filter="url(#softGlow)"/>
+    <circle cx="201" cy="115" r="3" fill="#1a1a1a"/>
+    <circle cx="214" cy="115" r="3" fill="#1a1a1a"/>
+  </g>
+
+  <!-- 铁轨 -->
+  <line x1="0" y1="118" x2="320" y2="118" stroke="#1a1a2a" stroke-width="1.5" opacity="0.8"/>
+  <line x1="0" y1="120" x2="320" y2="120" stroke="#1a1a2a" stroke-width="1" opacity="0.6"/>
+
+  <!-- 海边终点站（第5层纸） -->
+  <rect x="240" y="85" width="55" height="30" fill="#2a2a4a" opacity="0.9" filter="url(#paperShadow)"/>
+  <polygon points="240,85 267,60 295,85" fill="#3a3a5a" opacity="0.9"/>
+  <rect x="250" y="92" width="8" height="10" fill="#ffcc66" opacity="0.5" filter="url(#softGlow)"/>
+  <rect x="270" y="92" width="8" height="10" fill="#ffcc66" opacity="0.3" filter="url(#softGlow)"/>
+  <text x="248" y="82" font-size="4.5" fill="#ffdd88" opacity="0.6" font-family="serif">海辺駅</text>
+
+  <!-- 大海（第6层纸） -->
+  <path d="M260,115 Q280,108 300,112 L320,110 L320,180 L260,180Z" fill="url(#seaGrad)" opacity="0.85" filter="url(#paperShadow)"/>
+  <path d="M270,120 Q290,114 310,118 L320,116 L320,180 L270,180Z" fill="#152540" opacity="0.7"/>
+
+  <!-- 海浪纹理 -->
+  <path d="M265,125 Q275,122 285,125 Q295,128 305,125" stroke="#2a4a6a" stroke-width="0.8" fill="none" opacity="0.5"/>
+  <path d="M270,130 Q280,127 290,130 Q300,133 310,130" stroke="#2a4a6a" stroke-width="0.6" fill="none" opacity="0.4"/>
+
+  <!-- 车窗渐灭效果（到站后） -->
+  <rect x="141" y="103" width="6" height="6" fill="#ff8844" opacity="0.3"/>
+  <rect x="150" y="103" width="6" height="6" fill="#ff8844" opacity="0.2"/>
+  <rect x="169" y="103" width="6" height="6" fill="#ff8844" opacity="0.15"/>
+  <rect x="178" y="103" width="6" height="6" fill="#ff8844" opacity="0.1"/>
+  <rect x="197" y="103" width="6" height="6" fill="#ff8844" opacity="0.05"/>
+  <rect x="206" y="103" width="6" height="6" fill="#ff8844" opacity="0.02"/>
+
+  <!-- 纸雕纹理覆盖 -->
+  <rect width="320" height="180" fill="url(#paperTexture)" opacity="0.3"/>
+
+  <!-- 底部暗色渐变遮罩 -->
+  <rect x="0" y="150" width="320" height="30" fill="url(#skyGrad)" opacity="0.6"/>
+
+  <!-- 边框纸雕框 -->
+  <rect x="2" y="2" width="316" height="176" fill="none" stroke="#3a2a1a" stroke-width="3" opacity="0.7" rx="2"/>
+  <rect x="5" y="5" width="310" height="170" fill="none" stroke="#4a3a2a" stroke-width="1" opacity="0.4" rx="1"/>
+</svg>

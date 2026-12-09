@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0a1a2e"/>
+      <stop offset="100%" stop-color="#020810"/>
+    </radialGradient>
+    <linearGradient id="holoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0080cc" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#00e5ff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#00e5ff" stroke-width="0.3" stroke-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="320" height="180" fill="url(#bgGrad)"/>
+  <rect width="320" height="180" fill="url(#grid)"/>
+
+  <!-- 地面参考线 -->
+  <line x1="20" y1="140" x2="300" y2="140" stroke="#00e5ff" stroke-opacity="0.25" stroke-width="0.5"/>
+  <line x1="60" y1="145" x2="260" y2="145" stroke="#00e5ff" stroke-opacity="0.15" stroke-width="0.5"/>
+
+  <!-- 电助力车线框主体 -->
+  <g filter="url(#glow)" stroke="#00e5ff" fill="none" stroke-width="1.2" stroke-opacity="0.8">
+    <!-- 车架 -->
+    <path d="M80 120 L120 95 L160 100 L200 85 L210 130 L170 135 L140 115 L110 130 L85 135 Z"/>
+    <!-- 前叉 -->
+    <line x1="200" y1="85" x2="210" y2="130" stroke-width="1.5"/>
+    <!-- 后叉 -->
+    <line x1="85" y1="135" x2="100" y2="140"/>
+    <!-- 车把 -->
+    <line x1="195" y1="82" x2="210" y2="78" stroke-width="1.5"/>
+    <line x1="210" y1="78" x2="220" y2="80" stroke-width="1"/>
+    <!-- 座管 -->
+    <line x1="130" y1="100" x2="140" y2="80" stroke-width="1.5"/>
+    <!-- 座垫 -->
+    <path d="M132 78 Q140 74 150 76 L148 80 Q138 78 132 80 Z" stroke-width="1"/>
+    <!-- 踏板曲柄 -->
+    <circle cx="160" cy="115" r="4" stroke-width="1"/>
+    <line x1="160" y1="115" x2="170" y2="125" stroke-width="1"/>
+    <!-- 车轮 -->
+    <circle cx="85" cy="135" r="18" stroke-width="1.5"/>
+    <circle cx="85" cy="135" r="14" stroke-width="0.6" stroke-opacity="0.5"/>
+    <circle cx="210" cy="130" r="18" stroke-width="1.5"/>
+    <circle cx="210" cy="130" r="14" stroke-width="0.6" stroke-opacity="0.5"/>
+    <!-- 辐条 -->
+    <line x1="85" y1="117" x2="85" y2="153" stroke-width="0.4" stroke-opacity="0.5"/>
+    <line x1="67" y1="135" x2="103" y2="135" stroke-width="0.4" stroke-opacity="0.5"/>
+    <line x1="210" y1="112" x2="210" y2="148" stroke-width="0.4" stroke-opacity="0.5"/>
+    <line x1="192" y1="130" x2="228" y2="130" stroke-width="0.4" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- 电池区域 - 目标框1 -->
+  <g filter="url(#glowStrong)">
+    <rect x="100" y="88" width="42" height="28" fill="none" stroke="#00ffcc" stroke-width="1.5" stroke-dasharray="4 2" stroke-opacity="0.9"/>
+    <!-- 角括号 -->
+    <path d="M96 84 L100 84 L100 88" fill="none" stroke="#00ffcc" stroke-width="2"/>
+    <path d="M146 84 L142 84 L142 88" fill="none" stroke="#00ffcc" stroke-width="2"/>
+    <path d="M96 120 L100 120 L100 116" fill="none" stroke="#00ffcc" stroke-width="2"/>
+    <path d="M146 120 L142 120 L142 116" fill="none" stroke="#00ffcc" stroke-width="2"/>
+    <!-- 电池符号 -->
+    <rect x="112" y="94" width="16" height="8" fill="none" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.7"/>
+    <rect x="128" y="97" width="3" height="3" fill="#00ffcc" fill-opacity="0.7"/>
+    <!-- 引线 -->
+    <line x1="121" y1="116" x2="121" y2="128" stroke="#00ffcc" stroke-width="0.8" stroke-opacity="0.7"/>
+    <text x="112" y="134" font-family="monospace" font-size="6" fill="#00ffcc" fill-opacity="0.9">BATT 36V</text>
+  </g>
+
+  <!-- 电机区域 - 目标框2 -->
+  <g filter="url(#glowStrong)">
+    <circle cx="160" cy="115" r="12" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 2" stroke-opacity="0.9"/>
+    <!-- 角括号 -->
+    <path d="M144 99 L148 99 L148 103" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    <path d="M176 99 L172 99 L172 103" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    <path d="M144 131 L148 131 L148 127" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    <path d="M176 131 L172 131 L172 127" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    <!-- 电机符号 -->
+    <path d="M155 112 L160 108 L165 112 L160 116 Z" fill="none" stroke="#00e5ff" stroke-width="0.8" stroke-opacity="0.7"/>
+    <line x1="160" y1="127" x2="160" y2="135" stroke="#00e5ff" stroke-width="0.8" stroke-opacity="0.7"/>
+    <text x="150" y="142" font-family="monospace" font-size="6" fill="#00e5ff" fill-opacity="0.9">MOTOR 250W</text>
+  </g>
+
+  <!-- 刹车区域 - 目标框3 -->
+  <g filter="url(#glowStrong)">
+    <rect x="190" y="120" width="28" height="18" fill="none" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="4 2" stroke-opacity="0.85"/>
+    <!-- 角括号 -->
+    <path d="M186 116 L190 116 L190 120" fill="none" stroke="#ff3366" stroke-width="2"/>
+    <path d="M222 116 L218 116 L218 120" fill="none" stroke="#ff3366" stroke-width="2"/>
+    <path d="M186 142 L190 142 L190 138" fill="none" stroke="#ff3366" stroke-width="2"/>
+    <path d="M222 142 L218 142 L218 138" fill="none" stroke="#ff3366" stroke-width="2"/>
+    <!-- 刹车盘符号 -->
+    <circle cx="204" cy="129" r="5" fill="none" stroke="#ff3366" stroke-width="0.8" stroke-opacity="0.7"/>
+    <circle cx="204" cy="129" r="2" fill="#ff3366" fill-opacity="0.5"/>
+    <line x1="204" y1="138" x2="204" y2="146" stroke="#ff3366" stroke-width="0.8" stroke-opacity="0.7"/>
+    <text x="194" y="154" font-family="monospace" font-size="6" fill="#ff3366" fill-opacity="0.85">BRAKE</text>
+  </g>
+
+  <!-- 扫描线 -->
+  <rect x="40" y="70" width="240" height="2" fill="url(#scanLine)" opacity="0.7">
+    <animate attributeName="y" values="70;150;70" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- 顶部HUD栏 -->
+  <g filter="url(#glow)" opacity="0.8">
+    <line x1="30" y1="18" x2="290" y2="18" stroke="#00e5ff" stroke-width="0.5" stroke-opacity="0.5"/>
+    <text x="30" y="14" font-family="monospace" font-size="7" fill="#00e5ff" fill-opacity="0.8">E-BIKE SCAN v4.2</text>
+    <text x="220" y="14" font-family="monospace" font-size="6" fill="#00e5ff" fill-opacity="0.6">TARGET: 3 LOCKED</text>
+    <circle cx="290" cy="13" r="2" fill="#00ffcc" fill-opacity="0.8"/>
+  </g>
+
+  <!-- 底部数据栏 -->
+  <g filter="url(#glow)" opacity="0.7">
+    <text x="30" y="168" font-family="monospace" font-size="5.5" fill="#00e5ff" fill-opacity="0.6">SCAN_PROGRESS 87%</text>
+    <text x="180" y="168" font-family="monospace" font-size="5.5" fill="#00e5ff" fill-opacity="0.6">HOLOGRAM RESOLUTION: 4K</text>
+    <line x1="30" y1="172" x2="290" y2="172" stroke="#00e5ff" stroke-width="0.4" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- 角落装饰 -->
+  <g filter="url(#glow)" stroke="#00e5ff" stroke-width="1" fill="none" opacity="0.6">
+    <path d="M10 10 L10 30 M10 10 L30 10"/>
+    <path d="M310 10 L310 30 M310 10 L290 10"/>
+    <path d="M10 170 L10 150 M10 170 L30 170"/>
+    <path d="M310 170 L310 150 M310 170 L290 170"/>
+  </g>
+</svg>

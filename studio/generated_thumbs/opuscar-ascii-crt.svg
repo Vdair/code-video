@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="scan">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 0.2 0.5 0.8 1 1 0.8 0.5 0.2 0"/>
+        <feFuncG type="discrete" tableValues="0 0.2 0.5 0.8 1 1 0.8 0.5 0.2 0"/>
+        <feFuncB type="discrete" tableValues="0 0.2 0.5 0.8 1 1 0.8 0.5 0.2 0"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="raster" width="2" height="3" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#0a1a0a" opacity="0.15"/>
+      <rect y="2" width="2" height="1" fill="#000"/>
+    </pattern>
+    <linearGradient id="phosphor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fff8f"/>
+      <stop offset="60%" stop-color="#4fbf4f"/>
+      <stop offset="100%" stop-color="#1a5a1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- CRT背景 -->
+  <rect width="320" height="180" fill="#050a05"/>
+  <rect width="320" height="180" fill="url(#raster)"/>
+
+  <!-- 屏幕发光区域 -->
+  <rect x="20" y="15" width="280" height="150" fill="none" stroke="#1a3a1a" stroke-width="2" rx="3"/>
+  <rect x="24" y="19" width="272" height="142" fill="#0a120a" opacity="0.6"/>
+
+  <!-- 顶部状态栏 -->
+  <text x="28" y="28" font-family="monospace" font-size="6" fill="#3a7a3a" filter="url(#glow)">MOONBASE-7 TERMINAL :: SESSION 2047.03.21 :: AI CORE ONLINE</text>
+  <line x1="28" y1="31" x2="292" y2="31" stroke="#2a5a2a" stroke-width="0.5"/>
+
+  <!-- 月球表面轮廓（ASCII密度绘制） -->
+  <g font-family="monospace" font-size="5" fill="#3a8a3a" filter="url(#glow)">
+    <!-- 远处的月球山丘 -->
+    <text x="30" y="55">,;~:;,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,</text>
+    <text x="30" y="60">~;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,</text>
+    <!-- 陨石坑 -->
+    <text x="50" y="65">.:~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,</text>
+    <text x="45" y="70">~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,</text>
+    <text x="40" y="75">,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,~:;:,</text>
+  </g>
+
+  <!-- 月球基地建筑（ASCII字符构成） -->
+  <g font-family="monospace" font-size="5" fill="#5abf5a" filter="url(#glow)">
+    <!-- 基地主体 -->
+    <text x="120" y="95">+=========+</text>
+    <text x="120" y="100">| MOONBASE |</text>
+    <text x="120" y="105">|  HAB-7   |</text>
+    <text x="120" y="110">|  AI CORE |</text>
+    <text x="120" y="115">+=========+</text>
+    <!-- 天线 -->
+    <text x="143" y="90">|</text>
+    <text x="143" y="85">|</text>
+    <text x="143" y="80">|</text>
+    <text x="140" y="75">/|\</text>
+    <text x="140" y="70">~ ~ ~</text>
+  </g>
+
+  <!-- AI核心唤醒动画（光标闪烁） -->
+  <text x="130" y="130" font-family="monospace" font-size="6" fill="#8fff8f" filter="url(#glow)">_</text>
+
+  <!-- AI回复：用字符画出的“家” -->
+  <g font-family="monospace" font-size="5" fill="#8fff8f" filter="url(#glow)">
+    <text x="180" y="75">  /\</text>
+    <text x="180" y="80"> /  \</text>
+    <text x="180" y="85">/____\</text>
+    <text x="180" y="90">|    |</text>
+    <text x="180" y="95">| HOME|</text>
+    <text x="180" y="100">|_____|</text>
+    <!-- 窗户 -->
+    <text x="185" y="90">[ ]</text>
+    <!-- 烟囱 -->
+    <text x="195" y="72">| |</text>
+    <text x="195" y="67">| |</text>
+    <text x="193" y="62">~ ~</text>
+  </g>
+
+  <!-- 星星（ASCII星号） -->
+  <g font-family="monospace" font-size="4" fill="#4a9a4a" filter="url(#glow)">
+    <text x="60" y="40">*</text>
+    <text x="85" y="30">*</text>
+    <text x="105" y="45">*</text>
+    <text x="220" y="35">*</text>
+    <text x="250" y="25">*</text>
+    <text x="270" y="42">*</text>
+  </g>
+
+  <!-- 底部状态栏 -->
+  <line x1="28" y1="155" x2="292" y2="155" stroke="#2a5a2a" stroke-width="0.5"/>
+  <text x="28" y="162" font-family="monospace" font-size="5" fill="#3a7a3a">> AI: "I remember... home..."</text>
+  <text x="28" y="169" font-family="monospace" font-size="4" fill="#2a5a2a">SIGNAL: 97% | POWER: 42% | TEMP: -173°C</text>
+
+  <!-- 屏幕扫描线覆盖 -->
+  <rect x="24" y="19" width="272" height="142" fill="url(#raster)" opacity="0.3"/>
+
+  <!-- 屏幕玻璃反光 -->
+  <rect x="24" y="19" width="272" height="142" fill="none" stroke="#1a3a1a" stroke-width="0.5" rx="2"/>
+  <line x1="100" y1="19" x2="60" y2="161" stroke="#ffffff" stroke-width="0.3" opacity="0.03"/>
+  <line x1="140" y1="19" x2="100" y2="161" stroke="#ffffff" stroke-width="0.3" opacity="0.02"/>
+
+  <!-- 右下角暗角渐变 -->
+  <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.6"/>
+  </linearGradient>
+  <rect x="24" y="19" width="272" height="142" fill="url(#vignette)" rx="2"/>
+</svg>
