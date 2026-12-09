@@ -127,6 +127,73 @@
         border: 1px solid rgba(255, 255, 255, 0.18);
         display: block;
       }
+      @keyframes qmarkFloat {
+        0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.45)); }
+        50% { transform: translateY(-2px) scale(1.08); filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.85)); }
+      }
+      .qmark-box {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.28), rgba(17, 18, 21, 0.95));
+        border-radius: 6px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #fbbf24;
+        animation: qmarkFloat 1.8s ease-in-out infinite;
+      }
+      .slot-panel {
+        display: none;
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+      }
+      .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .slot-card {
+        background: rgba(17, 18, 21, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+      .slot-card.spinning {
+        border-color: rgba(245, 158, 11, 0.5);
+        opacity: 0.85;
+      }
+      .slot-card.landed:hover {
+        transform: translateY(-2px);
+        border-color: #f59e0b;
+      }
+      .slot-card img {
+        width: 100%;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .slot-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .slot-reason {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      }
       .spec-rows {
         display: flex;
         flex-direction: column;
@@ -353,7 +420,8 @@
       .stage {
         position: relative;
         height: 100vh;
-        overflow: hidden;
+        overflow-y: auto;
+        overflow-x: hidden;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -366,9 +434,14 @@
         z-index: 0;
       }
       .stage-scrim {
-        position: absolute;
+        position: fixed;
         inset: 0;
-        background: radial-gradient(circle at 50% 45%, rgba(10, 12, 16, 0.22) 0%, rgba(10, 12, 16, 0.68) 100%);
+        background-color: transparent;
+        background-image:
+          radial-gradient(circle at 32% 22%, rgba(245, 158, 11, 0.13), transparent 46%),
+          radial-gradient(circle at 78% 76%, rgba(99, 102, 241, 0.14), transparent 52%),
+          radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 24px 24px;
         z-index: 1;
         pointer-events: none;
         transition: background 0.35s ease;
@@ -756,10 +829,13 @@
                 <div style="font-size:13.5px;font-weight:700;color:#6ee7b7;" id="result-title">任务规格已写入本地队列</div>
                 <div id="result-summary" style="font-size:12px;color:#d1d5db;margin-top:6px;"></div>
                 <div class="result-cmd" id="result-cmd"></div>
-                <div style="display:flex;gap:8px;margin-top:10px;">
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
                   <button class="submit-btn" id="copy-cmd-btn" type="button">复制指令发给 Agent 执行</button>
+                  <button class="submit-btn" id="produce-ds-btn" type="button" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;">🚀 用 DeepSeek V4 直接生成</button>
                   <button class="preview-btn" id="restart-wizard-btn" type="button">新建下一条</button>
                 </div>
+                <div id="produce-status" style="display:none;margin-top:12px;font-size:12px;color:#fbbf24;"></div>
+                <video id="produce-video-player" controls style="display:none;width:100%;margin-top:12px;border-radius:10px;background:#000;"></video>
               </div>
             </div>
           </div>
@@ -1012,7 +1088,34 @@
           return hay.includes(styleSearchQuery);
         });
         const container = document.getElementById("style-list");
-        container.innerHTML = list
+        const RANDOM_STYLE = {
+          id: "__random__",
+          name: "🎲 AI 随机盲盒模式",
+          category: "智能推荐",
+          pipeline: "auto",
+          audio_preset: "auto",
+          caption_style: "auto",
+          best_for: "输入命题后，AI 老虎机抽取 3 套最契合风格供你选择",
+          visual_style: "根据你的视频命题，从 202 套风格库中智能匹配 3 套高反差、高契合度的视觉方案。",
+          backdrop: "kinetic",
+          preview_img: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 68'><rect width='120' height='68' fill='%23111215'/><text x='60' y='46' font-size='38' font-weight='bold' text-anchor='middle' fill='%23fbbf24'>?</text></svg>",
+          preview_video: null,
+        };
+
+        const randomHtml = (() => {
+          const isActive = activeStyle && activeStyle.id === "__random__";
+          return `
+            <div class="style-item ${isActive ? "active" : ""}" data-id="__random__">
+              <div class="thumb-box"><div class="qmark-box">?</div></div>
+              <div class="style-meta">
+                <div class="style-name">${RANDOM_STYLE.name}</div>
+                <div class="style-desc">${RANDOM_STYLE.best_for}</div>
+              </div>
+            </div>
+          `;
+        })();
+
+        container.innerHTML = randomHtml + list
           .map((s) => {
             const isActive = activeStyle && activeStyle.id === s.id;
             const thumb = `<img loading="lazy" src="${s.preview_img}" alt="${s.name}" />`;
@@ -1030,6 +1133,10 @@
 
         container.querySelectorAll(".style-item").forEach((el) => {
           el.addEventListener("click", () => {
+            if (el.dataset.id === "__random__") {
+              selectStyle(RANDOM_STYLE);
+              return;
+            }
             const found = catalog.styles.find((s) => s.id === el.dataset.id);
             if (found) selectStyle(found);
           });
@@ -1044,10 +1151,20 @@
         document.getElementById("stage-scrim").classList.toggle("light-mode", isLight);
 
         document.getElementById("active-style-name").textContent = `${style.name} · ${style.category}`;
-        document.getElementById("active-style-thumb").src = style.preview_img;
-        document.getElementById("active-style-thumb").alt = style.name;
+        const thumbEl = document.getElementById("active-style-thumb");
+        thumbEl.src = style.preview_img;
+        thumbEl.alt = style.name;
+        thumbEl.style.animation = style.id === "__random__" ? "qmarkFloat 1.8s ease-in-out infinite" : "";
         document.getElementById("active-style-best").textContent = style.best_for || style.short_desc;
         document.getElementById("active-style-visual").textContent = style.visual_style || style.short_desc;
+        const refineBtn = document.getElementById("refine-script-btn");
+        if (refineBtn) {
+          refineBtn.textContent = style.id === "__random__"
+            ? "🎲 AI 盲盒开奖 · 推荐 3 套风格 →"
+            : "✨ 结合风格配方扩充脚本 →";
+        }
+        const slotPanel = document.getElementById("slot-machine-panel");
+        if (slotPanel && style.id !== "__random__") slotPanel.style.display = "none";
 
         document.getElementById("chain-steps").innerHTML = `
           <span class="chain-node highlight">${style.id}</span>
@@ -1163,6 +1280,64 @@
           alert("请先在输入框输入你想制作的视频命题");
           return;
         }
+        if (activeStyle.id === "__random__") {
+          let panel = document.getElementById("slot-machine-panel");
+          if (!panel) {
+            panel = document.createElement("div");
+            panel.id = "slot-machine-panel";
+            panel.className = "slot-panel";
+            panel.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:#fbbf24;">🎰 AI 风格盲盒开奖中…</div><div class="slot-grid" id="slot-grid"></div>`;
+            document.getElementById("step-panel-1").appendChild(panel);
+          }
+          panel.style.display = "block";
+          const grid = document.getElementById("slot-grid");
+          const pool = catalog.styles;
+          const timers = [0, 1, 2].map((idx) => {
+            return setInterval(() => {
+              const rand = pool[Math.floor(Math.random() * pool.length)];
+              const card = grid.children[idx];
+              if (card) {
+                card.querySelector("img").src = rand.preview_img;
+                card.querySelector(".slot-title").textContent = rand.name;
+              }
+            }, 85);
+          });
+          grid.innerHTML = [0, 1, 2].map(() => `
+            <div class="slot-card spinning">
+              <img src="${pool[0].preview_img}" alt="" />
+              <div class="slot-title">抽取中...</div>
+              <div class="slot-reason">AI 正在匹配契合度...</div>
+            </div>
+          `).join("");
+
+          try {
+            const res = await fetch("/api/recommend-styles", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prompt }),
+            });
+            const data = await res.json();
+            const recs = data.recommendations || [];
+            panel.querySelector("div").textContent = `🎰 AI 为你锁定 3 套高契合风格（点击任意卡片立即选用）：`;
+            recs.forEach((rec, idx) => {
+              setTimeout(() => {
+                clearInterval(timers[idx]);
+                const st = pool.find((s) => s.id === rec.id) || pool[idx];
+                const card = grid.children[idx];
+                if (!card || !st) return;
+                card.className = "slot-card landed";
+                card.querySelector("img").src = st.preview_img;
+                card.querySelector(".slot-title").textContent = st.name;
+                card.querySelector(".slot-reason").textContent = rec.reason || st.best_for;
+                card.onclick = () => selectStyle(st);
+              }, 350 + idx * 400);
+            });
+          } catch (err) {
+            timers.forEach(clearInterval);
+            alert("AI 推荐失败：" + err.message);
+          }
+          return;
+        }
         const btn = document.getElementById("refine-script-btn");
         const origText = btn.textContent;
         btn.disabled = true;
@@ -1229,6 +1404,7 @@
         audio.play().catch(() => {});
       });
 
+      let lastBriefPath = null;
       document.getElementById("dispatch-btn").addEventListener("click", async () => {
         if (!activeStyle) return;
         const prompt = document.getElementById("prompt-input").value.trim();
@@ -1258,6 +1434,7 @@
           alert(data.detail || "提交失败");
           return;
         }
+        lastBriefPath = data.brief_path;
         document.getElementById("result-title").textContent = `已生成规格单：${data.brief_path.split("/").pop()}`;
         document.getElementById("result-summary").textContent =
           `风格：${data.brief.style_name} ｜ 字幕：${data.brief.caption_style} (${data.brief.caption_motion}) ｜ 配音：${data.brief.voice}`;
@@ -1272,10 +1449,45 @@
       document.getElementById("copy-cmd-btn").addEventListener("click", () => {
         const txt = document.getElementById("result-cmd").textContent;
         navigator.clipboard.writeText(txt);
-        document.getElementById("copy-cmd-btn").textContent = "已复制！可直接发给 Agent";
+        document.getElementById("copy-cmd-btn").textContent = "已复制！可直接发给 Agent 执行";
         setTimeout(() => {
           document.getElementById("copy-cmd-btn").textContent = "复制指令发给 Agent 执行";
         }, 1800);
+      });
+
+      document.getElementById("produce-ds-btn").addEventListener("click", async () => {
+        if (!lastBriefPath) {
+          alert("未找到规格单路径，请先确认配置生成任务");
+          return;
+        }
+        const btn = document.getElementById("produce-ds-btn");
+        const statusEl = document.getElementById("produce-status");
+        const player = document.getElementById("produce-video-player");
+        btn.disabled = true;
+        btn.textContent = "⏳ DeepSeek V4 生成中…";
+        statusEl.style.display = "block";
+        statusEl.style.color = "#fbbf24";
+        statusEl.textContent = "正在执行：edge-tts 配音 → DeepSeek V4 编写 HyperFrames 画面代码 → 逐帧渲染与合成（约 1~2 分钟）…";
+        player.style.display = "none";
+        try {
+          const res = await fetch("/api/produce-video", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ brief_path: lastBriefPath }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "生成失败");
+          statusEl.style.color = "#6ee7b7";
+          statusEl.textContent = `✅ 生成完成（${data.duration_sec}s · 项目 ${data.project_id}）`;
+          player.src = data.video_url;
+          player.style.display = "block";
+        } catch (err) {
+          statusEl.style.color = "#fca5a5";
+          statusEl.textContent = "❌ 生成失败：" + err.message;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🚀 用 DeepSeek V4 直接生成";
+        }
       });
 
       async function init() {

@@ -67,7 +67,7 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
         p = SKILLS_DIR / "lemo-opuscar" / "styles" / slug / "STYLE.md"
         if p.exists():
             recipe_path = p
-            excerpt = _read_excerpt(p, 750)
+            excerpt = _read_excerpt(p, 8000)
     elif sid.startswith("hd-"):
         num = sid[3:].replace("_", ".")
         st_md = SKILLS_DIR / "hand-drawn-styles" / "STYLES.md"
@@ -100,6 +100,12 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
         "kinetic": "2 秒微节拍快切 + 连续推拉运镜 + 巨型动态字效与数据可视化冲击。",
     }
 
+    craft_rule = (
+        "严格遵循该风格的真实物理媒介与渲染管线，严禁做成白底黑字 PPT 卡片堆砌或通用扁平贴纸。"
+        if sid.startswith("opuscar-")
+        else rules_map.get(backdrop, rules_map["kinetic"])
+    )
+
     return {
         "style_id": sid,
         "style_name": style.get("name", sid),
@@ -109,7 +115,7 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
         "reference_image": style.get("preview_img"),
         "recipe_source": str(recipe_path.relative_to(ROOT_DIR)) if recipe_path else None,
         "recipe_excerpt": excerpt or style.get("visual_style", ""),
-        "scene_craft_rules": rules_map.get(backdrop, rules_map["kinetic"]),
+        "scene_craft_rules": craft_rule,
     }
 
 
@@ -169,7 +175,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         f"【该风格擅长内容】{ctx['best_for']}\n"
         f"【该风格展示样式】{ctx['visual_style']}\n"
         f"【该风格创作铁律】{ctx['scene_craft_rules']}\n"
-        f"【参考配方片段】\n{ctx['recipe_excerpt'][:600]}\n\n"
+        f"【完整风格配方参考】\n{ctx['recipe_excerpt'][:3500]}\n\n"
         f"【底座镜头配方库（供适配参考）】\n{shot_catalog}\n\n"
         "请直接输出 JSON 对象（不要加 markdown 代码块以外的解释）。"
     )
@@ -348,3 +354,77 @@ def build_style_aware_script(
         "recommended_shots": recommended_shots,
         "script_text": "\n".join(lines).strip(),
     }
+
+
+def recommend_styles_for_topic(topic: str, styles: list[dict[str, Any]]) -> dict[str, Any]:
+    """Recommend 3 best-fitting styles from the catalog for a given topic."""
+    env = _load_env_vars()
+    base_url = env.get("STUDIO_LLM_BASE_URL", "").rstrip("/")
+    api_key = env.get("STUDIO_LLM_API_KEY", "")
+    model = env.get("STUDIO_LLM_MODEL", "deepseek-v4-pro")
+
+    by_id = {s["id"]: s for s in styles}
+    picks: list[dict[str, Any]] = []
+    engine = "keyword-fallback"
+
+    if base_url and api_key:
+        compact_catalog = "\n".join(
+            f"{s['id']} | {s['name']} | {s['category']} | {s.get('best_for', '')}"
+            for s in styles
+        )
+        sys_prompt = (
+            "你是 OpenMontage 视频平台的视觉总监。请根据用户的【视频命题】，从【风格目录】中挑选 3 个最契合、且彼此视觉差异明显的风格。\n"
+            "只输出严格合法的 JSON：{\"recommendations\": [{\"id\": \"风格id\", \"reason\": \"一句话说明为什么契合该命题（15-30字）\"}]}"
+        )
+        user_prompt = f"【视频命题】{topic}\n\n【风格目录】\n{compact_catalog[:12000]}"
+        payload = json.dumps({
+            "model": model,
+            "messages": [
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.6,
+        }).encode("utf-8")
+        try:
+            req = urllib.request.Request(
+                f"{base_url}/chat/completions",
+                data=payload,
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"].strip()
+            m = re.search(r"\{.*\}", content, flags=re.S)
+            if m:
+                parsed = json.loads(m.group(0))
+                for item in parsed.get("recommendations", []):
+                    sid = str(item.get("id", "")).strip()
+                    if sid in by_id and all(p["id"] != sid for p in picks):
+                        picks.append({
+                            "id": sid,
+                            "reason": str(item.get("reason") or "视觉风格与命题高度契合").strip(),
+                        })
+                    if len(picks) == 3:
+                        break
+                if picks:
+                    engine = model
+        except Exception:
+            pass
+
+    if len(picks) < 3:
+        tokens = [t for t in re.split(r"[\s,，。！？、]+", topic.lower()) if t]
+        scored = []
+        for s in styles:
+            if any(p["id"] == s["id"] for p in picks):
+                continue
+            hay = f"{s['name']} {s['category']} {s.get('best_for', '')} {s.get('visual_style', '')}".lower()
+            score = sum(2 for tok in tokens if tok in hay) + (1 if s.get("preview_video") else 0)
+            scored.append((score, s))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        for _, s in scored[: 3 - len(picks)]:
+            picks.append({
+                "id": s["id"],
+                "reason": f"擅长「{s.get('best_for', s['category'])}」，适合演绎该主题。",
+            })
+
+    return {"engine": engine, "recommendations": picks}

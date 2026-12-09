@@ -20,8 +20,9 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from studio.auto_produce import produce_video_with_llm
 from studio.catalog_scanner import scan_all_styles
-from studio.style_context import build_style_aware_script, load_style_recipe_context
+from studio.style_context import build_style_aware_script, load_style_recipe_context, recommend_styles_for_topic
 from studio.thumb_svg import render_style_svg
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -286,6 +287,18 @@ def get_catalog() -> dict[str, Any]:
     }
 
 
+class RecommendStylesRequest(BaseModel):
+    prompt: str
+
+
+@app.post("/api/recommend-styles")
+def recommend_styles(req: RecommendStylesRequest) -> dict[str, Any]:
+    if not req.prompt.strip():
+        raise HTTPException(status_code=400, detail="请先输入一句话需求或主题")
+    styles = load_styles()
+    return recommend_styles_for_topic(req.prompt.strip(), styles)
+
+
 class RefineScriptRequest(BaseModel):
     style_id: str
     prompt: str
@@ -329,6 +342,18 @@ def voice_preview(voice: str = "zh-CN-YunxiNeural") -> FileResponse:
             timeout=20,
         )
     return FileResponse(mp3_path, media_type="audio/mpeg")
+
+
+class ProduceVideoRequest(BaseModel):
+    brief_path: str
+
+
+@app.post("/api/produce-video")
+def produce_video(req: ProduceVideoRequest) -> dict[str, Any]:
+    try:
+        return produce_video_with_llm(req.brief_path)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
 
 
 class DispatchRequest(BaseModel):
