@@ -175,7 +175,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         f"【该风格擅长内容】{ctx['best_for']}\n"
         f"【该风格展示样式】{ctx['visual_style']}\n"
         f"【该风格创作铁律】{ctx['scene_craft_rules']}\n"
-        f"【完整风格配方参考】\n{ctx['recipe_excerpt'][:3500]}\n\n"
+        f"【完整风格配方参考】\n{ctx['recipe_excerpt'][:1800]}\n\n"
         f"【底座镜头配方库（供适配参考）】\n{shot_catalog}\n\n"
         "请直接输出 JSON 对象（不要加 markdown 代码块以外的解释）。"
     )
@@ -197,7 +197,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
             "Authorization": f"Bearer {api_key}",
         },
     )
-    with urllib.request.urlopen(req, timeout=35) as resp:
+    with urllib.request.urlopen(req, timeout=300) as resp:
         body = json.loads(resp.read().decode("utf-8"))
 
     content = body["choices"][0]["message"]["content"].strip()

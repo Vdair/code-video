@@ -89,7 +89,7 @@ def _call_deepseek_html(
             "Authorization": f"Bearer {api_key}",
         },
     )
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=300) as resp:
         body = json.loads(resp.read().decode("utf-8"))
     raw = body["choices"][0]["message"]["content"]
     m = re.search(r"<!DOCTYPE html[\s\S]*?</html>", raw, flags=re.I)
