@@ -68,6 +68,15 @@ def load_style_recipe_context(style: dict[str, Any]) -> dict[str, Any]:
         if p.exists():
             recipe_path = p
             excerpt = _read_excerpt(p, 8000)
+        demo_md = SKILLS_DIR / "lemo-opuscar" / "styles" / slug / "DEMO.md"
+        if demo_md.exists():
+            headings = [
+                line.strip()
+                for line in demo_md.read_text(encoding="utf-8", errors="ignore").splitlines()
+                if line.lstrip().startswith("#")
+            ][:10]
+            if headings:
+                excerpt = excerpt + "\n\n【官方分镜结构参考（仅借鉴节奏，勿照搬案例内容）】\n" + "\n".join(headings)
     elif sid.startswith("hd-"):
         num = sid[3:].replace("_", ".")
         st_md = SKILLS_DIR / "hand-drawn-styles" / "STYLES.md"
@@ -189,6 +198,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.65,
+        "response_format": {"type": "json_object"},
     }).encode("utf-8")
 
     req = urllib.request.Request(
@@ -207,7 +217,12 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
     m = re.search(r"\{.*\}", content, flags=re.S)
     if not m:
         return None
-    parsed = json.loads(m.group(0))
+    raw_json = m.group(0)
+    try:
+        parsed = json.loads(raw_json, strict=False)
+    except json.JSONDecodeError:
+        repaired = re.sub(r",\s*([}\]])", r"\1", raw_json)
+        parsed = json.loads(repaired, strict=False)
     raw_beats = parsed.get("beats")
     if not isinstance(raw_beats, list) or not raw_beats:
         return None
@@ -429,7 +444,7 @@ def recommend_styles_for_topic(topic: str, styles: list[dict[str, Any]]) -> dict
             content = body["choices"][0]["message"]["content"].strip()
             m = re.search(r"\{.*\}", content, flags=re.S)
             if m:
-                parsed = json.loads(m.group(0))
+                parsed = json.loads(m.group(0), strict=False)
                 for item in parsed.get("recommendations", []):
                     sid = str(item.get("id", "")).strip()
                     if sid in by_id and all(p["id"] != sid for p in picks):
