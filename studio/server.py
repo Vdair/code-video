@@ -273,6 +273,30 @@ def get_style_thumb(style_id: str) -> Response:
     return Response(content=svg, media_type="image/svg+xml", headers={"Cache-Control": "no-cache"})
 
 
+FAVORITES_PATH = STUDIO_DIR / "favorites.json"
+
+
+class FavoritesRequest(BaseModel):
+    ids: list[str]
+
+
+@app.get("/api/favorites")
+def get_favorites() -> dict[str, Any]:
+    if not FAVORITES_PATH.exists():
+        return {"ids": []}
+    try:
+        data = json.loads(FAVORITES_PATH.read_text(encoding="utf-8"))
+        return {"ids": data if isinstance(data, list) else []}
+    except Exception:
+        return {"ids": []}
+
+
+@app.post("/api/favorites")
+def save_favorites(req: FavoritesRequest) -> dict[str, Any]:
+    FAVORITES_PATH.write_text(json.dumps(req.ids, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"status": "ok", "ids": req.ids}
+
+
 @app.get("/api/catalog")
 def get_catalog() -> dict[str, Any]:
     styles = load_styles()

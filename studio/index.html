@@ -741,13 +741,11 @@
                     <option value="9:16">9:16 竖屏</option>
                   </select>
                   <select id="duration-select" class="mini-select">
-                    <option value="auto" selected>自动定长（按脚本/配音）</option>
-                    <option value="15">15 秒</option>
-                    <option value="30">30 秒</option>
-                    <option value="45">45 秒</option>
+                    <option value="auto" selected>按故事结构（1–3 分钟）</option>
                     <option value="60">60 秒</option>
                     <option value="90">90 秒</option>
                     <option value="120">120 秒</option>
+                    <option value="150">150 秒</option>
                     <option value="180">180 秒</option>
                     <option value="custom">自定义秒数...</option>
                   </select>
@@ -755,9 +753,9 @@
                     id="custom-duration-input"
                     class="mini-select"
                     type="number"
-                    min="3"
-                    max="1800"
-                    placeholder="输入秒数"
+                    min="60"
+                    max="180"
+                    placeholder="60–180 秒"
                     style="display:none;width:96px;"
                   />
                 </div>
@@ -1043,6 +1041,26 @@
       }
 
       // ============ RENDER UI ============
+      let favIds = new Set(JSON.parse(localStorage.getItem("om_studio_favorites") || "[]"));
+      async function syncFavsToServer() {
+        const arr = [...favIds];
+        localStorage.setItem("om_studio_favorites", JSON.stringify(arr));
+        try {
+          await fetch("/api/favorites", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids: arr }),
+          });
+        } catch {}
+      }
+      function toggleFav(id) {
+        if (favIds.has(id)) favIds.delete(id);
+        else favIds.add(id);
+        syncFavsToServer();
+        renderCategories();
+        renderStyleList();
+      }
+
       let styleSearchQuery = "";
       document.getElementById("style-search").addEventListener("input", (e) => {
         styleSearchQuery = e.target.value.trim().toLowerCase();
@@ -1054,7 +1072,7 @@
         catalog.styles.forEach((s) => {
           counts[s.category] = (counts[s.category] || 0) + 1;
         });
-        const cats = ["全部", ...new Set(catalog.styles.map((s) => s.category))];
+        const cats = ["全部", "★ 已收藏", ...new Set(catalog.styles.map((s) => s.category))];
         const bar = document.getElementById("cat-bar");
         if (!bar._wheelBound) {
           bar.addEventListener("wheel", (e) => {
@@ -1067,7 +1085,7 @@
         }
         bar.innerHTML = cats
           .map((c) => {
-            const cnt = c === "全部" ? catalog.styles.length : (counts[c] || 0);
+            const cnt = c === "全部" ? catalog.styles.length : (c === "★ 已收藏" ? favIds.size : (counts[c] || 0));
             return `<button class="cat-pill ${c === currentCat ? "active" : ""}" data-cat="${c}">${c} (${cnt})</button>`;
           })
           .join("");
@@ -1082,7 +1100,8 @@
 
       function renderStyleList() {
         const list = catalog.styles.filter((s) => {
-          if (currentCat !== "全部" && s.category !== currentCat) return false;
+          if (currentCat === "★ 已收藏" && !favIds.has(s.id)) return false;
+          if (currentCat !== "全部" && currentCat !== "★ 已收藏" && s.category !== currentCat) return false;
           if (!styleSearchQuery) return true;
           const hay = `${s.id} ${s.name} ${s.category} ${s.best_for || ""} ${s.visual_style || ""} ${s.source_skill || ""}`.toLowerCase();
           return hay.includes(styleSearchQuery);
@@ -1118,18 +1137,29 @@
         container.innerHTML = randomHtml + list
           .map((s) => {
             const isActive = activeStyle && activeStyle.id === s.id;
+            const isFav = favIds.has(s.id);
             const thumb = `<img loading="lazy" src="${s.preview_img}" alt="${s.name}" />`;
             return `
               <div class="style-item ${isActive ? "active" : ""}" data-id="${s.id}">
                 <div class="thumb-box">${thumb}</div>
-                <div class="style-meta">
-                  <div class="style-name">${s.name}</div>
+                <div class="style-meta" style="flex:1;min-width:0;">
+                  <div class="style-name" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.name}</span>
+                    <span class="fav-star" data-fav-id="${s.id}" title="${isFav ? "取消收藏" : "收藏模板"}" style="cursor:pointer;font-size:14px;flex-shrink:0;color:${isFav ? "#fbbf24" : "rgba(255,255,255,0.28)"};">${isFav ? "★" : "☆"}</span>
+                  </div>
                   <div class="style-desc">${s.best_for || s.short_desc}</div>
                 </div>
               </div>
             `;
           })
           .join("");
+
+        container.querySelectorAll(".fav-star").forEach((star) => {
+          star.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleFav(star.dataset.favId);
+          });
+        });
 
         container.querySelectorAll(".style-item").forEach((el) => {
           el.addEventListener("click", () => {
@@ -1504,8 +1534,18 @@
       });
 
       async function init() {
-        const res = await fetch("/api/catalog");
+        const [res, favRes] = await Promise.all([fetch("/api/catalog"), fetch("/api/favorites")]);
         catalog = await res.json();
+        try {
+          const favData = await favRes.json();
+          const merged = new Set([...(favData.ids || []), ...favIds]);
+          if (merged.size !== (favData.ids || []).length || merged.size !== favIds.size) {
+            favIds = merged;
+            syncFavsToServer();
+          } else {
+            favIds = merged;
+          }
+        } catch {}
         renderCategories();
         if (catalog.styles.length > 0) {
           selectStyle(catalog.styles[0]);
