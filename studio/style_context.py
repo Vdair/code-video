@@ -150,11 +150,12 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         return None
 
     dur_hint = (
-        f"总时长控制在约 {duration_sec} 秒左右（分为 4 到 5 个镜头）"
+        f"总时长必须严格等于 {duration_sec} 秒：请把分镜各镜头的 duration_sec 精确分配，所有镜头 duration_sec 之和必须正好等于 {duration_sec} 秒（不可多不可少）。"
         if (duration_sec and duration_sec > 0)
-        else "时长不限死，按内容自然节奏安排 4 到 6 个镜头（通常 25-60 秒，每句旁白语速约 4 字/秒）"
+        else "按故事结构自然安排分镜，总时长控制在 60 到 180 秒之间（最低 60 秒、最高不超过 180 秒），镜头数量按内容需要自行决定，每句旁白语速约 4 字/秒。"
     )
-    shot_catalog = _load_shot_catalog_summary()
+    sid = ctx.get("style_id", "")
+    shot_catalog = "" if sid.startswith(("opuscar-", "lemo-", "hd-")) else _load_shot_catalog_summary()
 
     system_prompt = (
         "你是 OpenMontage 纯代码视频平台的顶级编剧、分镜导演兼镜头语言架构师。\n"
@@ -168,6 +169,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         "{\"beats\": [{\"label\": \"HOOK · ...\", \"duration_sec\": 5, \"shot_style\": \"category/shot-id\", \"visual\": \"...\", \"narration\": \"...\"}], \"recommended_shots\": [{\"shot_id\": \"category/shot-id\", \"reason\": \"...\"}]}"
     )
 
+    shot_section = f"【底座镜头配方库（供适配参考）】\n{shot_catalog}\n\n" if shot_catalog else ""
     user_prompt = (
         f"【视频命题】{topic}\n"
         f"【时长要求】{dur_hint}\n"
@@ -176,7 +178,7 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         f"【该风格展示样式】{ctx['visual_style']}\n"
         f"【该风格创作铁律】{ctx['scene_craft_rules']}\n"
         f"【完整风格配方参考】\n{ctx['recipe_excerpt'][:1800]}\n\n"
-        f"【底座镜头配方库（供适配参考）】\n{shot_catalog}\n\n"
+        f"{shot_section}"
         "请直接输出 JSON 对象（不要加 markdown 代码块以外的解释）。"
     )
 
@@ -213,6 +215,35 @@ def _call_studio_llm(ctx: dict[str, Any], topic: str, duration_sec: int | None) 
         "beats": raw_beats,
         "recommended_shots": parsed.get("recommended_shots") or [],
     }
+
+
+def _enforce_duration(beats: list[dict[str, Any]], explicit_sec: int | None) -> None:
+    """Scale beat durations so their sum matches the target total.
+
+    - Explicit seconds wins: clamp into [60, 180] and scale so the sum equals it exactly.
+    - Story mode (None): keep the LLM's natural total but clamp it into [60, 180].
+    """
+    if not beats:
+        return
+    raw_total = sum(int(b.get("duration_sec") or 0) for b in beats)
+    if explicit_sec and explicit_sec > 0:
+        target = max(60, min(180, int(explicit_sec)))
+    else:
+        target = max(60, min(180, raw_total))
+    if raw_total <= 0 or raw_total == target:
+        return
+    scale = target / raw_total
+    acc = 0
+    for i, b in enumerate(beats):
+        if i == len(beats) - 1:
+            b["duration_sec"] = target - acc
+        else:
+            b["duration_sec"] = max(2, round(int(b.get("duration_sec") or 0) * scale))
+            acc += b["duration_sec"]
+    t = 0
+    for b in beats:
+        b["time_range"] = f"{t:02d}s - {t + b['duration_sec']:02d}s"
+        t += b["duration_sec"]
 
 
 def build_style_aware_script(
@@ -254,7 +285,7 @@ def build_style_aware_script(
         llm_error = str(exc)
 
     if not beats:
-        target = duration_sec if (duration_sec and duration_sec > 0) else 35
+        target = duration_sec if (duration_sec and duration_sec > 0) else 75
         b1 = max(3, round(target * 0.14))
         b2 = max(6, round(target * 0.28))
         b3 = max(6, round(target * 0.34))
@@ -322,6 +353,8 @@ def build_style_aware_script(
                 "visual": visuals[idx],
                 "narration": narrations[idx],
             })
+
+    _enforce_duration(beats, duration_sec)
 
     total = sum(b["duration_sec"] for b in beats)
     lines = [

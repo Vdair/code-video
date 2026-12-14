@@ -116,3 +116,9 @@ pytest-of-*/
 
 # GFPGAN/facexlib download face-detection weights to ./gfpgan/weights at runtime
 gfpgan/
+
+# Heavy upstream demo/reference media (keep STYLE.md/style.json in Git; fetch per-style on demand)
+.agents/skills/lemo-opuscar/styles/*/demo/
+.agents/skills/lemo-opuscar/styles/*/poster.jpg
+.agents/skills/lemo-animi/styles/*/ref/
+.agents/skills/lemo-animi/styles/*/preview.mp4
