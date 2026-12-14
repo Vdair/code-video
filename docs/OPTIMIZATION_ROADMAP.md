@@ -33,3 +33,22 @@
 
 ### P2：渲染后自动抽帧质检闭环
 - **具体做法**：在 `renders/final.mp4` 生成后，自动用 `ffmpeg` 抽取 4 个时间点截图（如 `10% / 35% / 65% / 90%`），校验画面是否随时间变化（防止卡死在首帧）并输出到项目 `snapshots/` 目录供快速预览。
+
+---
+
+## 迭代日志
+
+### 2026-12-14（跨端初始化与渲染规则落地）
+- **改造 [`studio/auto_produce.py`](../studio/auto_produce.py)**：
+  1. **完整复用 `demo/` 协同工程**：新增 `_stage_demo_project()` 与 `_call_deepseek_film_js()`，当选中 `opuscar-*` 本地存在 `demo/` 时直接拷贝整套协同底座，仅替换生成 `film.js`；不存在时回退至自包含 HTML 链路。
+  2. **字幕真实时间戳与混音 Ducking**：`edge-tts` 启用 `--write-subtitles` 生成 `.vtt`，通过 `_parse_vtt_cues()` 解析真实时间轴驱动字幕；新增 `_find_bgm_file()` 与 FFmpeg `sidechaincompress` 压低混音。
+  3. **渲染前自动抽帧质检**：新增 `_qc_check_video()`，对 `video_only.mp4` 抽取 25% 与 65% 两帧，校验非空白/纯色且非中心缩团后再合成 `final.mp4`。
+- **模板对比与链路实测（命题：《25 号宇宙（老鼠乌托邦）》）**：
+  - 排查确认 `lemo-opuscar` 中仅 `comic-history`、`manga-panels`、`news-package`、`text-flash-cuts` 4 个模板依赖绿幕生图部件表；
+  - 实测验证 **`opuscar-halftone-dossier`** 与 **`opuscar-iso-infographic`** 在 **100% 零生图纯代码**下即可达到极高视觉完成度；
+  - 跑通了 `opuscar-comic-history` 的「绿幕生图部件表 → 抠图去绿边与奶油卡纸描边 → 黄铜铆钉骨骼绑定 → HyperFrames 渲染」链路，并明确多部件绑定需做精确像素级 `pivot` 标定及双臂分层挂接。
+
+### 明日待办（2026-12-15）
+1. **优化脚本**：打磨抖音向叙事脚本（3 秒钩子、中段悬念留存与数据转折节奏）。
+2. **接入更高质量 TTS 语音**：升级配音工具/音色参数，提升口播自然度、停顿节奏与情感表现力。
+3. **跑通完整全自动流程**：配置 `.env` 后以最优纯代码主力模板（如 `opuscar-halftone-dossier` / `opuscar-iso-infographic`）端到端一键跑通成片。
